@@ -150,6 +150,8 @@ li::marker{color:var(--accent)}
     <label for="patSel">Patient</label>
     <select id="patSel"></select>
     <button class="btn" id="mystery">Mystery patient</button>
+    <label for="caseSel">Fellow cases</label>
+    <select id="caseSel"><option value="">Select patient</option></select>
     <span class="tag" id="ivcTag"></span>
     <span class="tag" id="rhTag"></span>
   </div>
@@ -309,7 +311,10 @@ const PATS={
  g3:{name:'VExUS grade 3',ivc:2.7,hr:96,rh:'sinus',hv:'severe',pv:'severe',irv:'severe'},
  af:{name:'Pitfall: atrial fibrillation',ivc:1.8,hr:95,rh:'af',hv:'af',pv:'normal',irv:'normal'},
  cirr:{name:'Pitfall: cirrhosis',ivc:1.9,hr:80,rh:'sinus',hv:'cirr',pv:'cirr',irv:'normal'},
- lean:{name:'Pitfall: lean athlete',ivc:1.7,hr:52,rh:'sinus',hv:'normal',pv:'lean',irv:'normal'}};
+ lean:{name:'Pitfall: lean athlete',ivc:1.7,hr:52,rh:'sinus',hv:'normal',pv:'lean',irv:'normal'},
+ /* Fellow cases: graded as a quiz, kept out of the main list and Mystery patient */
+ fellow1:{name:'Fellow Pt 1',fellow:true,ivc:2.6,hr:105,rh:'sinus',hv:'severe',pv:'severe',pvv:[30,13],irv:'mild'},
+ fellow2:{name:'Fellow Pt 2',fellow:true,ivc:2.4,hr:110,rh:'af',hv:'mild',pv:'mild',pvv:[26,17],irv:'severe'}};
 const PVP={normal:[21,18.6],mild:[24,14],severe:[25,-4],lean:[23,14],cirr:[9.5,8.7]};
 let PK='g2',PAT=PATS[PK];
 let bS=[],bR=[],seed=7;
@@ -328,7 +333,7 @@ function U(type,t){const b=beatAt(t),tq=t-b.s,rr=b.rr,sinus=PAT.rh!=='af';
     case 'af':u=6+11*S+22*D-6*V;break;
     default:u=15+3*G(tq,170,90)+2*G(tq,Dc,90);}
     if(type==='ivc')u=u*0.75+5;}
-  else if(type==='pv'){const q=PVP[PAT.pv],x=0.5+0.5*Math.cos(2*Math.PI*(tq-Dc)/rr);u=q[1]+(q[0]-q[1])*Math.pow(x,1.3);}
+  else if(type==='pv'){const q=PAT.pvv||PVP[PAT.pv],x=0.5+0.5*Math.cos(2*Math.PI*(tq-Dc)/rr);u=q[1]+(q[0]-q[1])*Math.pow(x,1.3);}
   else if(type==='ha')u=46+42*G(tq,110,40)+10*Math.exp(-Math.max(0,tq-110)/220);
   else if(type==='ira'||type==='mra')u=(7+13*G(tq,110,45)+4*Math.exp(-Math.max(0,tq-110)/260))*(type==='mra'?2:1);
   else if(type==='irv'||type==='mrv'){switch(PAT.irv){case 'normal':u=11+1.6*Math.cos(2*Math.PI*(tq-Dc)/rr);break;case 'mild':u=0.5+13*G(tq,180,48)+15*G(tq,Dc,52);break;default:u=0.5+18*G(tq,Dc+20,85);}if(type==='mrv')u*=1.6;}
@@ -623,15 +628,17 @@ function renderGrade(){const nm=v=>ANS[v]<0?'not read yet':STEPS[v].opts[ANS[v]]
   if($('newMy'))$('newMy').onclick=startMystery;}
 
 /* ================= patients ================= */
-$('patSel').innerHTML=Object.entries(PATS).map(([k,p])=>`<option value="${k}">${p.name}</option>`).join('')+'<option value="mystery" hidden>Mystery patient</option>';
-function setPatient(k,mystery){PK=k;PAT=PATS[k];S.mystery=!!mystery;$('patSel').value=mystery?'mystery':k;
+$('patSel').innerHTML=Object.entries(PATS).filter(([k,p])=>!p.fellow).map(([k,p])=>`<option value="${k}">${p.name}</option>`).join('')+'<option value="mystery" hidden>Mystery patient</option><option value="fellow" hidden>Fellow case</option>';
+$('caseSel').innerHTML+=Object.entries(PATS).filter(([k,p])=>p.fellow).map(([k,p])=>`<option value="${k}">${p.name}</option>`).join('');
+function setPatient(k,mystery){PK=k;PAT=PATS[k];S.mystery=!!mystery;$('patSel').value=mystery?'mystery':PAT.fellow?'fellow':k;$('caseSel').value=PAT.fellow&&!mystery?k:'';
   ANS.hv=ANS.pv=ANS.irv=ANS.grade=-1;for(const v in SKIP)delete SKIP[v];
   $('ivcTag').textContent=`IVC ${PAT.ivc.toFixed(1)} cm`;$('ivcTag').classList.toggle('warn',PAT.ivc>2);
   $('rhTag').textContent=PAT.rh==='af'?'ECG: irregular':`ECG: sinus ${PAT.hr}/min`;
   $('labBtn').disabled=S.mystery;setLabels(S.labels);
   resetBeats();tSim=0;setFreeze(false);fresh();renderSteps();renderGrade();}
-$('patSel').onchange=e=>{if(e.target.value!=='mystery')setPatient(e.target.value,false);};
-function startMystery(){const ks=Object.keys(PATS).filter(k=>k!==PK);setPatient(ks[Math.floor(Math.random()*ks.length)],true);}
+$('patSel').onchange=e=>{if(e.target.value!=='mystery'&&e.target.value!=='fellow')setPatient(e.target.value,false);};
+$('caseSel').onchange=e=>{if(PATS[e.target.value])setPatient(e.target.value,false);};
+function startMystery(){const ks=Object.keys(PATS).filter(k=>k!==PK&&!PATS[k].fellow);setPatient(ks[Math.floor(Math.random()*ks.length)],true);}
 $('mystery').onclick=startMystery;
 
 /* ================= loop ================= */
