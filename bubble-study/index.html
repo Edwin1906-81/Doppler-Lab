@@ -94,7 +94,10 @@ ol.steps b{color:#fff;font-weight:600}
     <div>
       <div class="card">
         <div class="eye">Interactive simulator</div>
-        <h2>Choose a case</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px">
+          <h2 style="margin:0">Choose a case</h2>
+          <button class="btn" id="play" style="background:var(--sky);color:var(--navy);border-color:var(--sky);font-weight:700;min-width:110px;min-height:48px">&#9654; Play</button>
+        </div>
         <div class="seg" role="group" aria-label="Case type">
           <button class="btn" id="m-q" aria-pressed="true">Mystery case</button>
           <button class="btn" id="m-ic" aria-pressed="false">Intracardiac</button>
@@ -114,7 +117,6 @@ ol.steps b{color:#fff;font-weight:600}
           </div>
         </div>
         <div class="row">
-          <button class="btn" id="play">Play</button>
           <button class="btn" id="back" aria-label="Back one frame">&#9664; Frame</button>
           <button class="btn" id="fwd" aria-label="Forward one frame">Frame &#9654;</button>
         </div>
@@ -292,7 +294,7 @@ function info(){const q=mode==='q'&&!answered,l=lvCycle();
   $('gradeTxt').textContent=q?'':GR[caseGrade()]+(plan.peak>0?' (peak about '+plan.peak+')':'');
   $('asacard').classList.toggle('hide',!(clip===ASA&&(mode!=='q'||answered)))}
 function tick(ts){if(!playing)return;const dt=Math.min(.1,(ts-last)/1000);last=ts;t+=dt*speed;if(t>=plan.dur){if(clip.autoloop){t=0}else{t=plan.dur-.001;setPlay(false)}}render();requestAnimationFrame(tick)}
-function setPlay(p){playing=p;$('play').textContent=p?'Pause':'Play';if(p){last=performance.now();requestAnimationFrame(tick)}}
+function setPlay(p){playing=p;$('play').innerHTML=p?'&#10073;&#10073; Pause':'&#9654; Play';if(p){last=performance.now();requestAnimationFrame(tick)}}
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const MODES=[['m-q','q'],['m-ic','ic'],['m-ip','ip'],['m-no','no'],['m-asa','asa'],['m-c','c']];
 function setMode(m){mode=m;for(const [id,k] of MODES)$(id).setAttribute('aria-pressed',String(k===m));
