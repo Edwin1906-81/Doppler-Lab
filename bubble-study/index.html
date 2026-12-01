@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble Study Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Pulmonary POCUS teaching site: plain, confident, clinical.
+   IDEA: a simulator card from pulmonarypocus.com: charcoal header, white page, navy instrument panel.
+   PICTURE: the real apical 4-chamber bubble study with live ECG and cycle counter.
+   COLOUR and TYPE: charcoal #2a2829, white, ink black, navy #0b1016, sky #5ec8f2; Inter only, as on the site.
+   LAYOUT: header with logo top right, tabs, display left and controls right; stacks below 900px. */
+:root{--char:#2a2829;--navy:#0b1016;--navy2:#141b24;--sky:#5ec8f2;--mist:#e8eef5;--mute:#8a99a8;--steel:#b9c5d2;--bg:#fff;--ink:#000;--soft:#5b6570;--line:#dfe4ea}
+:root[data-theme=dark]{--bg:#2a2829;--ink:#fff;--soft:#b9c5d2;--line:#3d3a3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+header{background:var(--char);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+header .t{font-weight:600;font-size:18px}
+header .t span{display:block;font-weight:400;font-size:14px;color:var(--steel)}
+.logo{background:#fff;padding:4px 8px;border-radius:2px;display:block;flex:none}
+.logo img{display:block;height:64px;width:auto}
+.tabs{display:flex;gap:6px;padding:0 max(4vw,16px);background:var(--char);overflow-x:auto}
+.tabs a{color:#fff;text-decoration:none;padding:12px 16px;font-size:16px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current=page]{border-color:var(--sky)}
+.tabs a:focus-visible{outline:2px solid var(--sky)}
+.band{padding:clamp(20px,3vw,44px) max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,52px)}
+.lead{color:var(--soft);max-width:68ch;margin:10px 0 0;font-size:17px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:22px}
+.card{background:var(--navy);color:var(--mist);border-radius:14px;padding:18px;box-shadow:0 12px 30px rgba(11,16,22,.25)}
+.card+.card{margin-top:14px}
+.eye{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--sky);text-transform:uppercase;margin-bottom:6px}
+.card h2{font-size:21px;color:#fff;margin-bottom:12px}
+.display{background:#000;border-radius:14px;padding:10px;position:relative;box-shadow:0 12px 30px rgba(11,16,22,.3)}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+.load{position:absolute;inset:10px;display:grid;place-items:center;color:#fff;background:#000;border-radius:8px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button,input{font:inherit}
+.btn{min-height:44px;border-radius:8px;border:1px solid #2a3542;background:var(--navy2);color:var(--mist);font-weight:500;cursor:pointer;padding:8px 12px}
+.btn:hover{border-color:var(--sky)}
+.btn[aria-pressed=true]{background:var(--sky);color:var(--navy);border-color:var(--sky);font-weight:600}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.row .btn{flex:1 1 auto}
+label{font-size:15px;color:var(--steel)}
+input[type=range]{width:100%;accent-color:var(--sky);height:44px}
+input[type=checkbox]{accent-color:var(--sky);width:18px;height:18px;vertical-align:-3px}
+.num{width:100%;min-height:44px;border-radius:8px;border:1px solid #2a3542;background:var(--navy2);color:#fff;padding:8px 12px;font-size:16px;margin-top:6px}
+.big{font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1;color:#fff}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.answer{margin-top:12px;padding:12px 14px;border-radius:8px;border:1px solid #2a3542;display:none;color:#fff}
+.answer.show{display:block}.answer.right{border-color:var(--sky)}.answer.wrong{border-color:#e8746a}
+.teach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.teach .card{margin:0}.teach p{margin:0;color:var(--steel);font-size:15px}
+.teach h3{font-size:17px;color:#fff;margin-bottom:6px}
+.foot{font-size:13px;color:var(--soft);margin-top:16px}
+.hide{display:none!important}
+.how{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+video{width:100%;border-radius:12px;background:#000;display:block}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 46px;color:var(--mist)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--navy);font-weight:700;display:grid;place-items:center}
+ol.steps b{color:#fff;font-weight:600}
+.tips{margin:0;padding-left:18px;color:var(--steel)}
+.tips li{margin-bottom:8px}
+@media(max-width:1000px){.teach{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.wrap,.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.teach{grid-template-columns:minmax(0,1fr)}.logo img{height:48px}header .t span{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="t">Bubble Study Simulator<span>Agitated saline contrast: intracardiac vs intrapulmonary shunt</span></div>
+  <a class="logo" target="_top" href="https://www.pulmonarypocus.com" aria-label="Pulmonary POCUS home"><img src="logo_site.png" alt="Pulmonary POCUS logo: lungs with an ultrasound probe"></a>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <a href="#simulator" id="t-sim" aria-current="page">Simulator</a>
+  <a href="#how-to" id="t-how">How to do a bubble study</a>
+</nav>
+
+<main>
+<section id="v-sim" class="band"><div class="in">
+  <h1>Count the cycles. Name the shunt.</h1>
+  <p class="lead">Real agitated saline studies. Count cardiac cycles from the first bubbles in the right atrium to the first bubbles in the left heart, decide where the shunt is, then grade its size.</p>
+  <div class="wrap">
+    <div class="display">
+      <canvas id="cv" width="820" height="680" aria-label="Echo loop with ECG, cardiac cycle counter and bubble count"></canvas>
+      <div class="load" id="load">Loading echo frames 0%</div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="eye">Interactive simulator</div>
+        <h2>Choose a case</h2>
+        <div class="seg" role="group" aria-label="Case type">
+          <button class="btn" id="m-q" aria-pressed="true">Mystery case</button>
+          <button class="btn" id="m-ic" aria-pressed="false">Intracardiac</button>
+          <button class="btn" id="m-ip" aria-pressed="false">Intrapulmonary</button>
+          <button class="btn" id="m-no" aria-pressed="false">No shunt</button>
+          <button class="btn" id="m-asa" aria-pressed="false">Atrial septal aneurysm</button>
+          <button class="btn" id="m-c" aria-pressed="false">Build a case</button>
+        </div>
+        <div id="custom" class="hide" style="margin-top:10px">
+          <label for="slide">Bubbles reach the left heart at cycle <b id="slv" style="color:#fff">8</b></label>
+          <input type="range" id="slide" min="1" max="16" value="8">
+          <label>Shunt size</label>
+          <div class="seg" role="group" aria-label="Shunt size" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px">
+            <button class="btn" id="z-l" aria-pressed="false">Small</button>
+            <button class="btn" id="z-s" aria-pressed="true">Moderate</button>
+            <button class="btn" id="z-e" aria-pressed="false">Large</button>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" id="play">Play</button>
+          <button class="btn" id="back" aria-label="Back one frame">&#9664; Frame</button>
+          <button class="btn" id="fwd" aria-label="Forward one frame">Frame &#9654;</button>
+        </div>
+        <div class="row">
+          <button class="btn" id="restart">Restart</button>
+          <button class="btn" id="speed">Speed 1x</button>
+          <button class="btn" id="newcase">New case</button>
+        </div>
+        <div class="row" id="lblrow"><label><input type="checkbox" id="labels" checked> Show event labels and bubble count</label></div>
+      </div>
+      <div class="card" id="quiz">
+        <div class="eye">Your read</div>
+        <label for="guess">At which cycle did bubbles first reach the left heart? Leave blank if never.</label>
+        <input class="num" id="guess" type="number" min="0" max="40" inputmode="numeric" placeholder="Cycle number">
+        <label style="display:block;margin-top:12px">Shunt grade (optional)</label>
+        <div class="seg" role="group" aria-label="Shunt grade" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px">
+          <button class="btn" id="g-0" aria-pressed="false">0</button>
+          <button class="btn" id="g-1" aria-pressed="false">1</button>
+          <button class="btn" id="g-2" aria-pressed="false">2</button>
+          <button class="btn" id="g-3" aria-pressed="false">3</button>
+        </div>
+        <label style="display:block;margin-top:12px">Where is the shunt?</label>
+        <div class="row" style="margin-top:6px">
+          <button class="btn" id="a-ic">Intracardiac</button>
+          <button class="btn" id="a-ip">Intrapulmonary</button>
+          <button class="btn" id="a-no">No shunt</button>
+        </div>
+        <div class="answer" id="ans" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <div class="eye">This case</div>
+        <div class="big" id="cyc">?</div>
+        <div class="note">Cycle at which bubbles reach the left heart</div>
+        <div id="verdict" style="margin-top:8px;font-weight:600;color:#fff"></div>
+        <div id="gradeTxt" style="margin-top:4px;color:var(--steel)"></div>
+      </div>
+      <div class="card hide" id="asacard">
+        <div class="eye">Published case</div>
+        <h2 style="margin-bottom:8px">Atrial septal aneurysm</h2>
+        <p style="margin:0;color:var(--steel);font-size:15px">Subcostal 4-chamber view. The thin interatrial septum bows deep into the left atrium and swings with each beat. Bubbles cross within about one cycle of right atrial opacification.</p>
+        <p style="margin:10px 0 0;font-size:15px"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.chstcc.2025.100233" style="color:var(--sky)">Andrade H, et al. Atrial septal aneurysm as a harbinger of right-to-left intracardiac shunting and hypoxemia. <i>CHEST Crit Care</i>. 2026;4(1):100233.</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="teach">
+    <div class="card"><h3>How to count</h3><p>Call the beat when bubbles first fill the right atrium cycle 0. Count each R wave until the first bubbles appear in the left atrium or ventricle.</p></div>
+    <div class="card"><h3>Intracardiac (PFO, ASD)</h3><p>Bubbles cross early, within about 3 cycles of right atrial opacification. An atrial septal aneurysm often travels with a PFO. Valsalva release can bring a shunt forward.</p></div>
+    <div class="card"><h3>Intrapulmonary</h3><p>Bubbles arrive late, usually after 3 to 5 cycles, entering the left atrium from the pulmonary veins. Cut-offs vary between sources.</p></div>
+    <div class="card"><h3>Shunt grade</h3><p>Count the most bubbles seen in the left heart in a single frame. Grade 1: 1 to 10. Grade 2: 11 to 30. Grade 3: more than 30, or the chamber nearly fills. Some labs use 10 and 20 as the cut-offs.</p></div>
+  </div>
+  <p class="foot">Footage: real studies. The positive apical study crosses late (about cycle 16); earlier crossing is simulated by removing whole cardiac cycles, cut on the R wave, and shunt size is varied by adding or thinning the patient's own left-heart bubble speckle. Bubble counts are automated estimates for teaching. ECGs are reconstructed from valve motion. Additional cases come from the videos published with Andrade H, et al. <i>CHEST Crit Care</i>. 2026;4(1):100233 (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.chstcc.2025.100233" style="color:var(--ink)">doi:10.1016/j.chstcc.2025.100233</a>).</p>
+</div></section>
+
+<section id="v-how" class="band hide"><div class="in">
+  <h1>How to do a bubble study</h1>
+  <p class="lead">Agitated saline is cleared by the lungs, so any bubbles in the left heart mean a right-to-left shunt. The timing tells you where it is; the bubble count tells you how big it is.</p>
+  <div class="how">
+    <div>
+      <video id="howvid" src="howto.mp4" controls playsinline preload="metadata"></video>
+      <p class="foot">Step-by-step video: setup, agitation, injection, and normal and abnormal results. Saline agitation performed by Brooke Jackson, NP.</p>
+      <p class="foot" style="margin-top:6px"><b>Source:</b> video supplement to Andrade H, Vroegop J, Seyffert S, et al. Atrial septal aneurysm as a harbinger of right-to-left intracardiac shunting and hypoxemia. <i>CHEST Crit Care</i>. 2026;4(1):100233. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.chstcc.2025.100233" style="color:var(--ink)">doi:10.1016/j.chstcc.2025.100233</a></p>
+    </div>
+    <div class="card">
+      <div class="eye">Steps</div>
+      <ol class="steps">
+        <li><b>Establish IV access.</b> A right arm or antecubital line gives the cleanest bolus.</li>
+        <li><b>Gather supplies:</b> a 10 mL Luer Lock syringe, a 10 mL normal saline flush and a 3-way stopcock.</li>
+        <li><b>Add air:</b> eject 1 mL of saline from the flush, then pull the plunger back to draw in 1 mL of air.</li>
+        <li><b>Connect</b> the empty syringe and the flush to the 3-way stopcock.</li>
+        <li><b>Agitate:</b> with the stopcock off toward the patient, push the solution rapidly back and forth between the syringes.</li>
+        <li><b>Record:</b> in an apical 4-chamber or subcostal 4-chamber view, start a continuous clip recording.</li>
+        <li><b>Inject rapidly</b> and watch for bubbles in the left atrium or left ventricle, which indicate a right-to-left shunt. Count the cycles from right atrial opacification.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="teach" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="card"><h3>Make it count</h3><ul class="tips"><li>Record long enough to count well past 5 cycles.</li><li>Repeat with Valsalva: inject, have the patient strain, and release as bubbles fill the right atrium.</li><li>Optimize the image for the interatrial septum and left heart before injecting.</li></ul></div>
+    <div class="card"><h3>Reading the result</h3><ul class="tips"><li>Early (within about 3 cycles): intracardiac, such as PFO or ASD.</li><li>Late (after 3 to 5 cycles): intrapulmonary shunt.</li><li>Grade by the most left-heart bubbles in one frame: 1 to 10, 11 to 30, more than 30.</li><li>No left-heart bubbles with a dense right heart: negative study.</li></ul></div>
+  </div>
+  <p class="foot"><a href="#simulator" style="color:var(--ink)">Practise counting in the simulator</a></p>
+</div></section>
+</main>
+<footer style="background:var(--char);color:#fff;padding:22px max(4vw,16px);margin-top:20px">
+  <div class="in" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:15px">
+    <span>Pulmonary POCUS bubble study simulator</span>
+    <span>Saline agitation: Brooke Jackson, NP. Video: <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.chstcc.2025.100233" style="color:#fff">Andrade H, et al. <i>CHEST Crit Care</i>. 2026;4(1):100233</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const POS={key:'pos',pre:'s',enh:'e',fps:10,n:362,r:[0.309, 0.857, 1.406, 1.954, 2.468, 2.999, 3.552, 4.082, 4.575, 5.074, 5.559, 6.049, 6.529, 6.99, 7.45, 7.905, 8.362, 8.824, 9.304, 9.78, 10.25, 10.722, 11.216, 11.71, 12.193, 12.651, 13.12, 13.573, 14.042, 14.509, 14.971, 15.441, 15.913, 16.387, 16.893, 17.408, 17.891, 18.384, 18.886, 19.413, 19.942, 20.47, 20.969, 21.47, 21.959, 22.444, 22.914, 23.396, 23.869, 24.365, 24.896, 25.452, 26.013, 26.588, 27.153, 27.723, 28.281, 28.823, 29.369, 29.881, 30.396, 30.906, 31.42, 31.942, 32.481, 33.008, 33.579, 34.151, 34.732, 35.312, 35.892],i0:4,raT:2.5,lvT:10.6,lvOff:16};
+const NEG={key:'neg',pre:'n',fps:10,n:232,r:[0.592, 1.178, 1.782, 2.36, 2.928, 3.494, 4.069, 4.648, 5.219, 5.789, 6.356, 6.914, 7.481, 8.05, 8.617, 9.182, 9.742, 10.3, 10.866, 11.436, 12.008, 12.576, 13.143, 13.715, 14.286, 14.861, 15.445, 16.015, 16.583, 17.159, 17.744, 18.335, 18.922, 19.5, 20.074, 20.651, 21.236, 21.826, 22.405, 22.971],i0:1,raT:1.3,lvT:null};
+const HN={key:'hn',pre:'hn',fps:15,n:110,period:7.3333,dur:14.6667,r:[0.235, 1.304, 2.416, 3.487, 4.494, 5.387, 6.574, 7.568, 8.638, 9.749, 10.821, 11.827, 12.721, 13.907],i0:1,raT:1.0,lvT:null};
+const HA={key:'ha',pre:'ha',fps:15,n:48,dur:3.2,r:[0.276, 1.315, 2.414],i0:0,raT:0.55,lvT:1.95,autoloop:true};
+POS.sets={s:'s',e:'e',l:'l'};POS.ckey='s';
+HA.ckey='ha';
+const ASA={key:'as',pre:'as',fps:10,n:123,dur:12.3,r:[0.555, 1.257, 1.939, 2.622, 3.309, 3.994, 4.678, 5.368, 6.057, 6.745, 7.428, 8.108, 8.798, 9.49, 10.174, 10.857, 11.553],i0:2,raT:1.9,lvT:3.1,ckey:'as',sept:[[735, 624], [738, 629], [738, 629], [739, 630], [739, 630], [737, 627], [736, 626], [735, 625], [733, 622], [732, 621], [731, 619], [730, 618], [730, 618], [728, 615], [726, 613], [724, 611], [724, 611], [721, 606], [711, 593], [712, 594], [712, 595], [714, 597], [715, 598], [715, 599], [720, 604], [731, 619], [731, 619], [732, 621], [733, 622], [733, 622], [734, 623], [734, 623], [734, 623], [734, 623], [734, 623], [734, 624], [735, 624], [735, 625], [736, 625], [736, 626], [737, 627], [738, 629], [739, 630], [738, 629], [737, 627], [735, 625], [734, 624], [733, 622], [730, 618], [729, 617], [729, 617], [730, 618], [730, 619], [734, 623], [737, 627], [737, 628], [736, 625], [736, 626], [736, 626], [738, 628], [736, 626], [734, 623], [735, 625], [737, 627], [738, 629], [740, 632], [740, 632], [740, 632], [741, 632], [741, 632], [740, 631], [739, 630], [738, 628], [738, 629], [737, 628], [736, 627], [736, 626], [733, 622], [732, 621], [731, 619], [730, 618], [729, 616], [728, 616], [728, 615], [728, 616], [729, 616], [729, 616], [729, 617], [730, 618], [731, 620], [732, 621], [733, 622], [734, 623], [727, 614], [730, 618], [731, 619], [731, 619], [730, 619], [730, 618], [731, 619], [738, 628], [731, 620], [732, 620], [730, 618], [731, 619], [731, 619], [731, 619], [731, 619], [734, 623], [732, 621], [732, 621], [729, 617], [728, 616], [727, 614], [727, 614], [727, 614], [726, 613], [726, 613], [727, 614], [727, 614], [727, 614], [727, 614], [727, 614]]};
+const CNT={"s": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 3, 2, 0, 0, 0, 0, 2, 3, 6, 7, 7, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0, 1, 3, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 3, 1, 1, 0, 0, 0, 0, 1, 1, 4, 4, 4, 1, 0, 0, 3, 5, 3, 1, 2, 3, 2, 1, 1, 4, 5, 6, 3, 1, 0, 1, 3, 7, 10, 10, 6, 5, 5, 5, 3, 4, 6, 9, 10, 8, 7, 5, 7, 4, 4, 3, 5, 6, 7, 6, 6, 9, 10, 8, 8, 10, 16, 16, 14, 9, 8, 14, 18, 16, 13, 7, 10, 10, 11, 10, 10, 13, 14, 11, 7, 6, 5, 5, 2, 5, 8, 8, 4, 1, 2, 6, 10, 8, 7, 3, 5, 8, 14, 16, 12, 8, 9, 12, 11, 9, 9, 10, 11, 9, 9, 10, 11, 10, 6, 4, 3, 6, 8, 11, 8, 6, 4, 9, 11, 11, 7, 9, 13, 17, 13, 8, 2, 3, 5, 14, 18, 19, 14, 10, 6, 5, 9, 12, 14, 11, 12, 11, 10, 9, 11, 16, 18, 16, 12, 10, 14, 16, 14, 8, 6, 7, 12, 15, 14, 9, 7, 13, 17, 17, 12, 12, 12, 18, 22, 20, 13, 7, 9, 12, 13, 10, 10, 9, 16, 17, 19, 14, 9, 9, 12, 19, 18, 13, 7, 8, 12, 11, 10, 5, 6, 10, 14, 16, 11, 7, 7, 11, 12, 10, 8, 10, 11, 10, 8, 6, 7, 9, 11, 14, 11, 12, 10, 12, 13, 13, 14, 13, 11, 8, 4, 6, 7, 6, 3, 0, 1, 4, 10, 12, 11, 8, 13, 15, 18, 14, 12, 7, 8, 14, 17, 15, 11, 10, 12, 12, 15, 14, 11, 11, 14, 17, 15, 10, 4, 5, 9, 12, 10, 6, 1], "e": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 3, 2, 0, 0, 0, 0, 2, 3, 6, 7, 7, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0, 1, 3, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 3, 1, 1, 0, 0, 0, 0, 1, 1, 4, 4, 4, 1, 0, 1, 12, 33, 67, 101, 123, 136, 135, 135, 137, 150, 166, 171, 172, 163, 162, 163, 164, 154, 142, 139, 139, 139, 140, 150, 141, 129, 113, 126, 138, 143, 133, 118, 119, 128, 136, 128, 122, 123, 131, 136, 141, 141, 138, 128, 121, 109, 114, 126, 144, 158, 147, 144, 135, 148, 153, 157, 151, 148, 143, 148, 143, 141, 145, 146, 148, 145, 149, 155, 157, 146, 138, 136, 143, 147, 140, 134, 133, 150, 159, 149, 135, 130, 146, 156, 172, 175, 162, 149, 148, 160, 154, 145, 130, 126, 127, 141, 161, 160, 161, 144, 147, 144, 157, 166, 169, 160, 152, 152, 162, 163, 154, 149, 141, 153, 164, 166, 154, 149, 150, 165, 166, 171, 163, 168, 165, 155, 140, 139, 150, 155, 157, 156, 156, 148, 136, 134, 143, 143, 131, 119, 119, 132, 149, 152, 145, 129, 133, 136, 127, 118, 115, 128, 129, 144, 139, 144, 138, 144, 158, 165, 173, 177, 167, 157, 148, 145, 145, 150, 160, 174, 172, 176, 163, 153, 147, 149, 164, 163, 160, 150, 144, 149, 148, 147, 146, 148, 164, 167, 166, 148, 139, 137, 156, 150, 150, 140, 159, 166, 178, 178, 166, 153, 140, 140, 152, 163, 184, 180, 168, 133, 115, 113, 117, 112, 107, 111, 115, 127, 133, 136, 126, 127, 140, 154, 150, 132, 122, 119, 131, 137, 130, 128, 131, 148, 161, 160, 170, 166, 166, 157, 152, 160, 172, 170, 162, 156, 167, 157, 145, 138, 135, 147, 149, 157, 99], "l": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 3, 2, 0, 0, 0, 0, 2, 3, 6, 7, 7, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0, 1, 3, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 3, 1, 1, 0, 0, 0, 0, 1, 1, 4, 4, 4, 1, 0, 0, 1, 2, 1, 1, 2, 2, 2, 0, 1, 2, 3, 4, 2, 0, 0, 2, 4, 6, 8, 7, 5, 5, 4, 4, 1, 3, 7, 8, 10, 7, 7, 3, 5, 2, 3, 1, 4, 5, 6, 4, 4, 6, 7, 6, 5, 8, 10, 10, 7, 5, 5, 10, 13, 13, 9, 5, 7, 9, 11, 11, 8, 9, 7, 6, 3, 3, 2, 3, 1, 4, 6, 6, 4, 1, 1, 5, 7, 6, 5, 3, 3, 4, 6, 8, 6, 6, 7, 8, 6, 4, 4, 7, 7, 7, 5, 6, 7, 9, 5, 2, 0, 4, 7, 9, 7, 5, 2, 6, 8, 8, 6, 6, 8, 10, 8, 5, 2, 3, 4, 8, 7, 7, 5, 4, 3, 3, 6, 8, 8, 7, 7, 7, 5, 5, 5, 8, 7, 9, 6, 6, 5, 6, 6, 3, 2, 2, 7, 9, 8, 4, 3, 6, 9, 8, 7, 6, 6, 7, 9, 9, 5, 3, 3, 5, 6, 5, 4, 4, 7, 9, 11, 8, 6, 7, 6, 9, 6, 4, 1, 1, 3, 3, 4, 3, 3, 5, 6, 7, 4, 2, 3, 5, 5, 3, 3, 7, 8, 8, 6, 4, 5, 5, 6, 6, 4, 5, 6, 7, 7, 3, 4, 6, 5, 5, 1, 3, 4, 3, 1, 0, 0, 2, 4, 6, 5, 2, 4, 3, 5, 3, 4, 2, 1, 2, 4, 4, 5, 6, 8, 8, 10, 7, 6, 6, 10, 12, 10, 7, 1, 2, 3, 6, 5, 4, 0], "ha": [0, 2, 3, 3, 1, 0, 0, 0, 0, 0, 4, 2, 7, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3, 7, 11, 12, 10, 8, 6, 8, 10, 9, 8, 9, 10, 10, 10, 13, 11, 9, 9, 9, 0], "as": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 4, 3, 3, 3, 5, 9, 11, 10, 10, 10, 13, 13, 11, 11, 9, 10, 9, 9, 11, 12, 14, 13, 12, 10, 11, 13, 14, 11, 9, 9, 12, 13, 12, 12, 10, 8, 9, 12, 13, 13, 11, 13, 12, 10, 9, 9, 10, 14, 15, 17, 13, 12, 13, 13, 14, 12, 14, 13, 14, 13, 14, 18, 17, 14, 10, 9, 9, 10, 12, 12, 10, 6, 7, 8, 10, 10, 8, 7, 5, 7, 10, 12, 10, 8, 7, 8, 7, 6, 6, 7, 8, 7, 6, 9, 9, 6]};
+const W=594,H=486,C=6;
+const cv=document.getElementById('cv'),x=cv.getContext('2d');
+const IX=(820-W)/2,IY=8,EY0=510,EBASE=632,EAMP=62,PPS=150,EX0=20,EX1=800,EW=EX1-EX0;
+const img={},$=id=>document.getElementById(id);
+function loadImg(name){if(img[name])return img[name].p;const im=new Image();img[name]={im,p:new Promise(r=>{im.onload=im.onerror=()=>r()})};im.src=name;return img[name].p}
+function need(c,set){const ns=Math.ceil(c.n/36),out=[];for(let i=0;i<ns;i++){out.push(c.pre+i+'.jpg');if(set&&set!=='s'&&i>=2)out.push(set+i+'.jpg')}return out}
+const logo=new Image();logo.src='logo.png';
+let mode='q',clip=POS,N=16,set='s',t=0,playing=false,speed=1,last=0,answered=false,plan,gGuess=null,ready=false,size='s';
+async function prepare(c,n,st){ready=false;setPlay(false);const L=$('load')||(()=>{const d=document.createElement('div');d.className='load';d.id='load';document.querySelector('.display').appendChild(d);return d})();
+  const list=need(c,st);let done=0;L.textContent='Loading case 0%';
+  await Promise.all(list.map(nm=>loadImg(nm).then(()=>{done++;L.textContent='Loading case '+Math.round(100*done/list.length)+'%'})));
+  L.remove();build(c,n,st);ready=true;render()}
+function build(c,n,st){
+  clip=c;N=n;set=st||'s';answered=false;t=0;const r=c.r,i0=c.i0,end=c.n/c.fps;
+  if(c!==POS){plan={cutA:Infinity,cutB:0,dur:c.dur||end,beats:r.slice(),lvT:c.lvT==null?Infinity:c.lvT}}
+  else if(N>=16){plan={cutA:Infinity,cutB:0,dur:end,beats:r.slice(),lvT:c.lvT}}
+  else{const lvB=i0+c.lvOff,cutA=r[i0+N],cutB=r[lvB];
+    plan={cutA,cutB,dur:cutA+end-cutB,beats:r.slice(0,i0+N+1).concat(r.slice(lvB+1).map(v=>v-cutB+cutA)),lvT:cutA+(c.lvT-cutB)}}
+  plan.ecg=[];for(let s=0;s<plan.dur+1;s+=1/PPS)plan.ecg.push(ecgv(s));
+  let mx=0;if(isFinite(plan.lvT))for(let s=plan.lvT;s<plan.dur;s+=1/c.fps)mx=Math.max(mx,countAt(s));plan.peak=mx;
+}
+const srcT=tt=>tt<plan.cutA?tt:tt-plan.cutA+plan.cutB;
+const srcF=tt=>{let f=Math.floor(srcT(tt)*clip.fps+1e-6);if(clip.period)f%=clip.n;return Math.min(clip.n-1,Math.max(0,f))};
+function countAt(tt){if(!isFinite(plan.lvT)||tt<plan.lvT)return 0;const k=clip===POS?set:clip.ckey;const a=k&&CNT[k];return a?a[srcF(tt)]||0:0}
+const gradeOf=n=>n<=0?0:n<=10?1:n<=30?2:3;
+const GR=['Grade 0: no bubbles','Grade 1: 1 to 10 bubbles per frame','Grade 2: 11 to 30 bubbles per frame','Grade 3: more than 30 bubbles per frame'];
+function ecgv(s){const b=plan.beats;let v=0,k=b.findIndex(q=>q>s);if(k<0)k=b.length;
+  for(const j of [k-1,k]){if(j<0||j>=b.length)continue;const d=s-b[j],rr=j+1<b.length?b[j+1]-b[j]:.55;
+    v+=.12*Math.exp(-(((d+.13)/.022)**2))-.1*Math.exp(-(((d+.025)/.008)**2))+Math.exp(-((d/.011)**2))-.22*Math.exp(-(((d-.025)/.01)**2))+.28*Math.exp(-(((d-.42*rr)/.045)**2))}
+  return v+(Math.random()-.5)*.02}
+function cycleAt(tt){const b=plan.beats,i0=clip.i0;if(tt<b[i0])return null;let c=0;for(let j=i0+1;j<b.length;j++)if(b[j]<=tt)c++;return c}
+const lvCycle=()=>isFinite(plan.lvT)?cycleAt(plan.lvT):null;
+function frameAt(st,a){let f=Math.floor(st*clip.fps+1e-6);if(clip.period)f%=clip.n;f=Math.min(clip.n-1,Math.max(0,f));const si=Math.floor(f/36),k=f%36;
+  let nm=clip.pre+si+'.jpg';if(clip===POS&&set!=='s'&&si>=2&&st>=clip.lvT-0.5)nm=set+si+'.jpg';
+  const s=img[nm]&&img[nm].im;if(!s||!s.naturalWidth)return;x.globalAlpha=a;x.drawImage(s,(k%C)*W,Math.floor(k/C)*H,W,H,IX,IY,W,H);x.globalAlpha=1}
+const showLabels=()=>(mode!=='q'||answered)&&$('labels').checked;
+const XF=.45;
+function arrow(tx,ty){const lx=tx-150,ly=ty-120;x.strokeStyle='#5ec8f2';x.fillStyle='#5ec8f2';x.lineWidth=3;x.beginPath();x.moveTo(lx,ly);x.lineTo(tx-8,ty-7);x.stroke();
+  const a=Math.atan2(ty-ly,tx-lx);x.beginPath();x.moveTo(tx,ty);x.lineTo(tx-16*Math.cos(a-.4),ty-16*Math.sin(a-.4));x.lineTo(tx-16*Math.cos(a+.4),ty-16*Math.sin(a+.4));x.closePath();x.fill();
+  x.font='600 17px Inter,sans-serif';x.textAlign='right';const tw=x.measureText('Atrial septal aneurysm').width;x.fillStyle='rgba(11,16,22,.85)';x.fillRect(lx-tw-12,ly-24,tw+16,30);x.fillStyle='#fff';x.fillText('Atrial septal aneurysm',lx-2,ly-3);x.textAlign='left'}
+function render(){
+  if(!ready||!plan)return;
+  x.fillStyle='#000';x.fillRect(0,0,820,680);
+  frameAt(srcT(t),1);
+  if(t>=plan.cutA&&t<plan.cutA+XF){const u=(t-plan.cutA)/XF,e=.5-.5*Math.cos(Math.PI*u);frameAt(t,1-e)}
+  if(logo.complete)x.drawImage(logo,IX+W-150,IY+6,140,140*logo.height/logo.width);
+  if(clip===ASA&&(mode==='asa'&&t>=plan.dur-4||answered)){const p=clip.sept[srcF(t)];arrow(IX+(p[0]-330)*W/990,IY+(p[1]-100)*H/810)}
+  const c=cycleAt(t);x.fillStyle='rgba(11,16,22,.88)';x.strokeStyle='#5ec8f2';x.lineWidth=1.5;
+  x.beginPath();x.roundRect(14,14,170,86,10);x.fill();x.stroke();
+  x.fillStyle='#fff';x.font='500 16px Inter,sans-serif';x.textAlign='left';x.fillText('Cardiac cycle',28,40);
+  x.font='700 38px Inter,sans-serif';x.fillText(c===null?'--':String(c),28,86);
+  if(showLabels()){const n=countAt(t);let pk=0;if(isFinite(plan.lvT))for(let s=plan.lvT;s<=t;s+=1/clip.fps)pk=Math.max(pk,countAt(s));const g=gradeOf(pk);
+    x.fillStyle='rgba(11,16,22,.88)';x.beginPath();x.roundRect(14,EY0-74,300,64,10);x.fill();x.stroke();
+    x.fillStyle='#fff';x.font='500 14px Inter,sans-serif';x.fillText('Left heart bubbles: about '+n+' this frame',26,EY0-52);x.font='700 18px Inter,sans-serif';x.fillText('Peak '+pk+'  →  grade '+g,26,EY0-24)}
+  x.fillStyle='#000';x.fillRect(0,EY0,820,170);
+  const cur=Math.floor(t*PPS),sx=cur%EW,sw=Math.floor(cur/EW),G=14;
+  x.strokeStyle='#3ce65a';x.lineWidth=2;
+  const seg=(a,b2,base)=>{x.beginPath();for(let p=a;p<b2;p++){const v=plan.ecg[base+p];if(v===undefined)break;const y=EBASE-EAMP*v;p===a?x.moveTo(EX0+p,y):x.lineTo(EX0+p,y)}x.stroke()};
+  seg(0,sx,sw*EW);if(sw>0)seg(sx+G,EW,(sw-1)*EW);
+  x.font='500 15px Inter,sans-serif';x.textAlign='center';
+  for(const [base,lo,hi] of [[sw*EW,0,sx],[(sw-1)*EW,sx+G,EW]]){if(base<0)continue;
+    plan.beats.forEach((bt,j)=>{if(j<clip.i0)return;const px=Math.round(bt*PPS)-base;if(px>=lo&&px<hi){x.fillStyle='#fff';x.fillText(String(j-clip.i0),EX0+px,EBASE-EAMP-12)}});
+    if(showLabels())for(const [te,col,lab] of [[clip.raT,'#5ec8f2','RA bubbles'],[plan.lvT,'#e8746a','Left heart bubbles']]){if(!isFinite(te))continue;
+      const px=Math.round(te*PPS)-base;if(px>=lo&&px<hi){x.strokeStyle=col;x.setLineDash([4,4]);x.beginPath();x.moveTo(EX0+px,EY0+4);x.lineTo(EX0+px,EBASE+14);x.stroke();x.setLineDash([]);x.fillStyle='#fff';x.textAlign='left';x.fillText(lab,EX0+px+5,EY0+18);x.textAlign='center';x.strokeStyle='#3ce65a'}}}
+  x.textAlign='left';x.fillStyle='#fff';x.font='500 14px Inter,sans-serif';
+  const b=plan.beats,hr=Math.round(60*(b.length-1)/(b[b.length-1]-b[0]));x.fillText('HR '+hr,EX1-60,EBASE+38);
+  if(showLabels()&&t>=plan.lvT){x.fillStyle='rgba(11,16,22,.9)';x.strokeStyle='#e8746a';x.beginPath();x.roundRect(14,108,262,34,8);x.fill();x.stroke();x.fillStyle='#fff';x.font='600 15px Inter,sans-serif';x.fillText('Left heart bubbles at cycle '+lvCycle(),26,131)}
+  info();
+}
+function truth(){const l=lvCycle();return l===null?'no':l<=3?'ic':'ip'}
+function cls(){const l=lvCycle();return l===null?'No shunt: the left heart stays clear':l<=3?'Intracardiac shunt pattern (3 cycles or fewer)':l<=5?'Indeterminate timing (4 to 5 cycles)':'Intrapulmonary shunt pattern (late)'}
+const caseGrade=()=>gradeOf(plan.peak);
+function info(){const q=mode==='q'&&!answered,l=lvCycle();
+  $('cyc').textContent=q?'?':(l===null?'None':'Cycle '+l);
+  $('verdict').textContent=q?'Hidden until you answer':cls();
+  $('gradeTxt').textContent=q?'':GR[caseGrade()]+(plan.peak>0?' (peak about '+plan.peak+')':'');
+  $('asacard').classList.toggle('hide',!(clip===ASA&&(mode!=='q'||answered)))}
+function tick(ts){if(!playing)return;const dt=Math.min(.1,(ts-last)/1000);last=ts;t+=dt*speed;if(t>=plan.dur){if(clip.autoloop){t=0}else{t=plan.dur-.001;setPlay(false)}}render();requestAnimationFrame(tick)}
+function setPlay(p){playing=p;$('play').textContent=p?'Pause':'Play';if(p){last=performance.now();requestAnimationFrame(tick)}}
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const MODES=[['m-q','q'],['m-ic','ic'],['m-ip','ip'],['m-no','no'],['m-asa','asa'],['m-c','c']];
+function setMode(m){mode=m;for(const [id,k] of MODES)$(id).setAttribute('aria-pressed',String(k===m));
+  $('custom').classList.toggle('hide',m!=='c');$('quiz').classList.toggle('hide',m!=='q');
+  $('lblrow').classList.toggle('hide',m==='q');$('newcase').classList.toggle('hide',m==='c'||m==='asa');newCase()}
+function newCase(){
+  let c,n=0,st='s';
+  if(mode==='no')c=pick([NEG,HN]);
+  else if(mode==='asa')c=ASA;
+  else if(mode==='ic'){c=POS;n=rnd(1,2);st=pick(['e','e','s'])}
+  else if(mode==='ip'){c=POS;n=rnd(7,16);st=pick(['s','l'])}
+  else if(mode==='c'){c=POS;n=+$('slide').value;st=size}
+  else{const u=Math.random();if(u<.24){c=POS;n=rnd(1,2);st=pick(['e','s'])}else if(u<.48){c=POS;n=rnd(7,16);st=pick(['s','l'])}else if(u<.7)c=pick([NEG,HN]);else c=pick([HA,ASA])}
+  const a=$('ans');a.className='answer';a.textContent='';$('guess').value='';gGuess=null;for(let i=0;i<4;i++)$('g-'+i).setAttribute('aria-pressed','false');
+  prepare(c,n,st)}
+function answer(k){if(!ready)return;const tr=truth(),l=lvCycle(),g=$('guess').value,a=$('ans');answered=true;const ok=k===tr,cg=caseGrade();
+  a.className='answer show '+(ok?'right':'wrong');
+  let txt=(ok?'Correct. ':'Not quite. ')+(l===null?'No bubbles reached the left heart.':'Bubbles first reached the left heart at cycle '+l+'.')+(g!==''?' You counted '+g+'.':'')+' '+cls()+'. '+GR[cg]+'.';
+  if(gGuess!==null)txt+=gGuess===cg?' Your grade matches.':' You graded it '+gGuess+'.';
+  if(clip===ASA)txt+=' This is the published atrial septal aneurysm case.';
+  a.textContent=txt;render()}
+$('play').onclick=()=>{if(!ready)return;if(t>=plan.dur-.01)t=0;setPlay(!playing)};
+$('restart').onclick=()=>{if(!ready)return;t=0;render();setPlay(true)};
+$('back').onclick=()=>{if(!ready)return;setPlay(false);t=Math.max(0,t-1/clip.fps);render()};
+$('fwd').onclick=()=>{if(!ready)return;setPlay(false);t=Math.min(plan.dur-.001,t+1/clip.fps);render()};
+$('speed').onclick=e=>{speed=speed===1?.5:speed===.5?.25:1;e.target.textContent='Speed '+speed+'x'};
+$('newcase').onclick=newCase;
+$('slide').oninput=e=>{$('slv').textContent=e.target.value};$('slide').onchange=()=>newCase();
+for(const z of ['l','s','e'])$('z-'+z).onclick=()=>{size=z;for(const y of ['l','s','e'])$('z-'+y).setAttribute('aria-pressed',String(y===z));newCase()};
+for(let i=0;i<4;i++)$('g-'+i).onclick=()=>{gGuess=i;for(let j=0;j<4;j++)$('g-'+j).setAttribute('aria-pressed',String(j===i))};
+$('labels').onchange=render;
+$('a-ic').onclick=()=>answer('ic');$('a-ip').onclick=()=>answer('ip');$('a-no').onclick=()=>answer('no');
+for(const [id,k] of MODES)$(id).onclick=()=>setMode(k);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||$('v-sim').classList.contains('hide'))return;if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')$('fwd').click();if(e.key==='ArrowLeft')$('back').click()});
+function route(){const how=location.hash==='#how-to';$('v-sim').classList.toggle('hide',how);$('v-how').classList.toggle('hide',!how);
+  $('t-sim').toggleAttribute('aria-current',!how);$('t-how').toggleAttribute('aria-current',how);if(how){$('t-how').setAttribute('aria-current','page');setPlay(false)}else{$('t-sim').setAttribute('aria-current','page');$('howvid').pause()}}
+window.addEventListener('hashchange',route);route();
+setMode('q');
+}
+</script>
+
+<script>
+{const send=()=>{try{parent.postMessage({labHeight:document.documentElement.scrollHeight,lab:'bubble-study'},'*')}catch(e){}};
+new ResizeObserver(send).observe(document.body);window.addEventListener('load',send);window.addEventListener('hashchange',()=>setTimeout(send,50));setInterval(send,2000);}
+</script>
+</body>
+</html>
