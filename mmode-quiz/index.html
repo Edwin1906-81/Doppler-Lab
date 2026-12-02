@@ -84,56 +84,390 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <div class="toast" id="toast" hidden></div>
 
 <!-- ============ QUESTION BANK: edit here, or use "Edit questions" (add #edit to the page address) ============ -->
-<script id="bank" type="application/json">
-{
+<script id="bank" type="application/json">{
  "title": "M-mode Quiz",
  "subtitle": "Pick a form, answer each question, then see your score.",
  "forms": [
-  {"name": "Form A", "questions": [
-   {"stem": "The main advantage of M-mode over 2D imaging is:", "media": [],
-    "options": ["Better spatial resolution in all directions", "Very high temporal resolution along a single scan line", "Measurement of blood flow velocity", "No need for cursor alignment"], "answer": 1,
-    "explanation": "M-mode samples one scan line thousands of times per second, so it shows fast motion (valve leaflets, walls, annular excursion) over time far better than 2D frames."},
-   {"stem": "A TAPSE of 14 mm suggests:", "media": [],
-    "options": ["Normal RV systolic function", "Reduced RV systolic function (below about 17 mm)", "Hyperdynamic RV", "Pulmonary hypertension is excluded"], "answer": 1,
-    "explanation": "TAPSE below about 17 mm indicates reduced RV longitudinal systolic function."},
-   {"stem": "An EPSS of 14 mm most suggests:", "media": [],
-    "options": ["Normal LV systolic function", "Reduced LV ejection fraction", "Mitral stenosis", "Hypovolemia"], "answer": 1,
-    "explanation": "An E-point septal separation greater than about 7 mm suggests a reduced LV ejection fraction."},
-   {"stem": "Which lung M-mode pattern is shown?", "media": [], "needsImage": "Image A4",
-    "options": ["Seashore sign (lung sliding present)", "Barcode or stratosphere sign (no lung sliding)", "Sinusoid sign", "B-lines"], "answer": null,
-    "explanation": ""}
-  ]},
-  {"name": "Form B", "questions": [
-   {"stem": "M-mode displays:", "media": [],
-    "options": ["Flow direction in color", "A two-dimensional image", "Depth versus time along one scan line", "Velocity versus time"], "answer": 2,
-    "explanation": "M-mode plots depth on the vertical axis against time on the horizontal axis, along a single scan line."},
-   {"stem": "A TAPSE of 22 mm suggests:", "media": [],
-    "options": ["RV infarction", "Reduced RV systolic function", "Severe pulmonary hypertension", "Normal RV systolic function"], "answer": 3,
-    "explanation": "TAPSE of 17 mm or more is normal, so 22 mm indicates normal RV longitudinal systolic function."},
-   {"stem": "An EPSS of 4 mm most suggests:", "media": [],
-    "options": ["Mitral stenosis", "Severely reduced LV ejection fraction", "Normal LV systolic function", "Pericardial tamponade"], "answer": 2,
-    "explanation": "An EPSS under about 7 mm is consistent with normal LV systolic function."},
-   {"stem": "Which lung M-mode pattern is shown?", "media": [], "needsImage": "Image B4",
-    "options": ["Seashore sign (lung sliding present)", "Barcode or stratosphere sign (no lung sliding)", "Sinusoid sign", "B-lines"], "answer": null,
-    "explanation": ""}
-  ]},
-  {"name": "Form C", "questions": [
-   {"stem": "For EPSS, the M-mode cursor is placed:", "media": [],
-    "options": ["Through the tip of the anterior mitral leaflet in the parasternal long axis", "Through the aortic valve", "Through the IVC", "Through the tricuspid annulus"], "answer": 0,
-    "explanation": "EPSS is measured in the parasternal long axis with the cursor through the tip of the anterior mitral leaflet, from the E point to the septum."},
-   {"stem": "TAPSE is measured at the:", "media": [],
-    "options": ["Mitral annulus", "Lateral tricuspid annulus in the apical four-chamber view", "Subcostal IVC", "Aortic root in the parasternal long axis"], "answer": 1,
-    "explanation": "TAPSE places the M-mode cursor through the lateral tricuspid annulus in the apical four-chamber view."},
-   {"stem": "On IVC M-mode, collapse of more than 50 percent with spontaneous breathing suggests:", "media": [],
-    "options": ["Low right atrial pressure", "High right atrial pressure", "RV failure", "Pericardial tamponade"], "answer": 0,
-    "explanation": "Greater than 50 percent inspiratory collapse in a spontaneously breathing patient suggests low right atrial pressure."},
-   {"stem": "Which lung M-mode pattern is shown?", "media": [], "needsImage": "Image C4",
-    "options": ["Seashore sign (lung sliding present)", "Barcode or stratosphere sign (no lung sliding)", "Sinusoid sign", "B-lines"], "answer": null,
-    "explanation": ""}
-  ]}
+  {
+   "name": "Form A",
+   "questions": [
+    {
+     "stem": "The main advantage of M-mode over 2D imaging is:",
+     "media": [],
+     "options": [
+      "Better spatial resolution in all directions",
+      "Very high temporal resolution along a single scan line",
+      "Measurement of blood flow velocity",
+      "No need for cursor alignment"
+     ],
+     "answer": 1,
+     "explanation": "M-mode samples one scan line very rapidly, so it shows fast motion over time far better than 2D frames."
+    },
+    {
+     "stem": "M-mode distance measurements are most accurate when the cursor is:",
+     "media": [],
+     "options": [
+      "Placed at about 45 degrees to the structure",
+      "Aligned with the direction of the motion being measured",
+      "Placed at the edge of the sector",
+      "Moved during the recording"
+     ],
+     "answer": 1,
+     "explanation": "Distances are measured accurately only when the cursor runs along the direction of the motion; an angled cursor distorts the measurement."
+    },
+    {
+     "stem": "Which view is used to measure TAPSE?",
+     "media": [],
+     "options": [
+      "Parasternal long axis",
+      "Parasternal short axis",
+      "Apical four-chamber",
+      "Subcostal"
+     ],
+     "answer": 2,
+     "explanation": "TAPSE is measured in the apical four-chamber view with the cursor through the lateral tricuspid annulus."
+    },
+    {
+     "stem": "A TAPSE of 12 mm suggests:",
+     "media": [],
+     "options": [
+      "Normal RV systolic function",
+      "Reduced RV systolic function (below about 17 mm)",
+      "Hyperdynamic RV",
+      "Pulmonary hypertension is excluded"
+     ],
+     "answer": 1,
+     "explanation": "TAPSE below about 17 mm indicates reduced RV longitudinal systolic function."
+    },
+    {
+     "stem": "EPSS is measured in which view?",
+     "media": [],
+     "options": [
+      "Apical four-chamber",
+      "Parasternal long axis",
+      "Subcostal IVC",
+      "Suprasternal notch"
+     ],
+     "answer": 1,
+     "explanation": "EPSS is measured in the parasternal long axis with the cursor through the tip of the anterior mitral leaflet."
+    },
+    {
+     "stem": "An EPSS of 14 mm most suggests:",
+     "media": [],
+     "options": [
+      "Normal LV systolic function",
+      "Reduced LV ejection fraction",
+      "Mitral stenosis",
+      "Hypovolemia"
+     ],
+     "answer": 1,
+     "explanation": "An E-point septal separation greater than about 7 mm suggests a reduced LV ejection fraction."
+    },
+    {
+     "stem": "On IVC M-mode in a spontaneously breathing patient, the maximum diameter is 2.3 cm and the minimum is 2.1 cm. The collapsibility index is about:",
+     "media": [],
+     "options": [
+      "9%",
+      "25%",
+      "50%",
+      "90%"
+     ],
+     "answer": 0,
+     "explanation": "Collapsibility = (max − min) / max = (2.3 − 2.1) / 2.3, about 9%."
+    },
+    {
+     "stem": "An IVC wider than 2.1 cm that collapses less than 50% with a sniff suggests:",
+     "media": [],
+     "options": [
+      "Low right atrial pressure (about 3 mmHg)",
+      "High right atrial pressure (about 15 mmHg)",
+      "Normal right atrial pressure",
+      "Hypovolemia"
+     ],
+     "answer": 1,
+     "explanation": "An IVC wider than 2.1 cm with less than 50% sniff collapse suggests a right atrial pressure of about 15 mmHg."
+    },
+    {
+     "stem": "Which lung M-mode pattern is shown?",
+     "media": [],
+     "options": [
+      "Seashore sign (lung sliding present)",
+      "Barcode or stratosphere sign (no lung sliding)",
+      "Sinusoid sign",
+      "B-lines"
+     ],
+     "needsImage": "Image A9",
+     "answer": null,
+     "explanation": ""
+    },
+    {
+     "stem": "A hypotensive patient has TAPSE 10 mm, EPSS 5 mm, and a 2.4 cm IVC with minimal respiratory variation. This is most consistent with:",
+     "media": [],
+     "options": [
+      "LV failure with normal RV function",
+      "RV dysfunction with high right atrial pressure",
+      "Hypovolemia",
+      "Normal cardiac function"
+     ],
+     "answer": 1,
+     "explanation": "Low TAPSE with a plethoric, non-collapsing IVC and normal EPSS points to RV dysfunction with high right atrial pressure, as in massive PE."
+    }
+   ]
+  },
+  {
+   "name": "Form B",
+   "questions": [
+    {
+     "stem": "M-mode displays:",
+     "media": [],
+     "options": [
+      "Flow direction in color",
+      "A two-dimensional image",
+      "Depth versus time along one scan line",
+      "Velocity versus time"
+     ],
+     "answer": 2,
+     "explanation": "M-mode plots depth against time along a single scan line."
+    },
+    {
+     "stem": "An M-mode cursor that crosses the IVC obliquely instead of perpendicular to its walls will:",
+     "media": [],
+     "options": [
+      "Underestimate the diameter",
+      "Overestimate the diameter",
+      "Have no effect on the diameter",
+      "Measure flow velocity"
+     ],
+     "answer": 1,
+     "explanation": "A cursor that cuts a tube obliquely crosses more than its true width, so the diameter is overestimated."
+    },
+    {
+     "stem": "TAPSE measures the systolic motion of the:",
+     "media": [],
+     "options": [
+      "Mitral annulus",
+      "Lateral tricuspid annulus toward the apex",
+      "Interventricular septum",
+      "Aortic root"
+     ],
+     "answer": 1,
+     "explanation": "TAPSE is the systolic excursion of the lateral tricuspid annulus toward the apex."
+    },
+    {
+     "stem": "A TAPSE of 22 mm suggests:",
+     "media": [],
+     "options": [
+      "RV infarction",
+      "Reduced RV systolic function",
+      "Severe pulmonary hypertension",
+      "Normal RV systolic function"
+     ],
+     "answer": 3,
+     "explanation": "TAPSE of 17 mm or more is normal, so 22 mm indicates normal RV systolic function."
+    },
+    {
+     "stem": "For EPSS, the M-mode cursor is placed:",
+     "media": [],
+     "options": [
+      "Through the tip of the anterior mitral leaflet in the parasternal long axis",
+      "Through the aortic valve",
+      "Through the IVC",
+      "Through the tricuspid annulus"
+     ],
+     "answer": 0,
+     "explanation": "For EPSS the cursor passes through the tip of the anterior mitral leaflet in the parasternal long axis."
+    },
+    {
+     "stem": "An EPSS of 4 mm most suggests:",
+     "media": [],
+     "options": [
+      "Mitral stenosis",
+      "Severely reduced LV ejection fraction",
+      "Normal LV systolic function",
+      "Pericardial tamponade"
+     ],
+     "answer": 2,
+     "explanation": "An EPSS under about 7 mm is consistent with normal LV systolic function."
+    },
+    {
+     "stem": "On IVC M-mode in a spontaneously breathing patient, the maximum diameter is 2.0 cm and the minimum is 0.8 cm. The collapsibility index is about:",
+     "media": [],
+     "options": [
+      "20%",
+      "40%",
+      "60%",
+      "80%"
+     ],
+     "answer": 2,
+     "explanation": "Collapsibility = (2.0 − 0.8) / 2.0 = 60%."
+    },
+    {
+     "stem": "An IVC narrower than 2.1 cm that collapses more than 50% with a sniff suggests:",
+     "media": [],
+     "options": [
+      "Low right atrial pressure (about 3 mmHg)",
+      "High right atrial pressure (about 15 mmHg)",
+      "RV failure",
+      "Pericardial tamponade"
+     ],
+     "answer": 0,
+     "explanation": "An IVC under 2.1 cm that collapses more than 50% with a sniff suggests a right atrial pressure of about 3 mmHg."
+    },
+    {
+     "stem": "Which lung M-mode pattern is shown?",
+     "media": [],
+     "options": [
+      "Seashore sign (lung sliding present)",
+      "Barcode or stratosphere sign (no lung sliding)",
+      "Sinusoid sign",
+      "B-lines"
+     ],
+     "needsImage": "Image B9",
+     "answer": null,
+     "explanation": ""
+    },
+    {
+     "stem": "A patient in shock has EPSS 16 mm, TAPSE 19 mm, and a plethoric IVC. This is most consistent with:",
+     "media": [],
+     "options": [
+      "Reduced LV systolic function",
+      "Hypovolemia",
+      "Normal cardiac function",
+      "Isolated RV failure"
+     ],
+     "answer": 0,
+     "explanation": "A wide EPSS with preserved TAPSE and a plethoric IVC is most consistent with reduced LV systolic function (cardiogenic shock)."
+    }
+   ]
+  },
+  {
+   "name": "Form C",
+   "questions": [
+    {
+     "stem": "M-mode is well suited to timing fast valve and wall motion because it:",
+     "media": [],
+     "options": [
+      "Samples a single line very rapidly",
+      "Displays color flow",
+      "Has a wider field of view",
+      "Needs no 2D image"
+     ],
+     "answer": 0,
+     "explanation": "Because M-mode samples one line very rapidly, it has very high temporal resolution for timing fast motion."
+    },
+    {
+     "stem": "Before recording M-mode, the operator should first:",
+     "media": [],
+     "options": [
+      "Optimize the 2D image and place the cursor through the structure of interest",
+      "Turn on color Doppler",
+      "Increase depth to maximum",
+      "Freeze the 2D image"
+     ],
+     "answer": 0,
+     "explanation": "Optimize the 2D image first, then place the cursor through the structure you want to measure."
+    },
+    {
+     "stem": "TAPSE is measured at the:",
+     "media": [],
+     "options": [
+      "Mitral annulus",
+      "Lateral tricuspid annulus in the apical four-chamber view",
+      "Subcostal IVC",
+      "Aortic root in the parasternal long axis"
+     ],
+     "answer": 1,
+     "explanation": "TAPSE is measured at the lateral tricuspid annulus in the apical four-chamber view."
+    },
+    {
+     "stem": "A TAPSE of 14 mm suggests:",
+     "media": [],
+     "options": [
+      "Normal RV systolic function",
+      "Reduced RV systolic function",
+      "Hyperdynamic RV",
+      "Pulmonary embolism is excluded"
+     ],
+     "answer": 1,
+     "explanation": "TAPSE below about 17 mm indicates reduced RV systolic function."
+    },
+    {
+     "stem": "EPSS is the distance between:",
+     "media": [],
+     "options": [
+      "The anterior mitral leaflet E-point and the interventricular septum",
+      "The posterior mitral leaflet and the LV posterior wall",
+      "The aortic valve and the septum",
+      "The tricuspid leaflet and the RV free wall"
+     ],
+     "answer": 0,
+     "explanation": "EPSS is the distance from the E-point of the anterior mitral leaflet to the interventricular septum."
+    },
+    {
+     "stem": "An EPSS of 11 mm most suggests:",
+     "media": [],
+     "options": [
+      "Normal LV systolic function",
+      "Reduced LV ejection fraction",
+      "Hypovolemia",
+      "Pericardial tamponade"
+     ],
+     "answer": 1,
+     "explanation": "An EPSS above about 7 mm suggests a reduced LV ejection fraction."
+    },
+    {
+     "stem": "On IVC M-mode in a spontaneously breathing patient, the maximum diameter is 1.8 cm and the minimum is 0.6 cm. The collapsibility index is about:",
+     "media": [],
+     "options": [
+      "33%",
+      "50%",
+      "67%",
+      "90%"
+     ],
+     "answer": 2,
+     "explanation": "Collapsibility = (1.8 − 0.6) / 1.8, about 67%."
+    },
+    {
+     "stem": "On IVC M-mode, collapse of more than 50 percent with spontaneous breathing suggests:",
+     "media": [],
+     "options": [
+      "Low right atrial pressure",
+      "High right atrial pressure",
+      "RV failure",
+      "Pericardial tamponade"
+     ],
+     "answer": 0,
+     "explanation": "More than 50% collapse with spontaneous breathing suggests a low right atrial pressure."
+    },
+    {
+     "stem": "Which lung M-mode pattern is shown?",
+     "media": [],
+     "options": [
+      "Seashore sign (lung sliding present)",
+      "Barcode or stratosphere sign (no lung sliding)",
+      "Sinusoid sign",
+      "B-lines"
+     ],
+     "needsImage": "Image C9",
+     "answer": null,
+     "explanation": ""
+    },
+    {
+     "stem": "A hypotensive, spontaneously breathing patient has TAPSE 20 mm, EPSS 3 mm, and a 1.0 cm IVC that collapses more than 50%. This is most consistent with:",
+     "media": [],
+     "options": [
+      "Cardiogenic shock",
+      "Hypovolemic or distributive shock with preserved cardiac function",
+      "RV failure",
+      "Pericardial tamponade"
+     ],
+     "answer": 1,
+     "explanation": "Normal TAPSE and EPSS with a small, collapsing IVC fits a hypovolemic or distributive state with preserved cardiac function."
+    }
+   ]
+  }
  ]
-}
-</script>
+}</script>
 <!-- ============ end of question bank ============ -->
 
 <script>
