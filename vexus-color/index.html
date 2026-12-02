@@ -3,198 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VExUS Color &amp; Spectral Lab</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>VExUS Color &amp; Spectral Doppler Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: scanner on the left (2D with color box and gate, spectral strip under it), step card and machine controls on the right. Dark only, like the console. */
-:root{--bg:#080b10;--panel:#0f141b;--panel2:#151c25;--line:#212b37;--line2:#2c3846;--text:#fff;--soft:#c9d3de;--muted:#8392a3;--accent:#4cc9f0;--accent-ink:#04222d;--good:#3ee08f;--bad:#ff6b81;--warn:#ffd23f;--red:#ff5a4a;--blue:#3d8bff;color-scheme:dark}
-*{box-sizing:border-box}
+/* VOICE: clinical console. IDEA: the ultrasound machine screen, but every image is a real patient study.
+   PICTURE: the real 2D/color clip, then the real spectral strip with calipers. COLOUR/TYPE: dark console as in the original lab.
+   LAYOUT: real images left, reading card and grade right; stacks on phones. */
+:root{--bg:#080b10;--panel:#0f141b;--panel2:#151c25;--line:#212b37;--line2:#2c3846;--text:#fff;--soft:#c9d3de;--muted:#8392a3;--accent:#4cc9f0;--accent-ink:#04222d;--good:#3ee08f;--bad:#ff6b81;--warn:#ffd23f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1220px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:14px}
-.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px}
+.kicker{font-size:.78rem;color:var(--muted);font-weight:600;margin-bottom:4px}
 h1{font-size:1.45rem;line-height:1.2;margin:0;font-weight:700;text-wrap:balance}
-.sub{color:var(--muted);font-size:.86rem;margin-top:4px;max-width:64ch}
+.sub{color:var(--muted);font-size:.86rem;margin-top:4px;max-width:66ch}
 .logo{display:block;flex:0 0 auto;background:#fff;border-radius:10px;padding:4px 8px}
 .logo img{display:block;height:60px;width:auto}
 @media (max-width:520px){.logo img{height:38px}}
 .pbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:10px}
-.pbar label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
-select{background:var(--panel2);color:#fff;border:1px solid var(--line2);border-radius:10px;padding:7px 10px;font:500 .86rem Inter,sans-serif;min-width:0;max-width:100%}
+.pbar .lab{font-size:.8rem;color:var(--muted);font-weight:700}
+select{background:var(--panel2);color:#fff;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font:500 .9rem Inter,sans-serif;max-width:100%}
 .tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:4px 11px;font:600 .78rem "JetBrains Mono",monospace;color:var(--soft);white-space:nowrap}
 .tag.warn{border-color:rgba(255,210,63,.6);color:var(--warn)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{background:transparent;color:var(--soft);border:0;border-radius:7px;padding:8px 12px;font:500 .86rem Inter,sans-serif;cursor:pointer;min-height:38px}
+.seg button:hover{color:#fff}
+.seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.seg button .n{font:600 .72rem "JetBrains Mono",monospace;opacity:.7;margin-left:5px}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
-.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:600 .92rem Inter,sans-serif;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:600 .92rem Inter,sans-serif;padding:10px 14px;cursor:pointer;white-space:nowrap}
 .tabs button.on{color:#fff;border-bottom-color:var(--accent)}
 .tabs button:hover{color:#fff}
+.tstrip{border-bottom:1px solid var(--line2);background:#000}.tstrip canvas{display:block;width:100%}
+.tabs .stp{display:block;font:700 .72rem Inter,sans-serif;color:var(--accent);margin-bottom:1px}
 .tabs .tk{display:inline-block;width:16px;color:var(--good);font-weight:700}
 .stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
-@media (max-width:900px){.stage{grid-template-columns:1fr}}
-.main,.side{display:grid;gap:10px;min-width:0}
-.panel{background:#000;border:1px solid var(--line2);border-radius:14px;overflow:hidden;position:relative}
-canvas{display:block;width:100%}
-#c2d{aspect-ratio:1.28/1;max-width:100%;cursor:crosshair;touch-action:none}
-#csp{height:250px;cursor:crosshair;touch-action:none}
-@media (max-width:600px){#csp{height:220px}}
-.gstat{padding:9px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:.85rem;color:var(--soft);min-height:40px}
-.gstat b{color:#fff}.gstat .ok{color:var(--good);font-weight:700}.gstat .no{color:var(--warn);font-weight:700}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.main,.side{display:grid;gap:10px}
+.panel{background:#000;border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line2);font-size:.82rem;color:var(--soft);font-weight:600}
+.media{position:relative;background:#000}
+.media img,.media video{display:block;width:100%;height:auto;max-height:640px;object-fit:contain}
+.media canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.wm{position:absolute;top:2.5%;right:9%;width:11%;max-width:110px;opacity:.92;pointer-events:none;z-index:2}
+.pair .wm{width:14%;right:7%}
+.phr{display:flex;align-items:center;gap:10px}.lbtn{min-height:28px;padding:3px 12px}
+.mks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mk{position:absolute;transform:translate(-50%,-50%);font:700 13px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.7);padding:1px 7px;border-radius:5px;pointer-events:none;white-space:nowrap}
+.stackp figure{margin:0;border-bottom:1px solid var(--line2)}.stackp figcaption{font-size:.9rem;color:var(--soft);padding:8px 12px;background:var(--panel)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;background:#000}
+.pair figure{margin:0}.pair figcaption{font-size:.84rem;color:var(--muted);padding:4px 8px;text-align:center}
+@media (max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}}
+.modes{display:flex;gap:6px}
+.console{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:10px 14px}
+.clab{font-size:.78rem;color:var(--muted);font-weight:700}
+.console .mode{min-width:86px;justify-content:center;min-height:38px}
+.pulse{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}50%{box-shadow:0 0 0 5px rgba(255,210,63,.5)}}@media (prefers-reduced-motion:reduce){.pulse{animation:none;box-shadow:0 0 0 3px rgba(255,210,63,.7)}}
+.tasks{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:8px}.task{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
+.tick{width:24px;height:24px;border-radius:50%;background:var(--line2);color:#fff;font:700 .74rem 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center}
+.task.done .tick{background:var(--good);color:#04220f}.task.cur .tick{background:var(--accent);color:var(--accent-ink)}
+.tt{font-weight:600;font-size:.9rem;color:#fff;padding-top:2px}.task.done .tt,.task.todo .tt{color:var(--muted);font-weight:500}
+.tact{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.qwrap{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.link{background:none;border:0;color:var(--accent);font:600 .82rem Inter,sans-serif;padding:0;cursor:pointer}
+.mode:disabled{opacity:.4;cursor:default}
+.media .pairCv{position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;cursor:move;touch-action:none}
+.media .spC{position:static;display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+.gstat{padding:9px 12px;font-size:.85rem;color:var(--soft);background:var(--panel2);border-top:1px solid var(--line2)}.gstat b{color:#fff}
+#acqCv{touch-action:none}
+.mode{border:1px solid var(--line2);background:var(--panel2);color:var(--soft);border-radius:8px;padding:5px 12px;font:700 .8rem Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:7px;min-height:32px}
+.mode .led{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.mode[aria-pressed=true]{color:#fff;border-color:var(--accent)}
+.mode[aria-pressed=true] .led{background:var(--good);box-shadow:0 0 8px var(--good)}
+.cap{padding:9px 12px;font-size:.85rem;color:var(--soft);border-top:1px solid var(--line2);background:var(--panel)}
+.cap b{color:#fff}
+.empty{padding:34px 18px;text-align:center;color:var(--muted);font-size:.88rem;border:1px dashed var(--line2);border-radius:12px;margin:12px;background:var(--panel)}
+.empty b{color:var(--soft)}
 .spbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line2);background:var(--panel)}
-.cine{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font:700 .8rem Inter,sans-serif;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
-.chip{background:var(--panel2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:500 .8rem Inter,sans-serif;cursor:pointer}
+.cine{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font:700 .82rem Inter,sans-serif;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);min-height:34px}
 .chip[aria-pressed=true]{border-color:var(--accent);color:#fff;background:rgba(76,201,240,.15)}
-.chip:disabled{opacity:.4;cursor:default}
+.chip{background:var(--panel2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font:500 .82rem Inter,sans-serif;cursor:pointer;min-height:34px}
+.chip:hover{border-color:var(--accent);color:#fff}
 .meas{padding:9px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:.85rem;color:var(--soft);min-height:40px}
 .meas b{color:#fff;font-family:"JetBrains Mono",monospace}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.card h2{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px;font-weight:700;color:var(--soft);display:flex;align-items:center;gap:6px}
-.row{margin:11px 0}.row:first-child{margin-top:0}.row:last-child{margin-bottom:0}
-.lbl{display:flex;align-items:center;gap:6px;font-size:.84rem;color:var(--soft);margin-bottom:6px;font-weight:500}
-.lbl b{color:#fff;font-weight:700;font-family:"JetBrains Mono",monospace;font-size:.86rem;margin-left:auto}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--accent) var(--pct,50%),var(--line2) var(--pct,50%));outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--accent);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent);cursor:pointer}
-.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
-.seg button{flex:1 1 auto;background:transparent;color:var(--soft);border:0;border-radius:7px;padding:7px 8px;font:500 .8rem Inter,sans-serif;cursor:pointer}
-.seg button:hover{color:#fff}
-.seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mode{border:1px solid var(--line2);background:var(--panel2);color:var(--soft);border-radius:10px;padding:9px 10px;font:700 .86rem Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.mode .led{width:9px;height:9px;border-radius:50%;background:var(--line2)}
-.mode[aria-pressed=true]{color:#fff;border-color:var(--accent)}
-.mode[aria-pressed=true] .led{background:var(--good);box-shadow:0 0 8px var(--good)}
-.btn{background:var(--panel2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font:500 .8rem Inter,sans-serif;cursor:pointer}
+.card h2{font-size:.82rem;margin:0 0 10px;font-weight:700;color:var(--soft);display:flex;align-items:center;gap:6px}
+.btn{background:var(--panel2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:500 .84rem Inter,sans-serif;cursor:pointer;min-height:36px}
 .btn:hover{border-color:var(--accent);color:#fff}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
-.qm{flex:0 0 auto;width:19px;height:19px;border-radius:50%;border:1px solid var(--accent);background:transparent;color:var(--accent);font:700 .7rem Inter,sans-serif;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;vertical-align:middle}
+.qm{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1px solid var(--accent);background:transparent;color:var(--accent);font:700 .7rem Inter,sans-serif;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .qm:hover{background:var(--accent);color:var(--accent-ink)}
 .pop{position:absolute;z-index:50;background:#1b2531;border:1px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:.84rem;color:var(--soft);box-shadow:0 12px 32px rgba(0,0,0,.55)}
-.pop .ph{font-weight:700;color:#fff;margin-bottom:4px}.pop b{color:#fff}
+.pop .pt{font-weight:700;color:#fff;margin-bottom:4px}.pop b{color:#fff}
 .pop ul{margin:6px 0 0;padding-left:18px}.pop li{margin:3px 0}
 :focus-visible{outline:2px solid var(--warn);outline-offset:2px}
-.tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.task{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
-.tick{width:24px;height:24px;border-radius:50%;background:var(--line2);color:#fff;font:700 .74rem "JetBrains Mono",monospace;display:flex;align-items:center;justify-content:center}
-.task.done .tick{background:var(--good);color:#04220f}
-.task.cur .tick{background:var(--accent);color:var(--accent-ink)}
-.tt{font-weight:600;font-size:.9rem;color:#fff;padding-top:2px}
-.task.done .tt{color:var(--muted);font-weight:500}
-.task.todo .tt{color:var(--muted);font-weight:500}
-.tx{font-size:.85rem;color:var(--soft);margin-top:3px}.tx b{color:#fff}
-.tact{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
-.hintbox{margin-top:7px;font-size:.82rem;color:var(--soft);padding:7px 10px;border-left:3px solid var(--warn);background:rgba(255,210,63,.06);border-radius:0 8px 8px 0}
-.qwrap{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.qtext{font-size:.9rem;font-weight:600;margin:0 0 8px;color:#fff;display:flex;gap:6px;align-items:flex-start}
+.tx{font-size:.88rem;color:var(--soft);margin:0 0 10px}.tx b{color:#fff}
+.qtext{font-size:.92rem;font-weight:600;margin:0 0 8px;color:#fff;display:flex;gap:6px;align-items:flex-start}
 .qopts{display:grid;gap:6px}
-.qopts button{text-align:left;background:var(--panel2);color:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font:500 .85rem Inter,sans-serif;cursor:pointer}
+.qopts button{text-align:left;background:var(--panel2);color:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:500 .86rem Inter,sans-serif;cursor:pointer}
 .qopts button:hover:not(:disabled){border-color:var(--accent);color:#fff}
 .qopts button.right{border-color:var(--good);background:rgba(62,224,143,.12);color:#fff}
 .qopts button.wrong{border-color:var(--bad);background:rgba(255,107,129,.1)}
 .qopts button:disabled{cursor:default}
-.qfb{margin-top:8px;padding:8px 11px;border-radius:10px;background:var(--panel2);font-size:.84rem;color:var(--soft)}
+.qfb{margin-top:8px;padding:8px 11px;border-radius:10px;background:var(--panel2);font-size:.85rem;color:var(--soft)}
 .qfb.ok{border:1px solid rgba(62,224,143,.5)}.qfb.no{border:1px solid rgba(255,107,129,.5)}
 .qfb b{color:#fff}
-.link{background:none;border:0;color:var(--accent);font:600 .8rem Inter,sans-serif;padding:0;cursor:pointer}
-.reads{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.84rem;margin-bottom:10px}
+.reads{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.85rem;margin-bottom:10px}
 .reads span:nth-child(odd){color:var(--muted)}.reads span:nth-child(even){color:#fff}
 .gopts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.gopts button{background:var(--panel2);color:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 0;font:700 .9rem "JetBrains Mono",monospace;cursor:pointer}
+.gopts button{background:var(--panel2);color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 0;font:700 .95rem "JetBrains Mono",monospace;cursor:pointer}
 .gopts button:hover:not(:disabled){border-color:var(--accent)}
 .gopts button.right{border-color:var(--good);background:rgba(62,224,143,.14)}
 .gopts button.wrong{border-color:var(--bad);background:rgba(255,107,129,.1)}
 .note{font-size:.8rem;color:var(--muted);margin:0}
-.pulse{animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}50%{box-shadow:0 0 0 5px rgba(255,210,63,.5)}}
-@media (prefers-reduced-motion:reduce){.pulse{animation:none;box-shadow:0 0 0 3px rgba(255,210,63,.7)}}
+.gstep{margin:0 0 10px}.gstep:last-of-type{margin-bottom:12px}
+.gstep .gl{font-size:.8rem;color:var(--soft);font-weight:600;margin-bottom:5px;display:flex;justify-content:space-between;gap:6px}
+.gstep .gl .use{font-weight:500}
+.gseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.gseg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gseg button{background:var(--panel2);color:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 4px;font:500 .78rem Inter,sans-serif;cursor:pointer;min-height:36px;line-height:1.2}
+.gseg button:hover:not(:disabled){border-color:var(--accent);color:#fff}
+.gseg button.on.n{background:rgba(62,224,143,.16);border-color:var(--good);color:#fff}
+.gseg button.on.m{background:rgba(255,210,63,.14);border-color:var(--warn);color:#fff}
+.gseg button.on.s{background:rgba(255,107,129,.16);border-color:var(--bad);color:#fff}
+.gseg button:disabled{opacity:.35;cursor:default}
+.gres{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.gres .num{font:700 2.4rem/1 "JetBrains Mono",monospace;grid-row:span 2}
+.gres .lvl{font-weight:700;color:#fff}.gres .why{font-size:.82rem;color:var(--soft)}
+.gbar{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:10px}.gbar span{height:6px;border-radius:3px;background:var(--line2)}
+.gbar span.lit0{background:#3ee08f}.gbar span.lit1{background:#ffd23f}.gbar span.lit2{background:#ff9f43}.gbar span.lit3{background:#ff6b81}
+.need{margin:0;padding-left:18px;font-size:.84rem;color:var(--soft)}.need li{margin:2px 0}
+.need .have{color:var(--good)}
 details{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
 summary{cursor:pointer;font-weight:600;font-size:.9rem}
 .ref{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
-@media (max-width:800px){.ref{grid-template-columns:1fr}}
-.ref h3{font-size:.84rem;margin:0 0 4px;color:#fff}
-.ref ul{margin:0;padding-left:18px}.ref li{font-size:.83rem;color:var(--soft);margin:3px 0}
+@media (max-width:800px){.ref{grid-template-columns:minmax(0,1fr)}}
+.ref h3{font-size:.86rem;margin:0 0 4px;color:#fff}
+.ref ul{margin:0;padding-left:18px}.ref li{font-size:.84rem;color:var(--soft);margin:3px 0}
 li::marker{color:var(--accent)}
-.gtable{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:12px}
+.gtable{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:12px}
 .gtable th,.gtable td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;color:var(--soft)}
 .gtable th{color:#fff;font-weight:600}
-.tblwrap{overflow-x:auto}
-.console{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;display:grid;gap:12px}
-.crow1{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.cgrp{display:flex;align-items:center;gap:8px}
-.clab{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:5px}
-.console .modes{display:flex;gap:8px}.console .mode{min-width:92px}
-.crow2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 18px;align-items:end}
-.cgrp .seg button{padding:6px 9px}
-.knob{min-width:0}.knob .lbl{margin-bottom:5px;white-space:nowrap;font-size:.8rem}.knob .lbl b{font-size:.8rem}
-.knob .seg button{padding:7px 9px}
-.optst{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.8rem;min-height:30px}
-.optst .ok{color:var(--good);font-weight:700}.optst .no{color:var(--warn);font-weight:700}
-.foot{margin-top:14px;text-align:center;font-size:.76rem;color:var(--muted)}
+.foot{margin-top:14px;text-align:center;font-size:.78rem;color:var(--muted)}
 </style>
 </head>
 <body>
-
-
 <div class="wrap">
   <header>
     <div>
-      <div class="eyebrow">Pulmonary POCUS · Doppler Lab</div>
-      <h1>VExUS Color &amp; Spectral Lab</h1>
-      <div class="sub">Find each vein with color Doppler, place the pulsed wave gate, and read the spectral waveform. Then grade the patient.</div>
+      <div class="kicker">Pulmonary POCUS · Doppler Lab</div>
+      <h1>VExUS Color &amp; Spectral Doppler Lab</h1>
+      <div class="sub">Watch the color Doppler clip, read the spectral waveform, measure it, then grade the patient.</div>
     </div>
-    <a class="logo" href="https://www.pulmonarypocus.com" target="_top" title="Pulmonary POCUS"><img src="https://images.squarespace-cdn.com/content/v1/63013e6bdeceb945f6ef2c81/fa4452e4-b6ce-4a39-8305-3451556f8cf3/Pulmanary+Procus+Design+Final.jpg?format=300w" alt="Pulmonary POCUS logo"></a>
+    <a class="logo" href="https://www.pulmonarypocus.com" target="_top" title="Pulmonary POCUS"><img src="logo-site.png" alt="Pulmonary POCUS logo" onerror="this.parentNode.hidden=true"></a>
   </header>
 
   <div class="pbar">
-    <label for="patSel">Patient</label>
-    <select id="patSel"></select>
-    <button class="btn" id="mystery">Mystery patient</button>
-    <label for="caseSel">Fellow cases</label>
-    <select id="caseSel"><option value="">Select patient</option></select>
-    <span class="tag" id="ivcTag"></span>
-    <span class="tag" id="rhTag"></span>
+    <div class="seg" id="modeSeg" role="group" aria-label="Mode" hidden><button data-v="lib" class="on">Pattern library</button><button data-v="pat">Patients</button></div>
+    <button class="btn" id="mystery">Test yourself</button>
+    <span id="patWrap" hidden><span class="lab">Patient </span><select id="patSel"></select></span>
+    <span class="tag" id="ivcTag" hidden></span><span class="tag" id="rhTag" hidden></span>
   </div>
 
-  <nav class="tabs" id="vtabs" aria-label="Vessel">
-    <button data-v="hv" class="on"><span class="tk" id="tk-hv"></span>Hepatic vein</button>
-    <button data-v="pv"><span class="tk" id="tk-pv"></span>Portal vein</button>
-    <button data-v="irv"><span class="tk" id="tk-irv"></span>Intrarenal vein</button>
-  </nav>
+  <nav class="tabs" id="vtabs" aria-label="View"></nav>
+  <div class="pbar" id="pattBar"><span class="lab">Pattern</span><div class="seg" id="pattSeg" role="group" aria-label="Pattern"></div><span class="note" id="exNav"></span></div>
 
   <div class="stage">
-    <div class="main">
-      <div class="console" id="knobs" aria-label="Machine controls">
-        <div class="crow1">
-          <div class="cgrp"><span class="clab">Preset <button class="qm" data-tip="preset" aria-label="About presets">?</button></span>
-            <div class="seg" id="presetSeg"><button data-v="card">Cardiac</button><button data-v="abd" class="on">Abdominal</button></div></div>
-          <div class="cgrp modes"><button class="mode" id="colorBtn" aria-pressed="false"><span class="led"></span>Color</button><button class="mode" id="pwBtn" aria-pressed="false"><span class="led"></span>PW</button></div>
-          <div class="cgrp"><span class="clab">Sweep</span><div class="seg" id="swSeg"><button data-v="25">25</button><button data-v="50" class="on">50</button><button data-v="66.7">66.7</button></div></div>
-        </div>
-        <div class="optst" id="optSt"></div>
-        <div class="crow2">
-          <div class="knob"><div class="lbl">Color scale <button class="qm" data-tip="scale" aria-label="About the color scale">?</button><b><span id="csV">38</span> cm/s</b></div><input id="cs" type="range" min="5" max="100" step="1" value="38" aria-label="Color scale"></div>
-          <div class="knob"><div class="lbl">Color gain <button class="qm" data-tip="gain" aria-label="About color gain">?</button><b id="cgV">50</b></div><input id="cg" type="range" min="0" max="100" step="1" value="50" aria-label="Color gain"></div>
-          <div class="knob"><div class="lbl">PW scale <b><span id="psV">40</span> cm/s</b></div><input id="ps" type="range" min="5" max="100" step="1" value="40" aria-label="PW scale"></div>
-          <div class="knob"><div class="lbl">Baseline <button class="qm" data-tip="baseline" aria-label="About the baseline">?</button><b id="blV">0</b></div><input id="bl" type="range" min="-80" max="80" step="5" value="0" aria-label="Baseline"></div>
-        </div>
-      </div>
-      <div class="panel" id="p2d"><canvas id="c2d" aria-label="2D image with color Doppler box and pulsed wave gate. Drag to move them."></canvas></div>
-      <div class="gstat" id="gstat"></div>
-      <div class="panel" id="psp"><canvas id="csp" aria-label="Spectral Doppler display. Click to place calipers."></canvas>
-        <div class="spbar">
-          <button class="cine" id="freeze">❚❚ Freeze</button>
-          <button class="chip" id="labBtn" aria-pressed="true">Wave labels</button>
-          <button class="chip" id="clrBtn">Clear calipers</button>
-          <button class="qm" data-tip="spectral" aria-label="How to read and measure the spectral display">?</button>
-        </div>
-      </div>
-      <div class="meas" id="meas"></div>
-    </div>
-
+    <div class="main" id="mainCol"></div>
     <aside class="side">
-      <div class="card" id="steps"></div>
-      <div class="card" id="grade"></div>
+      <div class="card" id="readCard"></div>
+      <div class="card" id="gradeCard" hidden></div>
+      <div class="card" id="calcCard"></div>
     </aside>
   </div>
 
@@ -202,457 +182,490 @@ li::marker{color:var(--accent)}
     <summary>Quick reference</summary>
     <div class="ref">
       <div><h3>Hepatic vein</h3><ul>
-        <li>Abdominal preset, scale about 40 cm/s. Blue = flow away from the probe toward the IVC.</li>
-        <li>Gate in any hepatic vein, 1 to 2 cm from the IVC junction.</li>
+        <li>Abdominal preset, scale about 40 cm/s. Gate 1 to 2 cm from the IVC junction.</li>
         <li>Read with the ECG: A after P, S with the QRS, V at end systole, D after the T wave.</li>
         <li>S &gt; D normal; S &lt; D mild; S reversal severe.</li></ul></div>
       <div><h3>Portal vein</h3><ul>
-        <li>Red = flow toward the probe (hepatopetal). A mosaic vessel beside it is the hepatic artery.</li>
-        <li>Gate distally within the portal vein, away from the artery. Lower the PW scale.</li>
+        <li>Red = flow toward the probe (hepatopetal). Gate away from the hepatic artery.</li>
         <li>PVPF = (Vmax − Vmin) ÷ Vmax × 100.</li>
         <li>Under 30% normal; 30 to 49% mild; 50% or more severe.</li></ul></div>
       <div><h3>Intrarenal vein</h3><ul>
-        <li>Abdominal preset, color scale under 20 cm/s, raise color gain slowly.</li>
-        <li>Gate an interlobar pair: artery above the baseline, vein below.</li>
+        <li>Color scale under 20 cm/s; gate an interlobar pair: artery above the baseline, vein below.</li>
         <li>Continuous normal; biphasic S and D mild; D only (monophasic) severe.</li>
-        <li>Hardest view; not validated in CKD or kidney transplant.</li></ul></div>
+        <li>Not validated in CKD or kidney transplant.</li></ul></div>
     </div>
-    <div class="tblwrap"><table class="gtable"><thead><tr><th>IVC</th><th>Severe Doppler patterns</th><th>VExUS grade</th></tr></thead>
-      <tbody><tr><td>2 cm or less</td><td>Any</td><td>0</td></tr><tr><td>Over 2 cm</td><td>None</td><td>1</td></tr><tr><td>Over 2 cm</td><td>One</td><td>2</td></tr><tr><td>Over 2 cm</td><td>Two or three</td><td>3</td></tr></tbody></table></div>
+    <div style="overflow-x:auto"><table class="gtable"><thead><tr><th>IVC</th><th>Severe Doppler patterns</th><th>VExUS grade</th></tr></thead>
+      <tbody><tr><td>Under 2 cm</td><td>Any</td><td>0</td></tr><tr><td>2 cm or more</td><td>None</td><td>1</td></tr><tr><td>2 cm or more</td><td>One</td><td>2</td></tr><tr><td>2 cm or more</td><td>Two or three</td><td>3</td></tr></tbody></table></div>
   </details>
-  <p class="foot">Schematic educational model. Velocities and anatomy are representative, not patient specific. pulmonarypocus.com</p>
+  <p class="foot">Real patient images, de-identified, shown for education. pulmonarypocus.com</p>
 </div>
 
 <script>
-(function(){
+{
 "use strict";
 const $=id=>document.getElementById(id);
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const G=(x,m,s)=>Math.exp(-0.5*((x-m)/s)*((x-m)/s));
-function h2(i,j){const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x);}
-function vn(x,y){const i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);const a=h2(i,j),b=h2(i+1,j),c=h2(i,j+1),d=h2(i+1,j+1);return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy;}
-const HALF=33,SVL=0.4,R0=2.2;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ================= geometry helpers ================= */
-function segNear(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=clamp(t,0,1);const qx=ax+t*dx,qy=ay+t*dy,L=Math.sqrt(l)||1;return {d:Math.hypot(px-qx,py-qy),tx:dx/L,ty:dy/L,t};}
-function polyNear(px,py,pts){let b=null;for(let i=0;i<pts.length-1;i++){const r=segNear(px,py,pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]);if(!b||r.d<b.d){b=r;b.u=(i+r.t)/(pts.length-1);}}return b;}
-const rOf=(f,n)=>f.tap>0?f.r*(0.5+0.5*n.u):f.tap<0?f.r*(1-0.38*n.u):f.r;
-function offsetPoly(pts,o){return pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];let tx=b[0]-a[0],ty=b[1]-a[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;return [p[0]-ty*o,p[1]+tx*o];});}
-const sp=(x,y)=>Math.max(0.05,1+0.95*(vn(x*12+3.1,y*22+1.7)-0.5)+0.6*(vn(x*25+5,y*41+3)-0.5)+0.35*(h2(Math.floor(x*45),Math.floor(y*70))-0.5))*0.6;
-const liv=(x,y)=>0.5*(0.9+0.2*vn(x*0.55+4,y*0.55+2));
-function wallI(dr,x,y){if(dr<0.09)return 1.15;if(dr<0.62)return 0.3+(vn(x*1.8,dr*10)>0.72?0.55:0);if(dr<1.32)return 0.36*(0.75+0.5*Math.abs(Math.sin(dr*28+vn(x*1.2,y)*2.5)));if(dr<1.47)return 1.25;return null;}
+/* =====================================================================
+   MEDIA LIBRARY: real studies only. Add a study by pushing an object into
+   LIB[view][pattern]. Fields:
+     acq:  {src, type:'video'|'img', cap}   2D / color clip (optional)
+     spec: {src, cap, cal}                  spectral image (optional for IVC)
+     cal:  calibration as fractions of the image's natural width/height:
+           y0 = baseline, d20 = height of 20 cm/s, area = [x0,y0,x1,y1] of the trace
+     ivc:  diameter in cm (IVC studies only)
+   Patterns: n normal, m mild, s severe. IVC uses n (under 2 cm) and s (2 cm or more).
+   ===================================================================== */
+const HV_ACQ={marks:[{t:'Hepatic vein',x:.76,y:.27,ax:.53,ay:.41},{t:'IVC',x:.28,y:.80,ax:.46,ay:.61}],pair:'hv-color-clean.mp4',still:'hv-2d-still.jpg',title:'Subcostal: hepatic vein into the IVC',
+       cap:'Same patient as the 2.39 cm IVC. The hepatic vein fills blue in color: flow away from the probe, toward the IVC and heart. The 2D view is a single real frame from the same recording.'};
+const HV_SCAN={pair:true,apex:[.575,.107],box:{x:.475,y:.44,r:.07},
+       boxZones:[{x:.45,y:.62,r:.08,msg:'That box is over the IVC. Move it up onto the hepatic vein draining into it.'}],
+       boxMiss:'No flow in the box. Drag it over the hepatic vein, the dark tube running down into the IVC.',
+       boxDone:'Color fills the hepatic vein: blue, flow away from the probe toward the heart. Now press <b>PW</b>.',
+       gate:{x:.475,y:.47,r:.05},
+       zones:[{x:.43,y:.585,r:.045,msg:'Too close to the IVC junction. Flow there is turbulent and mixes with the IVC. Slide the gate 1 to 2 cm back up the hepatic vein.'},
+              {x:.40,y:.63,r:.075,msg:'That is the IVC, not the hepatic vein. Move the gate up into the hepatic vein.'}],
+       miss:'No color flow under the gate. Put it inside the hepatic vein, 1 to 2 cm before it joins the IVC.',
+       done:'Good gate: inside the hepatic vein, 1 to 2 cm from the IVC junction.'};
+const PV_ACQ={ar:1048/790,pair:'pv-color-clean.mp4',still:'pv-2d-still.jpg',title:'Portal vein',marks:[{t:'Portal vein',x:.33,y:.80,ax:.585,ay:.665}],
+  cap:'Practice clip: the portal vein fills red in color, flow toward the probe and into the liver (hepatopetal). The 2D view is a real frame from this clip with the color removed. The spectral tracing below is from a different study.'};
+const PV_SCAN={pair:true,apex:[.589,.045],box:{x:.62,y:.62,r:.08},measure:true,
+  txt:{vessel:'portal vein',boxHint:'Drag the color box over the portal vein, the dark tube running diagonally in the middle of the image.',
+    findT:'Color the portal vein',findX:'Press <b>Color</b> and drag the box over the portal vein. Red means flow toward the probe, into the liver.',
+    gateT:'Gate the portal vein',gateX:'Press <b>PW</b>, then drag the gate (the two short lines) into the middle of the portal vein, clear of the walls.'},
+  boxZones:[],boxMiss:'No flow in the box. Drag it over the portal vein, the dark tube running diagonally in the middle of the image.',
+  boxDone:'Color fills the portal vein red: flow toward the probe, into the liver. Now press <b>PW</b>.',
+  gate:{x:.62,y:.62,r:.06},zones:[],
+  miss:'No color flow under the gate. Put it in the middle of the red portal vein.',
+  done:'Good gate: in the middle of the portal vein.'};
+const IRV_ACQ={pair:'irv-pair10.mp4',inbox:true,split2:true,cscale:18,still:'irv-2d-still.jpg',title:'Kidney, depth 10 cm',marks:[{t:'Interlobar vessels',x:.22,y:.62,ax:.455,ay:.43}],
+  cap:'Practice clip: the kidney at 10 cm depth with a low color scale (±18 cm/s). Interlobar arteries and veins light up red and blue as paired dots and short lines. Before color is on the image is a still frame; once color is on the clip plays, with color only inside your color box. The spectral tracing below is from a different study.'};
+const IRV_SCAN={pair:true,apex:[.50,0],sz:[.17,.19],box:{x:.497,y:.436,r:.09},
+  txt:{vessel:'interlobar vessels',boxHint:'Drag the color box over the middle of the kidney, where the interlobar vessels run.',
+    findT:'Find the interlobar vessels with color',findX:'Press <b>Color</b> and drag the box over the middle of the kidney. The scale is already low (±18 cm/s), so slow renal flow fills in.',
+    gateT:'Gate an interlobar artery and vein',gateX:'Press <b>PW</b>, then drag the gate onto a red and blue pair inside the color box. The artery shows above the baseline, the vein below.'},
+  boxZones:[],boxMiss:'No flow in the box. Drag it over the middle of the kidney.',
+  boxDone:'Color fills the interlobar vessels: red toward the probe, blue away. Now press <b>PW</b>.',
+  gate:{x:.457,y:.373,r:.08},zones:[],
+  miss:'No vessel pair under the gate. Put it on a red and blue pair near the middle of the color box.',
+  done:'Good gate: on an interlobar artery and vein pair.'};
+const LIB={
+ ivc:{n:[],s:[]},
+ hv:{
+  n:[{acq:{...HV_ACQ,cap:'Acquisition clip: the hepatic vein drains into the IVC and fills blue with color. Practice clip from another patient; the S > D tracing below is from a different patient.'},scan:HV_SCAN,
+     spec:{src:'hv-normal-spec.jpg',
+     cap:'Each cycle: a deep S wave below the baseline with systole, a smaller D wave in early diastole, and a small retrograde A wave above the baseline with atrial contraction. S is larger than D.',
+     cal:{y0:216/435,d20:45/435,area:[0,0,742/792,1]},loop:[150,735],
+     labels:[['S',62,300],['D',107,262],['A',137,190],['S',202,300],['D',255,262],['A',285,190],['S',340,300],['D',400,262],['A',430,190],['S',470,300],['D',540,262],['A',575,190],['S',630,300],['D',700,262],['A',730,190]],
+     ecg:{beats:[162,300,430,590,747],p:true}}}],
+  m:[{acq:{...HV_ACQ,cap:'Acquisition clip: the hepatic vein drains into the IVC and fills blue with color. Practice clip from another patient; the S < D tracing below is from a different patient.'},scan:HV_SCAN,
+     spec:{src:'hv-sltd-spec.jpg',
+     cap:'The S wave is now smaller than the D wave, though both stay below the baseline. Rising right atrial pressure blunts systolic filling first. This is the mild pattern. Tracing courtesy of NephroPOCUS (Abhilash Koratala, MD), used for education.',
+     cal:{y0:146/356,d20:125.3/356,area:[20/1280,0,1,1]},loop:[518,1118],
+     labels:[['A',84,56],['S',134,210],['D',264,330],['A',474,56],['S',520,210],['D',650,330],['A',770,56],['S',824,210],['D',960,330],['A',1064,56],['S',1120,210],['D',1240,330]],
+     ecg:{beats:[500,800,1100],p:true}}}],
+  s:[{acq:HV_ACQ,scan:HV_SCAN,
+     spec:{src:'hv-srev-spec.jpg',
+     cap:'The S wave is reversed: it sits above the baseline, flow moving away from the heart in systole. Only the D wave remains below the baseline. This is the severe pattern.',
+     cal:{y0:216/435,d20:75/435,area:[0,0,1090/1152,1]},loop:[90,895],
+     labels:[['D',50,400],['S',130,30],['D',180,400],['S',250,30],['D',300,400],['S',340,30],['D',395,400],['S',480,30],['D',530,400],['S',655,30],['D',720,400],['S',810,30],['D',870,400],['S',935,30],['D',990,400]],
+     ecg:{beats:[95,215,305,440,615,770,900],p:false}}}]},
+ pv:{
+  n:[{acq:{...PV_ACQ},scan:PV_SCAN,spec:{src:'pv-n-spec.jpg',cap:'Continuous flow above the baseline, toward the liver, with almost no change through the cardiac cycle. PVPF is well under 30%.',cal:{y0:289/435,d20:143/435,area:[6/1152,0,1092/1152,1]},loop:[343,847],show:[[1001,165],[705,197]]}}],
+  m:[{acq:{...PV_ACQ},scan:PV_SCAN,spec:{src:'pv-m-spec.jpg',cap:'Flow stays above the baseline but rises and falls with each beat. At the envelope, Vmax is about 39 cm/s and Vmin about 26 cm/s: PVPF about 33%, just into the mildly abnormal range.',cal:{y0:217/435,d20:75/435,area:[6/1152,0,1092/1152,1]},loop:[45,769],show:[[262,70],[171,119]]}}],
+  s:[{acq:{...PV_ACQ},scan:PV_SCAN,spec:{src:'pv-s-spec.jpg',cap:'Flow falls to the baseline with every beat: tall peaks separated by near-zero troughs. PVPF is 50% or more, severely abnormal, even without reversal below the baseline.',cal:{y0:217/435,d20:75/435,area:[18/1152,0,1092/1152,1]},loop:[169,683],show:[[63,91],[700,194]]}}]},
+ irv:{
+  n:[{acq:{...IRV_ACQ},scan:IRV_SCAN,spec:{src:'irv-n-spec.jpg',cap:'Interlobar artery above the baseline, pulsatile. The vein below the baseline is continuous, with no break between systole and diastole. This is the normal pattern.',cal:{y0:354.1/558,d20:95.7/558,area:[4/1152,0,1111/1152,1]},loop:[144,896]}}],
+  m:[{acq:{...IRV_ACQ},scan:IRV_SCAN,spec:{src:'irv-m-spec.jpg',cap:'Venous flow below the baseline is broken into two separate phases each beat: S in systole, just after the QRS, and D in diastole, with no flow between them. This discontinuous biphasic pattern is mildly abnormal. ECG recorded with the study.',cal:{y0:215.3/429,d20:120.8/429,area:[4/1152,0,1108/1152,300/429]},loop:[30,1046],
+     labels:[['D',130,268],['S',201,268],['D',284,268],['S',357,268],['D',440,268],['S',669,268],['D',752,268],['S',830,268],['D',907,268]]}}],
+  s:[{acq:{...IRV_ACQ},scan:IRV_SCAN,spec:{src:'irv-s-spec.jpg',cap:'Only one venous phase remains below the baseline in each beat, late in the cycle in diastole (D). The systolic phase is gone. This monophasic D-only pattern is severely abnormal. ECG recorded with the study.',cal:{y0:215/430,d20:120/430,area:[4/1152,0,1107/1152,300/430]},loop:[30,1048],
+     labels:[['D',130,268],['D',285,268],['D',440,268],['D',597,268],['D',753,268],['D',907,268]]}}]}
+};
 
-/* ================= views ================= */
-const J=[1.4,10.4];
-const KID={cx:0.4,cy:8.7,rx:4.6,ry:2.3};
-const ad=(a,b)=>Math.abs(((a-b)%360+540)%360-180);
-const kOut=th=>1-0.12*G(ad(th,180),0,26)+0.012*Math.sin(th*Math.PI/30);
-const KR=-20*Math.PI/180,KC=Math.cos(KR),KS=Math.sin(KR);
-function kLoc(x,y){const dx=x-KID.cx,dy=y-KID.cy;return [(dx*KC+dy*KS)/KID.rx,(-dx*KS+dy*KC)/KID.ry];}
-function kPt(th,n){const r=th*Math.PI/180,q=n*kOut(th),lx=Math.sin(r)*KID.rx*q,ly=-Math.cos(r)*KID.ry*q;return [KID.cx+lx*KC-ly*KS,KID.cy+lx*KS+ly*KC];}
-const VANG=[-58,-36,-14,8,30,52,-80,74,-102,96,-124,118,-146,140],PYR=[];for(let c=-157;c<=157;c+=22)if(ad(c,180)>30)PYR.push(c);
-const COLS=PYR.map(c=>c+11).concat(PYR.map(c=>c-11));
-function sinR(th){let f=0;for(const c of COLS)f=Math.max(f,G(ad(th,c),0,4.5));return 0.47+0.06*f+0.5*G(ad(th,180),0,20)+0.04*Math.sin(th*Math.PI/12)+0.03*Math.sin(th*Math.PI/7+1);}
-const SINL=new Float32Array(721),PYD=new Float32Array(721);for(let i=0;i<721;i++){const th=i/2-180;SINL[i]=sinR(th);let d=99;for(const c of PYR){const e=ad(th,c);if(e<d)d=e;}PYD[i]=d;}
-const PAIRS=[],ARC=[],SEG=[],HS=kPt(180,0.5),BR=[kPt(-40,0.22),kPt(42,0.2),kPt(-138,0.26),kPt(140,0.25)];
-VANG.forEach((g,i)=>{const S=kPt(g,sinR(g)-0.03),C=kPt(g,0.79),dx=C[0]-S[0],dy=C[1]-S[1],L=Math.hypot(dx,dy),px=-dy/L,py=dx/L;
-  const P1=[S[0]+dx*0.36+px*0.09,S[1]+dy*0.36+py*0.09],P2=[S[0]+dx*0.7-px*0.05,S[1]+dy*0.7-py*0.05],base=[S,P1,P2,C];
-  PAIRS.push({mid:[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2],art:offsetPoly(base,0.1),vein:offsetPoly(base.slice().reverse(),0.1)});
-  for(const sg of [-1,1]){const aa=[0,1,2,3].map(k=>kPt(g+sg*k*3.4,0.775)),vv=[0,1,2,3].map(k=>kPt(g+sg*k*3.4,0.815)).reverse();ARC.push({art:aa,vein:vv});}
-  const B=BR[Math.abs(g)>90?(g<0?2:3):(g<0?0:1)],M=[(B[0]+S[0])/2+0.06,(B[1]+S[1])/2+0.05],seg=[B,M,S];SEG.push({art:offsetPoly(seg,0.08),vein:offsetPoly(seg.slice().reverse(),0.08)});});
-const MRV=[HS,kPt(180,0.95),kPt(180,1.25)];
-const VIEWS={
- hv:{name:'Hepatic vein',depth:15.5,cell:3,lat:0.22,
-  flow:[{id:'hv',type:'hv',pts:[[-4.4,4.0],[-3.0,5.5],[-1.9,6.9],[-1.0,8.0],[0.3,9.4],[1.4,10.4]],r:0.46,sens:1,tap:1},
-        {id:'hv2',type:'hv',pts:[[3.4,4.2],[3.0,5.6],[2.75,6.9],[2.2,8.7],[1.7,10.1]],r:0.36,sens:1,tap:1},
-        {id:'ivc',type:'ivc',pts:[[-9,12.4],[-4,11.9],[0,11.4],[3.3,11.0]],r:1.0,sens:0.9}],
-  draw:[['hv',0.025,0,0],['hv2',0.025,0,0],['ivc',0.02,0.8,0.09]],
-  ell:[{cx:5.7,cy:10.6,rx:2.8,ry:2.3,lum:0.02,wall:0.7,ww:0.08}],enh:['ivc','RA'],
-  deco:[[-3.6,7.9,0.16,1.15],[1.9,5.6,0.2,1.2],[-2.5,9.7,0.24,1.2],[0.8,6.8,0.11,0],[-0.4,5.2,0.1,0]],
-  box:{a:-4,w:24,d0:6.2,d1:11.6},gate:{a:-32,d:4.6},find:[-1.1,7.9],
-  labels:[['LIVER',-1.2,4.3],['HV',-3.3,6.9],['IVC',-4.6,12.15],['RA',5.4,10.7]],
-  bgf(x,y){const dy=14.5+0.014*x*x;if(y>dy+0.42)return liv(x,y)*1.05;if(y>dy)return 1.6;return liv(x,y);}},
- pv:{name:'Portal vein',depth:15.5,cell:3,lat:0.25,
-  flow:[{id:'pv',type:'pv',pts:[[-2.2,13.0],[-1.4,11.5],[-0.5,10.0],[0.5,8.6],[1.6,7.3],[2.6,6.3],[3.4,5.6]],r:0.62,sens:1,tap:-1},
-        {id:'ha',type:'ha',pts:[[-1.44,13.57],[-0.64,12.07],[0.26,10.57],[0.9,9.6]],r:0.21,sens:1}],
-  draw:[['pv',0.02,1.7,0.08],['ha',0.05,1.1,0.05]],
-  ell:[{cx:-5.6,cy:14.0,rx:2.0,ry:1.1,lum:0.02,wall:0.7,ww:0.07}],enh:['pv','RA'],
-  deco:[[-2.9,7.0,0.24,0],[2.4,10.6,0.17,1.15],[-3.5,10.3,0.18,1.15],[3.8,9.0,0.14,0],[-1.2,5.4,0.12,1.1]],
-  box:{a:3,w:24,d0:6.8,d1:12.6},gate:{a:-34,d:4.6},find:[0.5,8.6],
-  labels:[['LIVER',-2.4,5.0],['PV',-1.9,9.3],['HA',1.25,11.0],['IVC',-5.6,14.05]],
-  bgf(x,y){const dy=14.6+0.013*x*x;if(y>dy+0.42)return liv(x,y)*1.05;if(y>dy)return 1.6;return liv(x,y);}},
- irv:{name:'Intrarenal vein',depth:13.5,cell:2,lat:0.12,
-  flow:[].concat(...PAIRS.map((p,i)=>[{id:'ira'+i,type:'ira',pts:p.art,r:0.08,sens:0.45},{id:'irv'+i,type:'irv',pts:p.vein,r:0.08,sens:0.45}]),
-        ...ARC.map((p,i)=>[{id:'aa'+i,type:'ira',pts:p.art,r:0.06,sens:0.35},{id:'av'+i,type:'irv',pts:p.vein,r:0.06,sens:0.35}]),
-        ...BR.map((b,i)=>{const t=[HS,[(HS[0]+b[0])/2,(HS[1]+b[1])/2+0.1],b];return [{id:'ta'+i,type:'mra',pts:offsetPoly(t,0.1),r:0.08,sens:0.5},{id:'tv'+i,type:'mrv',pts:offsetPoly(t.slice().reverse(),0.1),r:0.09,sens:0.5}];}),
-        ...SEG.map((p,i)=>[{id:'sa'+i,type:'mra',pts:p.art,r:0.065,sens:0.5},{id:'sv'+i,type:'mrv',pts:p.vein,r:0.075,sens:0.5}]),
-        [{id:'mrv',type:'mrv',pts:MRV,r:0.26,sens:0.8},{id:'mra',type:'mra',pts:offsetPoly(MRV.slice().reverse(),0.42),r:0.14,sens:0.8}]),
-  draw:[['mrv',0.08,0.7,0.06]],ell:[],
-  box:{a:0,w:44,d0:4.9,d1:10.3},gate:{a:-30,d:3.6},find:PAIRS[3].mid,
-  labels:[['LIVER',-2.6,4.7],['CORTEX',...kPt(-80,0.9)],['PYRAMID',...kPt(-91,0.63)],['SINUS FAT',...kPt(-150,0.12)]],
-  bgf(x,y){const [nx,ny]=kLoc(x,y),th=Math.atan2(nx,-ny)*180/Math.PI,rho=Math.hypot(nx,ny)/kOut(th),ti=Math.round((th+180)*2),sr=SINL[ti];
-    const FO=1.035+0.2*(1-Math.cos(th*Math.PI/180))/2+0.03*vn(th*0.15,1.7);
-    if(rho>FO){const above=ny<0.2||(x<KID.cx-KID.rx*0.9&&y<12);return above?liv(x,y):(0.5+0.4*vn(x*1.6,y*2.4))*clamp(1.15-(rho-FO)*0.35,0.6,1.15);}
-    const hil=ad(th,180)<17;
-    if(rho>1.02)return (0.78+0.5*vn(x*2.6,y*2.6))*(hil?1.05:1);
-    if(rho>0.985)return hil?1.0:1.4;
-    if(rho<sr)return 1.18*(0.68+0.6*vn(x*3.2,y*3.2))*clamp(0.8+(sr-rho)*5,0.8,1.05);
-    if(hil)return 1.0;
-    if(rho>0.8)return 0.34;
-    const d=PYD[ti],hw=2+8*clamp((rho-0.46)/0.3,0,1)-2*clamp((rho-0.73)/0.06,0,1),edge=clamp((d-hw+2.2)/4.4,0,1),cap=clamp((rho-sr)/0.07,0,1),sn=clamp((sr+0.05-rho)/0.05,0,1),py=1-edge*edge*(3-2*edge);
-    return (0.34-0.15*py*cap)*(1-sn)+1.0*sn;}}};
-for(const k in VIEWS){const V=VIEWS[k];V.byId={};V.flow.forEach(f=>V.byId[f.id]=f);V.types=[...new Set(V.flow.map(f=>f.type))];}
+/* =====================================================================
+   PATIENTS: complete real cases. Each vessel points at a study in LIB
+   (view, pattern, index). Leave a vessel out if it was not obtained.
+   Example:
+   {name:'Patient A', ivc:2.4, rh:'sinus', hr:96,
+    studies:{ivc:['s',0], hv:['s',0], pv:['m',0], irv:['m',0]}}
+   ===================================================================== */
+const PATIENTS=[];
 
-/* ================= patients and flow ================= */
-const PATS={
- normal:{name:'Normal (euvolemic)',ivc:1.6,hr:72,rh:'sinus',hv:'normal',pv:'normal',irv:'normal'},
- g1:{name:'VExUS grade 1',ivc:2.3,hr:86,rh:'sinus',hv:'mild',pv:'mild',irv:'mild'},
- g2:{name:'VExUS grade 2',ivc:2.5,hr:92,rh:'sinus',hv:'severe',pv:'mild',irv:'mild'},
- g3:{name:'VExUS grade 3',ivc:2.7,hr:96,rh:'sinus',hv:'severe',pv:'severe',irv:'severe'},
- af:{name:'Pitfall: atrial fibrillation',ivc:1.8,hr:95,rh:'af',hv:'af',pv:'normal',irv:'normal'},
- cirr:{name:'Pitfall: cirrhosis',ivc:1.9,hr:80,rh:'sinus',hv:'cirr',pv:'cirr',irv:'normal'},
- lean:{name:'Pitfall: lean athlete',ivc:1.7,hr:52,rh:'sinus',hv:'normal',pv:'lean',irv:'normal'},
- /* Fellow cases: graded as a quiz, kept out of the main list and Mystery patient */
- fellow1:{name:'Fellow Pt 1',fellow:true,ivc:2.6,hr:105,rh:'sinus',hv:'severe',pv:'severe',pvv:[30,13],irv:'mild'},
- fellow2:{name:'Fellow Pt 2',fellow:true,ivc:2.4,hr:110,rh:'af',hv:'mild',pv:'mild',pvv:[26,17],irv:'severe'}};
-const PVP={normal:[21,18.6],mild:[24,14],severe:[25,-4],lean:[23,14],cirr:[9.5,8.7]};
-let PK='g2',PAT=PATS[PK];
-let bS=[],bR=[],seed=7;
-function lcg(){seed=(seed*16807)%2147483647;return seed/2147483647;}
-function nextRR(){const m=60000/PAT.hr;return PAT.rh==='af'?m*(0.62+0.76*lcg()):m*(1+0.015*Math.sin(bS.length*0.9));}
-function resetBeats(){bS=[0];seed=7;bR=[nextRR()];}
-function beatAt(t){while(bS[bS.length-1]+bR[bR.length-1]<=t){bS.push(bS[bS.length-1]+bR[bR.length-1]);bR.push(nextRR());}
-  let lo=0,hi=bS.length-1;if(t<bS[0])return {s:bS[0]-bR[0],rr:bR[0]};while(lo<hi){const m=(lo+hi+1)>>1;if(bS[m]<=t)lo=m;else hi=m-1;}return {s:bS[lo],rr:bR[lo],i:lo};}
-function U(type,t){const b=beatAt(t),tq=t-b.s,rr=b.rr,sinus=PAT.rh!=='af';
-  const Dc=300+0.22*rr,resp=1+0.06*Math.sin(2*Math.PI*t/4300);
-  const A=sinus?G(tq,rr-75,34):0,S=G(tq,170,62),V=G(tq,330,26),D=G(tq,Dc,66);let u=0;
-  if(type==='hv'||type==='ivc'){switch(PAT.hv){
-    case 'normal':u=8+30*S+18*D-18*A-6*V;break;
-    case 'mild':u=6+9*S+23*D-20*A-10*V;break;
-    case 'severe':u=2-22*G(tq,130,80)+30*D-7*A;break;
-    case 'af':u=6+11*S+22*D-6*V;break;
-    default:u=15+3*G(tq,170,90)+2*G(tq,Dc,90);}
-    if(type==='ivc')u=u*0.75+5;}
-  else if(type==='pv'){const q=PAT.pvv||PVP[PAT.pv],x=0.5+0.5*Math.cos(2*Math.PI*(tq-Dc)/rr);u=q[1]+(q[0]-q[1])*Math.pow(x,1.3);}
-  else if(type==='ha')u=46+42*G(tq,110,40)+10*Math.exp(-Math.max(0,tq-110)/220);
-  else if(type==='ira'||type==='mra')u=(7+13*G(tq,110,45)+4*Math.exp(-Math.max(0,tq-110)/260))*(type==='mra'?2:1);
-  else if(type==='irv'||type==='mrv'){switch(PAT.irv){case 'normal':u=11+1.6*Math.cos(2*Math.PI*(tq-Dc)/rr);break;case 'mild':u=0.5+13*G(tq,180,48)+15*G(tq,Dc,52);break;default:u=0.5+18*G(tq,Dc+20,85);}if(type==='mrv')u*=1.6;}
-  return u*resp;}
-function ecg(t){const b=beatAt(t),tq=t-b.s,rr=b.rr;const q=x=>1.0*G(x,0,9)-0.18*G(x,-22,7)-0.25*G(x,20,8);
-  let v=q(tq)+q(tq-rr)+0.3*G(tq,290,45);if(PAT.rh==='af')v+=0.04*Math.sin(t/21)+0.03*Math.sin(t/34+1);else v+=0.12*G(tq,rr-160,24);return v;}
+/* ANATOMY: 2D clips that show how to find each vessel. Shown in the pattern
+   library for that view, whatever pattern is selected. */
+const ANAT={};
 
-/* ================= state ================= */
-const S={view:'hv',preset:'abd',color:false,pw:false,cs:38,cg:50,ps:40,bl:0,sweep:50,frozen:false,labels:true,mystery:false};
-let VIEW=VIEWS.hv,box={...VIEW.box},gate={...VIEW.gate,hits:[],status:'none',main:null,dJ:99};
-let tSim=0,cal=[];
-
-/* ================= canvases ================= */
-const c2=$('c2d'),x2=c2.getContext('2d'),cp=$('csp'),xp=cp.getContext('2d');
-let W2=0,H2=0,Wp=0,Hp=0,dpr=1;
-function resize(){dpr=Math.min(2,window.devicePixelRatio||1);W2=c2.clientWidth;H2=c2.clientHeight;c2.width=Math.round(W2*dpr);c2.height=Math.round(H2*dpr);x2.setTransform(dpr,0,0,dpr,0,0);
-  Wp=cp.clientWidth;Hp=cp.clientHeight;cp.width=Math.round(Wp*dpr);cp.height=Math.round(Hp*dpr);xp.setTransform(dpr,0,0,dpr,0,0);renderBG();computeCells();}
-function geo(){const s=(H2-28)/(VIEW.depth-R0);return {cx:W2/2,top:20-R0*s,s};}
-const toCm=(px,py)=>{const {cx,top,s}=geo();return [(px-cx)/s,(py-top)/s];};
-const toPx=(x,y)=>{const {cx,top,s}=geo();return [cx+x*s,top+y*s];};
-const polar=(x,y)=>[Math.atan2(x,y)*180/Math.PI,Math.hypot(x,y)];
-const fromPolar=(a,d)=>{const r=a*Math.PI/180;return [d*Math.sin(r),d*Math.cos(r)];};
-
-/* ---- B-mode background ---- */
-const bg=document.createElement('canvas'),xbg=bg.getContext('2d');
-function inFluid(x,y){const V=VIEW;for(const id of V.enh||[]){if(id==='RA'){for(const e of V.ell)if(Math.hypot((x-e.cx)/e.rx,(y-e.cy)/e.ry)<1)return true;continue;}const f=V.byId[id];if(f){const n=polyNear(x,y,f.pts);if(n.d<rOf(f,n))return true;}}return false;}
-function tissue(x,y){const V=VIEW,r=Math.hypot(x,y),dr=r-R0;
-  const w=wallI(dr,x,y);if(w!=null)return w*sp(x,y);
-  const lumN=()=>0.008+0.022*h2(Math.floor(x*30),Math.floor(y*50));
-  for(const [dx,dy,rr,wl] of V.deco||[]){const d=Math.hypot((x-dx)*1.15,y-dy);if(d<rr*0.8)return lumN();if(d<rr)return 0.18*sp(x,y);if(wl&&d<rr+0.09)return wl*sp(x,y)*(0.8+0.4*vn(x*9,y*9));}
-  for(const [id,lum,wall,ww] of V.draw){const f=V.byId[id],n=polyNear(x,y,f.pts),rr=rOf(f,n);if(n.d<rr-0.06)return lumN();if(n.d<rr)return (0.08+0.25*(1-(rr-n.d)/0.06))*sp(x,y);if(ww&&n.d<rr+ww)return wall*sp(x,y);}
-  for(const e of V.ell){const q=Math.hypot((x-e.cx)/e.rx,(y-e.cy)/e.ry);if(q<0.97)return lumN();if(q<1)return 0.2*sp(x,y);if(q<1+e.ww)return e.wall*sp(x,y);}
-  let I=V.bgf(x,y);
-  if(V.enh)for(const k of [0.45,0.95,1.6]){const f=1-k/r;if(f<=0)break;if(inFluid(x*f,y*f)){I*=1.3-0.12*(k>1?1:0);break;}}
-  const e=Math.abs(Math.atan2(x,y))*180/Math.PI/HALF;
-  return I*sp(x,y)*(1-0.22*dr/(V.depth-R0))*(1-0.35*Math.pow(e,6));}
-function renderBG(){if(!W2)return;const q=Math.min(1.5,dpr),bw=Math.round(W2*q),bh=Math.round(H2*q);bg.width=bw;bg.height=bh;
-  const im=xbg.createImageData(bw,bh),D=im.data,{cx,top,s}=geo(),dep=VIEW.depth;
-  for(let j=0;j<bh;j++)for(let i=0;i<bw;i++){const x=((i+0.5)/q-cx)/s,y=((j+0.5)/q-top)/s;let I=0;
-    if(y>0){const r=Math.hypot(x,y);if(r>=R0&&r<=dep&&Math.abs(Math.atan2(x,y))*180/Math.PI<=HALF)I=tissue(x,y);}
-    const v=Math.round(255*Math.pow(clamp(I*0.62,0,1),0.85)),k=(j*bw+i)*4;D[k]=v;D[k+1]=v;D[k+2]=Math.min(255,v+3);D[k+3]=255;}
-  xbg.putImageData(im,0,0);try{const t=document.createElement('canvas');t.width=bw;t.height=bh;const xt=t.getContext('2d');xt.filter='blur(0.55px)';xt.drawImage(bg,0,0);xbg.clearRect(0,0,bw,bh);xbg.drawImage(t,0,0);}catch(e){}}
-
-/* ---- color Doppler cells ---- */
-let cells=[],tcells=[];
-function inBox(x,y){const [a,r]=polar(x,y);return r>=box.d0&&r<=box.d1&&Math.abs(a-box.a)<=box.w/2&&Math.abs(a)<=HALF;}
-function computeCells(){cells=[];tcells=[];if(!W2)return;const V=VIEW,{cx,top,s}=geo(),st=V.cell;
-  for(let py=Math.max(0,top);py<H2;py+=st)for(let px=0;px<W2;px+=st){const x=(px+st/2-cx)/s,y=(py+st/2-top)/s;if(!inBox(x,y))continue;
-    let best=null;for(const f of V.flow){const n=polyNear(x,y,f.pts),rr=rOf(f,n);if(n.d<rr&&(!best||n.d/rr<best.q))best={f,q:n.d/rr,n};}
-    if(best){const r=Math.hypot(x,y),cos=(best.n.tx*(-x)+best.n.ty*(-y))/r;cells.push([px,py,best.f.type,cos*(1-0.65*best.q*best.q)*best.f.sens]);}
-    else if(((px+py)/st)%2===0)tcells.push([px,py]);}}
-const POS=[],NEG=[];
-for(let i=0;i<64;i++){const k=i/63;const m=(a,b,c)=>k<0.5?a+(b-a)*k*2:b+(c-b)*(k-0.5)*2;
-  POS.push(`rgb(${m(120,235,255)|0},${m(0,25,225)|0},${m(0,15,90)|0})`);NEG.push(`rgb(${m(0,25,130)|0},${m(20,95,240)|0},${m(110,255,255)|0})`);}
-const cmap=vn=>{const i=Math.min(63,Math.floor(Math.abs(vn)*64));return vn>=0?POS[i]:NEG[i];};
-
-/* ---- gate ---- */
-function computeGate(){const V=VIEW,a=gate.a*Math.PI/180,bx=Math.sin(a),by=Math.cos(a),qx=by,qy=-bx;const cnt={};
-  for(let i=-3;i<=3;i++)for(let j=-1;j<=1;j++){const d=gate.d+i*SVL/6,l=j*V.lat,px=bx*d+qx*l,py=by*d+qy*l;let best=null;
-    for(const f of V.flow){const n=polyNear(px,py,f.pts),rr=rOf(f,n);if(n.d<rr&&(!best||n.d/rr<best.q))best={f,q:n.d/rr};}if(best)cnt[best.f.id]=(cnt[best.f.id]||0)+1;}
-  const gx=bx*gate.d,gy=by*gate.d,r=Math.hypot(gx,gy);
-  const hits=Object.keys(cnt).map(id=>{const f=V.byId[id],n=polyNear(gx,gy,f.pts);return {id,type:f.type,w:Math.min(1,cnt[id]/7),cos:(n.tx*(-gx)+n.ty*(-gy))/r,br:0.4};});
-  let st='none',main=null;const has=t=>hits.find(h=>h.type===t);
-  gate.dJ=Math.hypot(gx-J[0],gy-J[1]);
-  if(S.view==='hv'){const h=has('hv');
-    if(h){main=h;if(gate.dJ<1.0){st='hv-junc';h.br=0.75;if(!has('ivc'))hits.push({id:'ivc',type:'ivc',w:0.55,cos:-0.35,br:0.85});}else st='hv-good';}
-    else if(has('ivc')){st='ivc';main=has('ivc');}
-    else{const e=V.ell[0];if(Math.hypot((gx-e.cx)/e.rx,(gy-e.cy)/e.ry)<1)st='ra';}}
-  else if(S.view==='pv'){const p=has('pv'),h=has('ha');main=p||h;st=p&&h?'pv-ha':h?'ha':p?'pv-good':'none';}
-  else{const a=hits.find(h=>h.type==='ira'),v=hits.find(h=>h.type==='irv');main=v||a||has('mrv');st=a&&v?'irv-good':v?'irv-vein':a?'irv-art':(has('mrv')||has('mra'))?'irv-main':'none';}
-  gate.hits=hits;gate.status=st;gate.main=main;gate.angle=main&&Math.abs(main.cos)<0.35;updGstat();}
-const GMSG={
- none:'<span class="no">No flow signal.</span> The gate is in solid tissue. Drag it into a vessel; color Doppler shows you where the flow is.',
- 'hv-good':'<span class="ok">Good gate.</span> In the hepatic vein, about <b>{dj} cm</b> from the IVC junction.',
- 'hv-junc':'<span class="no">Too close to the junction.</span> Only <b>{dj} cm</b> from where the hepatic vein meets the IVC, so the signal mixes with turbulent IVC flow. Move the gate 1 to 2 cm back into the hepatic vein.',
- ivc:'<span class="no">This is the IVC.</span> VExUS samples a hepatic vein, 1 to 2 cm before it joins the IVC.',
- ra:'<span class="no">This is the right atrium.</span> Move the gate into a hepatic vein.',
- 'pv-good':'<span class="ok">Good gate.</span> Within the main portal vein, clear of the hepatic artery.',
- 'pv-ha':'<span class="no">Hepatic artery interference.</span> The gate overlaps the artery beside the portal vein, adding a pulsatile arterial signal. Move the gate distally within the portal vein.',
- ha:'<span class="no">This is the hepatic artery.</span> Faster, pulsatile arterial flow that aliases on color. Move the gate into the portal vein.',
- 'irv-good':'<span class="ok">Good gate.</span> On an interlobar pair: artery above the baseline, vein below it.',
- 'irv-vein':'<span class="ok">Interlobar vein.</span> Nudge the gate toward the red artery beside it to see both; the artery helps time systole and diastole.',
- 'irv-art':'<span class="no">Artery only.</span> Nudge the gate onto the blue vein beside it.',
- 'irv-main':'<span class="no">Main or segmental renal vessels.</span> These run in the sinus fat. VExUS uses the interlobar (or arcuate) veins in the parenchyma, between the pyramids. Move the gate out toward the cortex.'};
-function updGstat(){let h;if(!S.pw)h=S.color?'Drag on the image to move the color box. Turn on <b>PW</b> to place the sample gate.':'Turn on <b>Color</b> to find the vessel, then <b>PW</b> to sample it.';
-  else{h=GMSG[gate.status].replace('{dj}',gate.dJ.toFixed(1));if(gate.angle)h+=' The beam is nearly perpendicular to the vessel here, so the signal is weak; pick a segment more in line with the beam.';}
-  $('gstat').innerHTML=h;}
-
-/* ================= spectral buffer ================= */
-const MB_W=1600,MB_H=220;const sb=document.createElement('canvas');sb.width=MB_W;sb.height=MB_H;const xs=sb.getContext('2d');
-const tB=new Float64Array(MB_W).fill(NaN),eB=new Float32Array(MB_W),vB=new Float32Array(MB_W).fill(NaN);
-let colAcc=0,visCols=600;
-function clearBuf(){xs.fillStyle='#000';xs.fillRect(0,0,MB_W,MB_H);tB.fill(NaN);vB.fill(NaN);}
-const bpos=()=>clamp(0.5-S.bl/100*0.45,0.05,0.95);
-function velToRow(v){const span=2*S.ps,top=span*bpos();while(v>top)v-=span;while(v<=top-span)v+=span;return (top-v)/span*MB_H;}
-function rowToVel(fr){const span=2*S.ps;return span*bpos()-fr*span;}
-const inten=new Float32Array(MB_H);
-function writeCol(t,at){if(at==null){xs.drawImage(sb,-1,0);tB.copyWithin(0,1);eB.copyWithin(0,1);vB.copyWithin(0,1);at=MB_W-1;}
-  inten.fill(0);const step=2*S.ps/MB_H;
-  if(S.pw){for(const h of gate.hits){const v=U(h.type,t)*h.cos;if(Math.abs(v)<0.4)continue;const env=v*(1+(Math.random()-0.5)*0.06*(1+h.br*3)),lo=v*(0.06+0.2*(1-h.br));
-      const n=Math.min(400,Math.ceil(Math.abs(env-lo)/step*1.5)+2);for(let k=0;k<=n;k++){const f=k/n,vv=lo+(env-lo)*f,row=Math.floor(velToRow(vv));if(row<0||row>=MB_H)continue;
-        inten[row]+=h.w*(0.22+0.78*Math.pow(f,0.7))*(0.45+1.1*Math.random())*(0.9/Math.max(1,n/60));}
-      if(h.br>0.6)for(let k=0;k<20;k++){const row=Math.floor(velToRow(v*(Math.random()*1.6-0.3)));if(row>=0&&row<MB_H)inten[row]+=0.35*h.w*Math.random();}}
-    const b0=Math.floor(bpos()*MB_H);for(let r=b0-2;r<=b0+2;r++)if(r>=0&&r<MB_H)inten[r]+=0.18*Math.random();}
-  const col=xs.createImageData(1,MB_H),D=col.data;
-  for(let y=0;y<MB_H;y++){let I=inten[y]+(S.pw?0.05*Math.random()*Math.random():0);const v=Math.round(255*Math.pow(clamp(I,0,1),0.8)),k=y*4;D[k]=v;D[k+1]=v;D[k+2]=Math.min(255,v+6);D[k+3]=255;}
-  xs.putImageData(col,at,0);tB[at]=t;eB[at]=ecg(t);vB[at]=gate.main&&S.pw?U(gate.main.type,t)*gate.main.cos:NaN;}
-function prefill(){const st=1000/(S.sweep*4);for(let i=0;i<MB_W;i++){writeCol(tSim,i);tSim+=st;}}
-function fresh(){cal=[];clearBuf();prefill();updMeas();}
-
-/* ================= drawing ================= */
-function draw2d(){const {cx,top,s}=geo(),dep=VIEW.depth;x2.fillStyle='#000';x2.fillRect(0,0,W2,H2);
-  x2.imageSmoothingEnabled=true;x2.drawImage(bg,0,0,W2,H2);
-  x2.fillStyle='rgba(255,255,255,.5)';x2.font='700 10px Inter,sans-serif';x2.textAlign='center';for(const [t,x,y] of VIEW.labels){const p=toPx(x,y);x2.fillText(t,p[0],p[1]);}
-  if(S.color){const cs=S.cs,thr=0.2*cs*Math.max(0.15,1.55-S.cg/62),st=VIEW.cell,Ut={};for(const ty of VIEW.types)Ut[ty]=U(ty,tSim);
-    for(const c of cells){let v=Ut[c[2]]*c[3];if(Math.abs(v)<thr||Math.random()<0.07)continue;while(v>cs)v-=2*cs;while(v<-cs)v+=2*cs;x2.fillStyle=cmap(v/cs);x2.fillRect(c[0],c[1],st,st);}
-    if(S.cg>78){const p=(S.cg-78)/90;for(const c of tcells)if(Math.random()<p){x2.fillStyle=cmap((Math.random()*2-1)*0.7);x2.fillRect(c[0],c[1],st,st);}}
-    x2.strokeStyle='rgba(255,255,255,.85)';x2.lineWidth=1.3;const a0=(90-(box.a-box.w/2))*Math.PI/180,a1=(90-(box.a+box.w/2))*Math.PI/180;
-    x2.beginPath();x2.arc(cx,top,box.d0*s,a0,a1,true);x2.arc(cx,top,box.d1*s,a1,a0,false);x2.closePath();x2.stroke();
-    const bx=W2-18,bt=top+26,bh=110,g=x2.createLinearGradient(0,bt,0,bt+bh);g.addColorStop(0,POS[63]);g.addColorStop(0.25,POS[32]);g.addColorStop(0.5,'#000');g.addColorStop(0.75,NEG[32]);g.addColorStop(1,NEG[63]);
-    x2.fillStyle=g;x2.fillRect(bx,bt,8,bh);x2.fillStyle='#c9d3de';x2.font='600 9.5px "JetBrains Mono",monospace';x2.textAlign='right';x2.fillText('+'+cs,bx+9,bt-5);x2.fillText('−'+cs,bx+9,bt+bh+12);x2.fillText('cm/s',bx+9,bt+bh+23);}
-  x2.strokeStyle='rgba(255,255,255,.07)';x2.lineWidth=1;x2.beginPath();x2.arc(cx,top,R0*s,(90-HALF)*Math.PI/180,(90+HALF)*Math.PI/180,false);x2.arc(cx,top,dep*s,(90+HALF)*Math.PI/180,(90-HALF)*Math.PI/180,true);x2.closePath();x2.stroke();
-  x2.fillStyle='#8392a3';x2.font='600 9.5px Inter,sans-serif';x2.textAlign='left';for(let d=0;d<=dep-R0;d+=2){const y=top+(R0+d)*s;x2.fillRect(W2-36,y,5,1);if(d<=dep-R0-1)x2.fillText(d,W2-29,y+3.5);}
-  {const fy=top+R0*s;x2.fillStyle='#4cc9f0';x2.beginPath();x2.moveTo(cx-16,fy-15);x2.lineTo(cx+16,fy-15);x2.lineTo(cx+12,fy-3);x2.lineTo(cx-12,fy-3);x2.closePath();x2.fill();}
-  x2.fillStyle='#c9d3de';x2.font='600 10.5px "JetBrains Mono",monospace';x2.textAlign='left';
-  [`${S.preset==='abd'?'ABD':'CARD'}  C5-1`,`CF ${S.color?S.cs+' cm/s  G'+S.cg:'off'}`,`PW ${S.pw?S.ps+' cm/s  SV 4mm':'off'}`].forEach((t,i)=>x2.fillText(t,10,16+i*14));
-  if(S.pw){const [ex,ey]=fromPolar(gate.a,dep),p1=toPx(ex,ey);x2.strokeStyle='rgba(255,255,255,.55)';x2.setLineDash([2,4]);x2.lineWidth=1.2;x2.beginPath();x2.moveTo(cx,top);x2.lineTo(p1[0],p1[1]);x2.stroke();x2.setLineDash([]);
-    const a=gate.a*Math.PI/180,ux=Math.sin(a),uy=Math.cos(a),nx=uy,ny=-ux,col=gate.status.endsWith('good')||gate.status==='irv-vein'?'#3ee08f':'#ffd23f';x2.strokeStyle=col;x2.lineWidth=2.4;
-    for(const sg of [-1,1]){const d=gate.d+sg*SVL/2,p=toPx(ux*d,uy*d);x2.beginPath();x2.moveTo(p[0]-nx*8,p[1]-ny*8);x2.lineTo(p[0]+nx*8,p[1]+ny*8);x2.stroke();}}
-  if(S.frozen){x2.fillStyle='#ffd23f';x2.font='700 11px Inter,sans-serif';x2.textAlign='left';x2.fillText('❚❚ FROZEN',10,H2-10);}}
-function spLayout(){const L=8,R=Wp-50,T=14,B=Hp-48;return {L,R,T,B,ecgT:B+6,ecgH:36};}
-function drawSp(){const {L,R,T,B,ecgT,ecgH}=spLayout(),pw=R-L,ph=B-T;xp.fillStyle='#000';xp.fillRect(0,0,Wp,Hp);
-  visCols=Math.min(MB_W,Math.round(pw));const S0=MB_W-visCols;xp.imageSmoothingEnabled=true;xp.drawImage(sb,S0,0,visCols,MB_H,L,T,pw,ph);
-  const span=2*S.ps,top=span*bpos(),yOf=v=>T+(top-v)/span*ph,stepV=S.ps>60?20:S.ps>25?10:5;
-  xp.font='500 10px "JetBrains Mono",monospace';xp.textAlign='left';xp.fillStyle='#8392a3';
-  for(let v=Math.ceil((top-span)/stepV)*stepV;v<=top;v+=stepV){const y=yOf(v);if(y<T+4||y>B-3)continue;xp.fillRect(R,y,5,1);xp.fillText(v===0?'0':(v>0?'+':'−')+Math.abs(v),R+8,y+3.5);}
-  xp.fillText('cm/s',R+8,B-2);
-  const by=yOf(0);xp.strokeStyle='rgba(76,201,240,.55)';xp.lineWidth=1;xp.beginPath();xp.moveTo(L,by);xp.lineTo(R,by);xp.stroke();
-  xp.fillStyle='rgba(255,255,255,.35)';for(let i=1;i<visCols;i++){const t=tB[S0+i],p=tB[S0+i-1];if(isNaN(t)||isNaN(p))continue;if(Math.floor(t/200)!==Math.floor(p/200)){const x=L+i*pw/visCols;xp.fillRect(x,T-6,1,Math.floor(t/1000)!==Math.floor(p/1000)?6:3);}}
-  xp.strokeStyle='#3ee08f';xp.lineWidth=1.4;xp.beginPath();let st=false;for(let i=0;i<visCols;i++){const k=S0+i;if(isNaN(tB[k])){st=false;continue;}const x=L+i*pw/visCols,y=ecgT+ecgH*0.72-eB[k]*ecgH*0.6;st?xp.lineTo(x,y):xp.moveTo(x,y);st=true;}xp.stroke();
-  xp.fillStyle='#3ee08f';xp.font='700 10px Inter,sans-serif';xp.fillText('ECG',L+2,ecgT+10);
-  xp.fillStyle='#8392a3';xp.font='500 10px Inter,sans-serif';xp.textAlign='right';xp.fillText(`${S.sweep} mm/s`,R-4,Hp-6);
-  if(!S.pw){xp.fillStyle='#8392a3';xp.font='600 13px Inter,sans-serif';xp.textAlign='center';xp.fillText('Turn on PW to see the spectral waveform',L+pw/2,T+ph/2);}
-  else drawLabels(L,T,pw,ph,yOf);
-  cal.forEach((c,i)=>{const y=yOf(c.v),x=L+(c.col-S0)/visCols*pw;xp.strokeStyle='rgba(255,210,63,.6)';xp.setLineDash([4,4]);xp.lineWidth=1;xp.beginPath();xp.moveTo(L,y);xp.lineTo(R,y);xp.stroke();xp.setLineDash([]);
-    xp.strokeStyle='#ffd23f';xp.lineWidth=2;xp.beginPath();xp.moveTo(x-7,y);xp.lineTo(x+7,y);xp.moveTo(x,y-7);xp.lineTo(x,y+7);xp.stroke();
-    xp.font='700 11px Inter,sans-serif';xp.textAlign='left';const tx=`${i?'V2':'V1'} ${c.v.toFixed(1)}`;xp.lineWidth=3;xp.strokeStyle='rgba(0,0,0,.85)';xp.strokeText(tx,x+9,y-6);xp.fillStyle='#ffd23f';xp.fillText(tx,x+9,y-6);});
-  if(S.frozen){xp.fillStyle='#ffd23f';xp.font='700 11px Inter,sans-serif';xp.textAlign='left';xp.fillText('❚❚ FROZEN',L+6,T+14);}}
-function labelSet(){const m=gate.main;if(!m)return [];const t=m.type,sinus=PAT.rh!=='af';
-  if(t==='hv'){if(PAT.hv==='normal'||PAT.hv==='mild')return sinus?[['A',(b)=>b.rr-75],['S',()=>170],['V',()=>330],['D',b=>300+0.22*b.rr]]:[['S',()=>170],['D',b=>300+0.22*b.rr]];
-    if(PAT.hv==='severe')return [['S',()=>130],['D',b=>300+0.22*b.rr]];if(PAT.hv==='af')return [['S',()=>170],['D',b=>300+0.22*b.rr]];return [];}
-  if(t==='irv'){if(PAT.irv==='mild')return [['S',()=>180],['D',b=>300+0.22*b.rr]];if(PAT.irv==='severe')return [['D',b=>320+0.22*b.rr]];}
-  return [];}
-function drawLabels(L,T,pw,ph,yOf){if(!S.labels||S.mystery||!gate.main)return;const set=labelSet();if(!set.length)return;
-  const last=tB[MB_W-1],t0=tB[MB_W-visCols],cpm=S.sweep*4/1000;if(isNaN(t0))return;const m=gate.main;
-  xp.font='800 12px Inter,sans-serif';xp.textAlign='center';
-  for(let i=0;i<bS.length;i++){const b={s:bS[i],rr:bR[i]};if(b.s+b.rr<t0||b.s>last)continue;
-    for(const [n,fn] of set){const tl=b.s+fn(b);if(tl<t0||tl>last)continue;const col=MB_W-1-(last-tl)*cpm,x=L+(col-(MB_W-visCols))*pw/visCols;
-      const v=U(m.type,tl)*m.cos,y=yOf(v)+(v>0?-8:15);if(y<T+8||y>T+ph-2)continue;xp.lineWidth=3;xp.strokeStyle='rgba(0,0,0,.9)';xp.strokeText(n,x,y);xp.fillStyle='#ffd23f';xp.fillText(n,x,y);}}}
-
-/* ================= measurement ================= */
-const pvpfTrue=()=>{const q=PVP[PAT.pv];return (q[0]-q[1])/q[0]*100;};
-const cat3=p=>p<30?0:p<50?1:2;
-function calPVPF(){if(cal.length<2)return null;const mx=Math.max(cal[0].v,cal[1].v),mn=Math.min(cal[0].v,cal[1].v);if(mx<=0)return null;return (mx-mn)/mx*100;}
-function updMeas(hv){let h='';if(hv!=null)h=`Velocity at cursor <b>${hv>0?'+':''}${hv.toFixed(1)} cm/s</b>. `;
-  if(!cal.length)h+=S.pw?'Click the spectral display to place calipers (it freezes while you measure).':'';
-  else{h+=cal.map((c,i)=>`V${i+1} <b>${c.v.toFixed(1)} cm/s</b>`).join(' · ');
-    if(cal.length===2&&S.view==='pv'){const p=calPVPF();h+=p==null?'<br>Place V1 on a positive velocity for PVPF.':`<br>PVPF = (Vmax − Vmin) ÷ Vmax = <b>${p.toFixed(0)}%</b> (${['under 30%: normal','30 to 49%: mildly abnormal','50% or more: severely abnormal'][cat3(p)]}).`;}
-    else if(cal.length===1)h+='. Click a second point.';}
-  $('meas').innerHTML=h||'Calipers appear here.';}
-function spPoint(e){const r=cp.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,{L,R,T,B}=spLayout();if(x<L||x>R||y<T||y>B)return null;return {col:MB_W-visCols+(x-L)/(R-L)*visCols,v:rowToVel((y-T)/(B-T))};}
-cp.addEventListener('mousemove',e=>{const p=spPoint(e);if(S.pw)updMeas(p?p.v:null);});
-cp.addEventListener('mouseleave',()=>updMeas());
-cp.addEventListener('pointerdown',e=>{if(!S.pw)return;const p=spPoint(e);if(!p)return;if(cal.length>=2)cal=[];if(!S.frozen)setFreeze(true);cal.push(p);updMeas();});
-function autoCal(){if(!S.frozen)setFreeze(true);let mx=-1e9,mn=1e9,cx=0,cn=0;const S0=MB_W-visCols;for(let i=S0;i<MB_W;i++){const v=vB[i];if(isNaN(v))continue;if(v>mx){mx=v;cx=i;}if(v<mn){mn=v;cn=i;}}
-  if(mx>-1e9)cal=[{col:cx,v:mx},{col:cn,v:mn}];updMeas();}
-
-/* ================= interaction on 2D ================= */
-let drag=null;
-c2.addEventListener('pointerdown',e=>{const r=c2.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,[x,y]=toCm(px,py);if(y<0.2)return;
-  const gp=toPx(...fromPolar(gate.a,gate.d));
-  if(S.pw&&Math.hypot(px-gp[0],py-gp[1])<26)drag={k:'gate'};
-  else if(S.color&&inBox(x,y)){const [a,d]=polar(x,y);drag={k:'box',a0:a,d0:d,b:{...box}};}
-  else if(S.pw){drag={k:'gate'};moveGate(x,y);}
-  else if(S.color){const [a,d]=polar(x,y),h=(box.d1-box.d0)/2;box.a=clamp(a,-HALF+box.w/2,HALF-box.w/2);box.d0=clamp(d-h,R0+0.2,VIEW.depth-2*h);box.d1=box.d0+2*h;computeCells();drag={k:'box',a0:a,d0:d,b:{...box}};}
-  else return;c2.setPointerCapture(e.pointerId);});
-c2.addEventListener('pointermove',e=>{if(!drag)return;const r=c2.getBoundingClientRect(),[x,y]=toCm(e.clientX-r.left,e.clientY-r.top);
-  if(drag.k==='gate')moveGate(x,y);else{const [a,d]=polar(x,y),b=drag.b,h=b.d1-b.d0;box.a=clamp(b.a+a-drag.a0,-HALF+b.w/2,HALF-b.w/2);box.d0=clamp(b.d0+d-drag.d0,R0+0.2,VIEW.depth-h);box.d1=box.d0+h;computeCells();}});
-c2.addEventListener('pointerup',()=>drag=null);
-function moveGate(x,y){const [a,d]=polar(x,y);gate.a=clamp(a,-HALF+1,HALF-1);gate.d=clamp(d,R0+0.3,VIEW.depth-0.5);computeGate();}
-function setGatePt(x,y){const [a,d]=polar(x,y);gate.a=a;gate.d=d;computeGate();}
-
-/* ================= controls ================= */
-function fill(el){el.style.setProperty('--pct',((el.value-el.min)/(el.max-el.min)*100)+'%');}
-function setSeg(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==String(v)));}
-function setCs(v){S.cs=v;$('cs').value=v;$('csV').textContent=v;fill($('cs'));updOpt();}
-function setCg(v){S.cg=v;$('cg').value=v;$('cgV').textContent=v;fill($('cg'));updOpt();}
-function setPs(v){S.ps=v;$('ps').value=v;$('psV').textContent=v;fill($('ps'));updOpt();}
-function setBl(v){S.bl=v;$('bl').value=v;$('blV').textContent=(v>0?'+':'')+v;fill($('bl'));updOpt();}
-const OPT={hv:{cs:38,cg:50,ps:40,bl:0,why:'Abdominal preset · color 38 cm/s · PW 40 cm/s'},pv:{cs:38,cg:50,ps:22,bl:-40,why:'Color 38 cm/s · PW 22 cm/s · baseline lowered for flow toward the probe'},irv:{cs:16,cg:66,ps:22,bl:0,why:'Color 16 cm/s · gain 66 · PW 22 cm/s for slow intrarenal flow'}};
-function applyOpt(){const o=OPT[S.view];S.preset='abd';setSeg('presetSeg','abd');setCs(o.cs);setCg(o.cg);setPs(o.ps);setBl(o.bl);}
-function setPreset(p){if(p==='abd'){applyOpt();return;}S.preset=p;setSeg('presetSeg',p);setCs(100);setPs(100);setCg(50);setBl(0);}
-function updOpt(){const el=$('optSt');if(!el)return;const o=OPT[S.view],issues=[];
-  if(S.cs>o.cs*1.6)issues.push('color scale too high: slow flow drops out');else if(S.cs<o.cs*0.55)issues.push('color scale too low: flow aliases');
-  if(S.cg>80)issues.push('color gain too high: speckle');else if(S.cg<o.cg-20)issues.push('color gain too low: vessels fill poorly');
-  if(S.ps>o.ps*2)issues.push('PW scale too high: small waveform');else if(S.ps<o.ps*0.5)issues.push('PW scale too low: waveform wraps');
-  el.innerHTML=issues.length?`<span class="no">Adjusted:</span> <span>${issues.join('; ')}.</span> <button class="btn" id="optBtn">Restore optimal</button>`:`<span class="ok">✓ Optimal for the ${VIEWS[S.view].name.toLowerCase()}</span> <span class="note">${o.why}</span>`;
-  if($('optBtn'))$('optBtn').onclick=applyOpt;}
-function setColor(v){S.color=v;$('colorBtn').setAttribute('aria-pressed',v);updGstat();}
-function setPW(v){S.pw=v;$('pwBtn').setAttribute('aria-pressed',v);if(v)computeGate();cal=[];updGstat();updMeas();}
-function setFreeze(v){S.frozen=v;$('freeze').innerHTML=v?'▶ Live':'❚❚ Freeze';if(!v){cal=[];updMeas();}}
-function setLabels(v){S.labels=v;$('labBtn').setAttribute('aria-pressed',v&&!S.mystery);}
-$('cs').oninput=e=>setCs(+e.target.value);$('cg').oninput=e=>setCg(+e.target.value);$('ps').oninput=e=>setPs(+e.target.value);$('bl').oninput=e=>setBl(+e.target.value);
-document.querySelectorAll('#presetSeg button').forEach(b=>b.onclick=()=>setPreset(b.dataset.v));
-document.querySelectorAll('#swSeg button').forEach(b=>b.onclick=()=>{S.sweep=+b.dataset.v;setSeg('swSeg',b.dataset.v);});
-$('colorBtn').onclick=()=>setColor(!S.color);$('pwBtn').onclick=()=>setPW(!S.pw);
-$('freeze').onclick=()=>setFreeze(!S.frozen);$('labBtn').onclick=()=>{if(!S.mystery)setLabels(!S.labels);};$('clrBtn').onclick=()=>{cal=[];updMeas();};
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('input,select,textarea,button')){e.preventDefault();setFreeze(!S.frozen);}if(e.key==='Escape')closePop();});
-function setView(v){if(VIEW)VIEW.saved={box:{...box},a:gate.a,d:gate.d};S.view=v;VIEW=VIEWS[v];setSeg('vtabs',v);applyOpt();const sv=VIEW.saved;box=sv?{...sv.box}:{...VIEW.box};gate.a=sv?sv.a:VIEW.gate.a;gate.d=sv?sv.d:VIEW.gate.d;renderBG();computeCells();computeGate();fresh();renderSteps();}
-document.querySelectorAll('#vtabs button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+const VIEWS={ivc:'IVC',hv:'Hepatic vein',pv:'Portal vein',irv:'Intrarenal vein',trace:'Tracings only'};
+LIB.trace={};
+const PATT={ivc:{n:'Under 2 cm',s:'2 cm or more'},hv:{n:'S > D',m:'S < D',s:'S reversal'},pv:{n:'PVPF < 30%',m:'PVPF 30 to 49%',s:'PVPF ≥ 50%'},irv:{n:'Continuous',m:'Biphasic',s:'Monophasic D'}};
+const SEVW={n:'normal',m:'mildly abnormal',s:'severely abnormal'};
+const Q={
+ ivc:{q:'Is the IVC 2 cm or more?',opts:['Under 2 cm','2 cm or more'],key:{n:0,s:1},
+   exp:{n:'IVC under 2 cm: VExUS grade 0, whatever the Doppler shows.',s:'IVC 2 cm or more: go on and grade the hepatic, portal and intrarenal veins.'}},
+ hv:{q:'Read the hepatic vein waveform with the ECG. Which pattern is it?',tip:'hvwaves',opts:['S larger than D (normal)','S smaller than D (mildly abnormal)','S reversal (severely abnormal)'],key:{n:0,m:1,s:2},
+   exp:{n:'S is larger than D, both below the baseline (toward the heart). Normal.',m:'S is smaller than D but still below the baseline: mildly abnormal.',s:'S is reversed above the baseline and only D remains below it: severely abnormal.'}},
+ pv:{q:'Measure Vmax and Vmin. How pulsatile is the portal vein?',tip:'pvpf',opts:['PVPF under 30% (normal)','PVPF 30 to 49% (mildly abnormal)','PVPF 50% or more (severely abnormal)'],key:{n:0,m:1,s:2},
+   exp:{n:'PVPF under 30%: continuous, minimally pulsatile flow into the liver. Normal.',m:'PVPF 30 to 49%: mildly abnormal.',s:'PVPF 50% or more, sometimes with flow reversal: severely abnormal.'}},
+ irv:{q:'Which intrarenal venous pattern is it?',tip:'irvp',opts:['Continuous (normal)','Biphasic, distinct S and D (mildly abnormal)','Monophasic, D only (severely abnormal)'],key:{n:0,m:1,s:2},
+   exp:{n:'Continuous venous flow below the baseline with minimal pulsatility. Normal.',m:'Interrupted, biphasic venous flow with distinct S and D phases: mildly abnormal.',s:'Only a D phase below the baseline in each cycle (monophasic): severely abnormal.'}}};
 
 /* ================= help bubbles ================= */
 const TIPS={
- preset:['Presets','The cardiac preset usually starts with a Doppler scale near 100 cm/s, which hides slow venous flow. An abdominal or FAST preset starts lower. Aim for about <b>40 cm/s</b> for the hepatic and portal veins and <b>under 20 cm/s</b> for intrarenal veins. In this lab, <b>Abdominal</b> loads the optimal settings for the vein you are on.'],
- scale:['Color scale (Nyquist limit)','The highest velocity color can display before it wraps to the opposite color (aliasing). Too high, and slow flow disappears, which can be mistaken for no flow or thrombosis. Too low, and normal flow aliases into a mosaic that mimics turbulence.'],
- gain:['Color gain','Raise it slowly until small vessels fill with color. Stop before color speckles appear in solid tissue.'],
- baseline:['Baseline','Moves the zero line. Moving it up gives more room for flow below the baseline (away from the probe), so large venous waves fit without wrapping.'],
- color:['Reading color','<b>Red</b> = toward the probe, <b>blue</b> = away (BART: blue away, red toward). Brighter = faster. A <b>mosaic</b> of colors means aliasing: flow faster than the color scale.'],
- spectral:['Spectral display','Above the baseline = toward the probe; below = away. Read the waves against the ECG.<br><br>Click twice on the display to place calipers V1 and V2 (it freezes). In the portal vein, the readout calculates PVPF. <b>Freeze</b> or the space bar stops the trace; <b>Live</b> restarts it.'],
- hvwaves:['Hepatic vein waves','<ul><li><b>A</b>: retrograde (above baseline), right atrial contraction, after the P wave.</li><li><b>S</b>: antegrade (below), ventricular systole, with the QRS.</li><li><b>V</b>: transitional, end of systole.</li><li><b>D</b>: antegrade, early diastole, after the T wave.</li></ul>Normal S &gt; D. Mild: S &lt; D. Severe: S reversed above the baseline.'],
- pvpf:['Portal vein pulsatility fraction','PVPF = (Vmax − Vmin) ÷ Vmax × 100.<ul><li>Under 30%: normal</li><li>30 to 49%: mildly abnormal</li><li>50% or more, with or without reversal below the baseline: severely abnormal</li></ul>Lower the PW scale so the waveform is tall enough to measure.'],
- irvp:['Intrarenal vein patterns','<ul><li><b>Continuous</b> with minimal pulsatility: normal.</li><li><b>Biphasic</b>, interrupted, with distinct S and D waves: mildly abnormal.</li><li><b>Monophasic</b>, D only: severely abnormal.</li></ul>The artery above the baseline marks systole.'],
- grade:['VExUS grade','IVC 2 cm or less: grade 0. IVC over 2 cm: count the <b>severe</b> patterns (HV S reversal, PVPF 50% or more, IRV D only). None: grade 1. One: grade 2. Two or three: grade 3.']};
-const tip=k=>`<button class="qm" data-tip="${k}" aria-label="Explain">?</button>`;
+ hvwaves:['Hepatic vein waves','<ul><li><b>A</b>: retrograde (above baseline), atrial contraction, after the P wave.</li><li><b>S</b>: antegrade (below), ventricular systole, with the QRS.</li><li><b>V</b>: transitional, end of systole.</li><li><b>D</b>: antegrade, early diastole, after the T wave.</li></ul>'],
+ pvpf:['Portal vein pulsatility fraction','Click the spectral image at the highest point of the envelope, then at the lowest. PVPF = (Vmax − Vmin) ÷ Vmax × 100.<ul><li>Under 30%: normal</li><li>30 to 49%: mildly abnormal</li><li>50% or more: severely abnormal</li></ul>'],
+ irvp:['Intrarenal vein patterns','<ul><li><b>Continuous</b>: normal.</li><li><b>Biphasic</b>, interrupted, distinct S and D: mildly abnormal.</li><li><b>Monophasic</b>, D only: severely abnormal.</li></ul>The artery above the baseline marks systole.'],
+ spectral:['Measuring','Click once for V1 and again for V2. The readout gives each velocity and, on the portal vein, the PVPF. A third click starts over. Velocities come from the scale printed on the image.'],
+ grade:['VExUS grade','IVC under 2 cm: grade 0. IVC 2 cm or more: count the <b>severe</b> patterns (HV S reversal, PVPF 50% or more, IRV D only). None: grade 1. One: grade 2. Two or three: grade 3.']};
+const tip=k=>k?`<button class="qm" data-tip="${k}" aria-label="Explain">?</button>`:'';
 const pop=document.createElement('div');pop.className='pop';pop.hidden=true;pop.setAttribute('role','dialog');document.body.appendChild(pop);let popFor=null;
 function closePop(){pop.hidden=true;popFor=null;}
-function openPop(b){const T=TIPS[b.dataset.tip];if(!T)return;pop.innerHTML=`<div class="ph">${T[0]}</div><div>${T[1]}</div>`;pop.hidden=false;const r=b.getBoundingClientRect(),w=Math.min(330,window.innerWidth-24);pop.style.width=w+'px';
-  let x=r.left+window.scrollX+r.width/2-w/2;x=clamp(x,window.scrollX+12,window.scrollX+window.innerWidth-w-12);pop.style.left=x+'px';pop.style.top=(r.bottom+window.scrollY+8)+'px';popFor=b;}
+function openPop(b){const T=TIPS[b.dataset.tip];if(!T)return;pop.innerHTML=`<div class="pt">${T[0]}</div><div>${T[1]}</div>`;pop.hidden=false;const r=b.getBoundingClientRect(),w=Math.min(330,innerWidth-24);pop.style.width=w+'px';
+  const x=Math.max(scrollX+12,Math.min(r.left+scrollX+r.width/2-w/2,scrollX+innerWidth-w-12));pop.style.left=x+'px';pop.style.top=(r.bottom+scrollY+8)+'px';popFor=b;}
 document.addEventListener('click',e=>{const b=e.target.closest('.qm');if(b){e.preventDefault();e.stopPropagation();popFor===b?closePop():openPop(b);return;}if(!e.target.closest('.pop'))closePop();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
 
-/* ================= steps, questions, grade ================= */
-const boxHas=p=>inBox(p[0],p[1]);
-const STEPS={
- hv:{tasks:[
-  {t:'Find the hepatic vein with color',x:()=>'Press <b>Color</b> and drag the box over the long vein draining into the IVC. Blue means flow away from the probe, toward the heart '+tip('color')+'. Watch it flash red with the A wave. Then try <b>Cardiac</b> (100 cm/s) and watch the flow drop out.',ok:()=>S.color&&boxHas(VIEW.find),show:()=>{setColor(true);box={...VIEW.box};computeCells();},focus:'#colorBtn'},
-  {t:'Place the PW gate 1 to 2 cm from the IVC junction',x:()=>'Press <b>PW</b>, then drag the gate (the two short lines) into the hepatic vein about 1 to 2 cm before it joins the IVC. Avoid the junction itself.',ok:()=>S.pw&&gate.status==='hv-good',show:()=>{setPW(true);setGatePt(-0.47,8.62);},hint:'The junction is where the vein meets the top of the IVC. Pull the gate back up the vein until the status line turns green.',focus:'#pwBtn'}],
-  q:()=>'Read the waveform with the ECG. Which pattern is it? '+tip('hvwaves'),opts:['S larger than D (normal)','S smaller than D (mildly abnormal)','S reversal (severely abnormal)','Blunted, little phasicity'],
-  key:{normal:0,mild:1,severe:2,af:1,cirr:3},
-  exp:{normal:'S is larger than D, both below the baseline (toward the heart). A and V are small waves above. Normal.',mild:'S is smaller than D but still below the baseline: mildly abnormal. Rising right atrial pressure blunts the systolic wave first.',severe:'S is reversed above the baseline and only D remains below it: severely abnormal.',af:'S is smaller than D, but there is no A wave and the RR intervals are irregular. Atrial fibrillation alone causes S &lt; D without a high RA pressure, so read it with the ECG and the IVC.',cirr:'The waveform is blunted with little cardiac phasicity. Cirrhosis or fatty liver damps the hepatic vein signal, so it cannot be graded reliably.'}},
- pv:{tasks:[
-  {t:'Color the portal vein',x:()=>'Press <b>Color</b> and cover the portal vein. Red means flow toward the probe, into the liver. The small mosaic vessel beside it is the hepatic artery, aliasing because it is faster than the scale '+tip('scale')+'.',ok:()=>S.color&&boxHas(VIEW.find),show:()=>{setColor(true);box={...VIEW.box};computeCells();},focus:'#colorBtn'},
-  {t:'Gate the portal vein, away from the artery',x:()=>'Turn on <b>PW</b> and place the gate distally within the portal vein, clear of the mosaic artery.',ok:()=>S.pw&&gate.status==='pv-good',show:()=>{setPW(true);setGatePt(1.6,7.3);},hint:'The artery runs beside the deeper half of the portal vein. Move the gate toward the shallower end.',focus:'#pwBtn'},
-  {t:'Measure Vmax and Vmin',x:()=>'Click the spectral display at the highest point of the waveform, then at the lowest '+tip('pvpf')+'. The readout calculates PVPF.',ok:()=>S.pw&&gate.status==='pv-good'&&cal.length===2&&calPVPF()!=null&&(cat3(calPVPF())===cat3(pvpfTrue())||Math.abs(calPVPF()-pvpfTrue())<12),show:()=>{autoCal();},hint:'Use the outer edge (envelope) of the waveform. Freeze first if it helps.',focus:'#csp'}],
-  q:()=>'Using your PVPF, how pulsatile is the portal vein? '+tip('pvpf'),opts:['Under 30% (normal)','30 to 49% (mildly abnormal)','50% or more (severely abnormal)'],
-  key:{normal:0,mild:1,severe:2,lean:1,cirr:0},
-  exp:{normal:'PVPF under 30%: continuous, minimally pulsatile flow into the liver. Normal.',mild:'PVPF between 30 and 50%: mildly abnormal.',severe:'PVPF of 50% or more, here with brief flow reversal below the baseline: severely abnormal.',lean:'PVPF is 30 to 50%, but the IVC is small and the heart rate slow. Lean, athletic people can have a pulsatile portal vein without congestion: a pitfall.',cirr:'Low velocity, continuous flow with little pulsatility. In cirrhosis, portal hypertension can mask pulsatility even when the RA pressure is high.'}},
- irv:{tasks:[
-  {t:'Find the interlobar vessels with color',x:()=>'Press <b>Color</b> and keep the box over the kidney. The settings are already low (16 cm/s) with extra gain '+tip('gain')+'. To see why, raise the color scale to 38 and the vessels vanish; push gain past 80 and speckle fills the cortex.',ok:()=>S.color&&boxHas(VIEW.find),show:()=>{setColor(true);box={...VIEW.box};computeCells();},focus:'#colorBtn'},
-  {t:'Gate an interlobar artery and vein',x:()=>'Turn on <b>PW</b> and drag the gate onto a red and blue pair radiating from the center of the kidney. The artery appears above the baseline, the vein below.',ok:()=>S.pw&&(gate.status==='irv-good'||gate.status==='irv-vein'),show:()=>{setPW(true);const m=PAIRS[3].mid;setGatePt(m[0],m[1]);},hint:'Pick a pair that runs up and down, in line with the beam.',focus:'#pwBtn'}],
-  q:()=>'Which intrarenal venous pattern is it? '+tip('irvp'),opts:['Continuous (normal)','Biphasic, distinct S and D (mildly abnormal)','Monophasic, D only (severely abnormal)'],
-  key:{normal:0,mild:1,severe:2},
-  exp:{normal:'Continuous venous flow below the baseline with minimal pulsatility. Normal.',mild:'Interrupted, biphasic venous flow with distinct S and D waves: mildly abnormal.',severe:'Only a D wave below the baseline in each cycle (monophasic): severely abnormal.'}}};
-const DONE={hv:[0,0],pv:[0,0,0],irv:[0,0]},ANS={hv:-1,pv:-1,irv:-1,grade:-1},HINT={},SKIP={};
-function clearPulse(){document.querySelectorAll('.pulse').forEach(e=>e.classList.remove('pulse'));}
-function renderSteps(){clearPulse();const v=S.view,D=STEPS[v],dn=DONE[v],cur=dn.indexOf(0);let h=`<h2>${VIEW.name} · steps</h2><ol class="tasks">`;
-  D.tasks.forEach((t,i)=>{const st=dn[i]?'done':i===cur?'cur':'todo';h+=`<li class="task ${st}"><span class="tick">${dn[i]?'✓':i+1}</span><div><div class="tt">${t.t}</div>`;
-    if(st==='cur'){h+=`<div class="tx">${t.x()}</div><div class="tact">${t.hint?'<button class="btn" data-a="hint">Hint</button>':''}<button class="btn" data-a="show">Show me</button></div>`;if(HINT[v+i]&&t.hint)h+=`<div class="hintbox">${t.hint}</div>`;}
-    h+='</div></li>';});h+='</ol>';
-  if(cur<0||SKIP[v]){const a=ANS[v],k=D.key[PAT[v]];h+=`<div class="qwrap"><div class="qtext">${D.q()}</div><div class="qopts">${D.opts.map((o,i)=>`<button data-o="${i}" ${a>=0?'disabled':''} class="${a<0?'':i===k?'right':i===a?'wrong':''}">${o}</button>`).join('')}</div>`;
-    if(a>=0)h+=`<div class="qfb ${a===k?'ok':'no'}"><b>${a===k?'Correct.':'Not quite.'}</b> ${D.exp[PAT[v]]}</div>`;h+='</div>';}
-  else h+=`<div class="qwrap"><button class="link" id="skipQ">Skip to the question</button></div>`;
-  $('steps').innerHTML=h;
-  $('steps').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const t=D.tasks[cur];if(b.dataset.a==='hint'){HINT[v+cur]=!HINT[v+cur];renderSteps();}else{t.show();checkSteps(true);}});
-  if($('skipQ'))$('skipQ').onclick=()=>{SKIP[v]=1;renderSteps();};
-  $('steps').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ANS[v]=+b.dataset.o;renderSteps();renderGrade();updTabs();});
-  if(cur>=0&&D.tasks[cur].focus){const el=document.querySelector(D.tasks[cur].focus);if(el)el.classList.add('pulse');}
-  updTabs();}
-function checkSteps(force){const v=S.view,dn=DONE[v],cur=dn.indexOf(0);if(cur<0){if(force)renderSteps();return;}
-  if(STEPS[v].tasks[cur].ok()){dn[cur]=1;renderSteps();checkSteps();}else if(force)renderSteps();}
-function updTabs(){['hv','pv','irv'].forEach(v=>$('tk-'+v).textContent=ANS[v]>=0?'✓':'');}
-function trueGrade(){if(PAT.ivc<=2)return 0;const n=(PAT.hv==='severe')+(PAT.pv==='severe')+(PAT.irv==='severe');return n===0?1:n===1?2:3;}
-function renderGrade(){const nm=v=>ANS[v]<0?'not read yet':STEPS[v].opts[ANS[v]].replace(/ \(.*\)/,'').replace(/^S /,'S ');
-  const all=ANS.hv>=0&&ANS.pv>=0&&ANS.irv>=0,g=ANS.grade,k=trueGrade();
-  let h=`<h2>VExUS grade ${tip('grade')}</h2><div class="reads"><span>IVC</span><span>${PAT.ivc.toFixed(1)} cm${PAT.ivc>2?' (over 2 cm)':''}</span><span>Hepatic</span><span>${nm('hv')}</span><span>Portal</span><span>${nm('pv')}</span><span>Intrarenal</span><span>${nm('irv')}</span></div>`;
-  if(!all&&g<0)h+='<p class="note" style="margin-bottom:8px">Read all three veins first, or grade now.</p>';
-  h+=`<div class="gopts">${[0,1,2,3].map(i=>`<button data-g="${i}" ${g>=0?'disabled':''} class="${g<0?'':i===k?'right':i===g?'wrong':''}">${i}</button>`).join('')}</div>`;
-  if(g>=0){const sev=[PAT.hv==='severe'&&'hepatic S reversal',PAT.pv==='severe'&&'PVPF 50% or more',PAT.irv==='severe'&&'intrarenal D only'].filter(Boolean);
-    const why=PAT.ivc<=2?`The IVC is ${PAT.ivc.toFixed(1)} cm (2 cm or less), so the grade is 0 whatever the Doppler shows.`:`The IVC is ${PAT.ivc.toFixed(1)} cm and there ${sev.length===1?'is':'are'} ${sev.length||'no'} severe pattern${sev.length===1?'':'s'}${sev.length?' ('+sev.join(', ')+')':''}, so the grade is ${k}.`;
-    h+=`<div class="qfb ${g===k?'ok':'no'}"><b>${g===k?'Correct.':'Not quite.'}</b> ${why}${S.mystery?`<br>This patient was <b>${PAT.name}</b>.`:''}</div><div class="tact"><button class="btn" id="newMy">New mystery patient</button></div>`;}
-  $('grade').innerHTML=h;
-  $('grade').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ANS.grade=+b.dataset.g;renderGrade();});
-  if($('newMy'))$('newMy').onclick=startMystery;}
+/* ================= state ================= */
+const S={mode:'lib',view:'ivc',patt:'s',idx:0,mystery:null,pi:0};
+const ANS={},cal=[];
+let calCtx=null;
+const count=(v,p)=>(LIB[v][p]||[]).filter(e=>!e.placeholder).length;
+const total=v=>Object.keys(LIB[v]).reduce((a,p)=>a+count(v,p),0);
 
-/* ================= patients ================= */
-$('patSel').innerHTML=Object.entries(PATS).filter(([k,p])=>!p.fellow).map(([k,p])=>`<option value="${k}">${p.name}</option>`).join('')+'<option value="mystery" hidden>Mystery patient</option><option value="fellow" hidden>Fellow case</option>';
-$('caseSel').innerHTML+=Object.entries(PATS).filter(([k,p])=>p.fellow).map(([k,p])=>`<option value="${k}">${p.name}</option>`).join('');
-function setPatient(k,mystery){PK=k;PAT=PATS[k];S.mystery=!!mystery;$('patSel').value=mystery?'mystery':PAT.fellow?'fellow':k;$('caseSel').value=PAT.fellow&&!mystery?k:'';
-  ANS.hv=ANS.pv=ANS.irv=ANS.grade=-1;for(const v in SKIP)delete SKIP[v];
-  $('ivcTag').textContent=`IVC ${PAT.ivc.toFixed(1)} cm`;$('ivcTag').classList.toggle('warn',PAT.ivc>2);
-  $('rhTag').textContent=PAT.rh==='af'?'ECG: irregular':`ECG: sinus ${PAT.hr}/min`;
-  $('labBtn').disabled=S.mystery;setLabels(S.labels);
-  resetBeats();tSim=0;setFreeze(false);fresh();renderSteps();renderGrade();}
-$('patSel').onchange=e=>{if(e.target.value!=='mystery'&&e.target.value!=='fellow')setPatient(e.target.value,false);};
-$('caseSel').onchange=e=>{if(PATS[e.target.value])setPatient(e.target.value,false);};
-function startMystery(){const ks=Object.keys(PATS).filter(k=>k!==PK&&!PATS[k].fellow);setPatient(ks[Math.floor(Math.random()*ks.length)],true);}
+function current(){
+  if(S.mystery)return {v:S.mystery.v,p:S.mystery.p,ex:LIB[S.mystery.v][S.mystery.p][S.mystery.i],hide:true,key:'my'};
+  if(S.mode==='pat'){const P=PATIENTS[S.pi];if(!P)return {v:S.view,ex:null};const st=P.studies[S.view];
+    return st?{v:S.view,p:st[0],ex:LIB[S.view][st[0]][st[1]],hide:true,key:'p'+S.pi+S.view}:{v:S.view,ex:null,missing:true};}
+  return {v:S.view,p:S.patt,ex:(LIB[S.view][S.patt]||[])[S.idx],hide:false};}
+
+/* ================= rendering ================= */
+function renderTabs(){
+  const vs=S.mode==='pat'?['ivc','hv','pv','irv']:['ivc','hv','pv','irv'];
+  $('vtabs').innerHTML=[...vs,'trace'].map((v,i)=>v==='trace'?`<button data-v="trace" class="${S.view==='trace'?'on':''}"><span class="stp">Put it together</span>Tracings only</button>`:`<button data-v="${v}" class="${v===S.view?'on':''}"><span class="stp">Step ${i+1}</span><span class="tk">${S.mode==='pat'&&ANS['p'+S.pi+v]!=null?'✓':''}</span>${VIEWS[v]}${S.mode==='lib'&&v!=='ivc'?` <span class="note">${total(v)+(ANAT[v]?ANAT[v].length:0)}</span>`:''}</button>`).join('');
+  $('vtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;S.mystery=null;const ps=Object.keys(LIB[S.view]);S.patt=ps.find(p=>count(S.view,p))||ps[0]||'n';S.idx=0;render();});
+  $('pattBar').hidden=S.mode!=='lib'||!!S.mystery||S.view==='ivc'||S.view==='trace';
+  $('pattSeg').innerHTML=Object.keys(LIB[S.view]).map(p=>`<button data-p="${p}" class="${p===S.patt?'on':''}">${esc(PATT[S.view][p])}<span class="n">${count(S.view,p)}</span></button>`).join('');
+  $('pattSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.patt=b.dataset.p;S.idx=0;render();});
+  const n=count(S.view,S.patt);
+  $('exNav').innerHTML=n>1?`Example ${S.idx+1} of ${n} <button class="chip" id="nextEx">Next example</button>`:'';
+  if($('nextEx'))$('nextEx').onclick=()=>{S.idx=(S.idx+1)%n;render();};}
+
+let mkN=0;
+let showLabels=true;
+function marksEl(M,ar){if(!showLabels||!M||!M.length)return '';ar=ar||4/3;const id='ah'+(mkN++),W=100*ar;
+  return `<svg class="mks" viewBox="0 0 ${W} 100" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fff"/></marker></defs>${M.map(k=>{const x1=k.x*W,y1=k.y*100,x2=k.ax*W,y2=k.ay*100,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,sx=x1+dx/L*4.5,sy=y1+dy/L*4.5;return `<line x1="${sx}" y1="${sy}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width=".7" stroke-linecap="round" marker-end="url(#${id})"/>`;}).join('')}</svg>`+M.map(k=>`<span class="mk" style="left:${k.x*100}%;top:${k.y*100}%">${esc(k.t)}</span>`).join('');}
+function mediaEl(m){return m.type==='video'?`<video src="${esc(m.src)}" autoplay loop muted playsinline controls aria-label="Real ultrasound clip"></video>`:`<img src="${esc(m.src)}" alt="Real ultrasound image">`;}
+
+function renderMain(){
+  if(S.view==='trace'&&!S.mystery){renderTrace();return;}
+  const c=current(),ex=c.ex,v=c.v;cal.length=0;calCtx=null;
+  if(v==='ivc'&&!S.mystery){const WM='<img class="wm" src="logo-white.png" alt="">';
+    $('mainCol').innerHTML=`<div class="panel"><div class="ph"><span>Measure the IVC in the transverse view</span><span class="note">Real image</span></div><div class="media">${WM}<img src="ivc-transverse.jpg" alt="Transverse view of the IVC with arrows across both diameters"></div>
+      <div class="cap">Image the IVC in cross section (transverse view) and measure its diameter. The arrows show the two axes of the vessel.</div></div>
+    <div class="panel"><div class="ph"><span>Then decide: VExUS or not?</span><span class="note">Real images</span></div><div class="stackp"><figure><div class="media">${WM}<img src="ivc-mm-large.jpg" alt="M-mode of an IVC measuring 2.54 cm"></div><figcaption><b style="color:#ff6b81">2.54 cm: 2.0 cm or more.</b> Go on to VExUS.</figcaption></figure>
+      <figure><div class="media">${WM}<img src="ivc-mm-small.jpg" alt="M-mode of an IVC measuring 1.97 cm"></div><figcaption><b style="color:#3ee08f">1.97 cm: under 2.0 cm.</b> Do not do VExUS (grade 0).</figcaption></figure></div>
+      <div class="cap">IVC <b>2.0 cm or more</b>: move on to the hepatic, portal and intrarenal veins (Steps 2 to 4). IVC <b>under 2.0 cm</b>: stop. VExUS is not done, and the grade is 0.</div></div>`;
+    $('mainCol').querySelectorAll('img').forEach(m=>m.addEventListener('load',post));post();return;}
+  const anat=(S.mode==='lib'&&!S.mystery&&ANAT[v])?ANAT[v].map(a=>`<div class="panel"><div class="ph"><span>Finding the ${VIEWS[v].toLowerCase()}: 2D</span><span class="note">Real clip</span></div><div class="media"><img class="wm" src="logo-white.png" alt="">${mediaEl(a)}</div><div class="cap">${a.cap}</div></div>`).join(''):'';
+  if(!ex){
+    let msg;
+    if(S.mode==='pat'&&!PATIENTS.length)msg='<b>No complete patients yet.</b> A patient needs real clips of the IVC, hepatic vein, portal vein and intrarenal vein from the same study. Use the pattern library in the meantime.';
+    else if(c.missing)msg=`<b>Not obtained.</b> This patient has no ${VIEWS[v].toLowerCase()} study. Grade with the views you have.`;
+    else msg=`<b>No real ${VIEWS[v].toLowerCase()} example yet for “${esc(PATT[v][S.patt])}”.</b> Pick another pattern, or press Test yourself.`;
+    $('mainCol').innerHTML=anat+`<div class="panel"><div class="empty">${msg}</div></div>`;$('mainCol').querySelectorAll('video').forEach(m=>m.addEventListener('loadeddata',post));post();return;}
+  let h=anat;
+  const st=ex.scan?scanSt(ex):null;
+  if(ex.acq){const col=!!(st?(ex.acq.pair?st.color:(st.color&&st.boxOk)):ex.acq.isColor),a=(col&&ex.acq.color)?ex.acq.color:ex.acq;
+    if(st)h+=`<div class="console"><span class="clab">Preset</span><span class="tag">Abdominal</span><div class="modes"><button class="mode" id="mCol" aria-pressed="${st.color}" ${ex.acq.isColor?'disabled':''}><span class="led"></span>Color</button><button class="mode" id="mPW" aria-pressed="${st.pw}" ${col?'':'disabled'}><span class="led"></span>PW</button></div><span class="note">Real patient clip</span></div>`;
+    h+=`<div class="panel"><div class="ph"><span>${esc(ex.acq.title||'2D and color Doppler')}${col&&ex.acq.color?' · color Doppler':''}</span><span class="phr">${(ex.acq.marks||a.marks)?`<button class="chip lbtn" data-lbl aria-pressed="${showLabels}">Labels</button>`:''}${st?'':'<span class="note">Real clip</span>'}</span></div><div class="media" id="acqM"><img class="wm" src="logo-white.png" alt="">${ex.acq.pair?`<video id="pairV" src="${esc(ex.acq.pair)}" autoplay loop muted playsinline hidden></video><img id="pairS" src="${esc(ex.acq.still)}" alt="" hidden><canvas id="pairCv" class="pairCv" aria-label="Ultrasound image. Drag the color box or the PW gate."></canvas>${marksEl(ex.acq.marks,ex.acq.ar||4/3)}`:mediaEl(a)+marksEl(a.marks)+(st?'<canvas id="acqCv" aria-label="Drag the color box or the PW gate"></canvas>':'')}</div>${st?'<div class="gstat" id="gstat"></div>':''}${c.hide&&!answered(c)?'':`<div class="cap">${a.cap}</div>`}</div>`;}
+  const specLocked=ex.spec&&st&&ex.scan.gate&&!st.gateOk&&!st.skip;
+  if(specLocked)h+=`<div class="panel"><div class="empty"><b>Spectral Doppler is waiting for your gate.</b> Turn on Color, then PW, and drag the gate into the vessel.<br><br><button class="chip" id="skipG">Skip and show the waveform</button></div></div>`;
+  if(ex.spec&&!specLocked)h+=`<div class="panel"><div class="ph"><span>Spectral Doppler</span>${tip('spectral')}</div><div class="media" id="spm"><canvas id="spC" class="spC" aria-label="Real spectral Doppler tracing. Freeze, then click to place calipers."></canvas></div>
+    ${c.hide&&!answered(c)?'':`<div class="cap"><b>${esc(PATT[v][c.p])}, ${SEVW[c.p]}.</b> ${ex.spec.cap}</div>`}
+    <div class="spbar"><button class="cine" id="frzBtn">❚❚ Freeze</button><button class="chip" id="labBtn" aria-pressed="true">Wave labels</button><button class="chip" id="clrBtn">Clear calipers</button><span class="note">Freeze, then click twice to measure.</span></div></div><div class="meas" id="meas"></div>`;
+  if(ex.still)h+=`<div class="panel"><div class="ph"><span>${esc(ex.still.title||'Still image')}</span><span class="phr">${(ex.still.marks||(ex.still.side&&ex.still.side.marks))?`<button class="chip lbtn" data-lbl aria-pressed="${showLabels}">Labels</button>`:''}<span class="note">Real image</span></span></div>${ex.still.side?`<div class="pair"><figure><div class="media"><img class="wm" src="logo-white.png" alt=""><img src="${esc(ex.still.src)}" alt="Real ultrasound image">${marksEl(ex.still.marks)}</div><figcaption>${esc(ex.still.label||'')}</figcaption></figure><figure><div class="media"><img class="wm" src="logo-white.png" alt=""><img src="${esc(ex.still.side.src)}" alt="Real ultrasound image">${marksEl(ex.still.side.marks,842/658)}</div><figcaption>${esc(ex.still.side.label||'')}</figcaption></figure></div>`:`<div class="media"><img class="wm" src="logo-white.png" alt=""><img src="${esc(ex.still.src)}" alt="Real ultrasound image"></div>`}${c.hide&&!answered(c)?'':`<div class="cap">${ex.still.cap}</div>`}</div>`;
+  if(false&&ex.ivc!=null&&!(c.hide&&!answered(c)))h+=`<div class="meas">IVC diameter <b>${ex.ivc.toFixed(2)} cm</b></div>`;
+  $('mainCol').innerHTML=h;
+  $('mainCol').querySelectorAll('[data-lbl]').forEach(b=>b.onclick=()=>{showLabels=!showLabels;renderMain();});
+  if(st)(ex.acq&&ex.acq.pair?bindPair:bindScan)(ex,st);
+  if($('skipG'))$('skipG').onclick=()=>{st.skip=true;renderMain();};
+  $('mainCol').querySelectorAll('img,video').forEach(m=>m.addEventListener(m.tagName==='VIDEO'?'loadeddata':'load',post));
+  if(ex.spec&&!specLocked){calCtx=ex.spec.cal;bindSpec(ex);}
+  post();}
+
+/* ================= movable color box and PW gate on real clips ================= */
+const SCAN=new WeakMap();
+const rr=()=>{renderMain();renderRead();};
+function scanSt(ex){if(!SCAN.has(ex)){const pre=!!ex.acq&&!!ex.acq.isColor;SCAN.set(ex,{color:pre,boxOk:pre||!ex.scan.box,pw:false,gateOk:false,skip:false,box:{x:.42,y:.24},gate:{x:.62,y:.24},msg:''});}return SCAN.get(ex);}
+const near=(p,t)=>Math.hypot(p.x-t.x,(p.y-t.y)*.75)<t.r;
+function vidRect(cv){const m=cv.parentNode.querySelector('video,img'),r=m.getBoundingClientRect(),vw=m.videoWidth||m.naturalWidth||4,vh=m.videoHeight||m.naturalHeight||3;
+  const sc=Math.min(r.width/vw,r.height/vh),w=vw*sc,h=vh*sc;return {x:(r.width-w)/2,y:(r.height-h)/2,w,h,W:r.width,H:r.height};}
+function bindScan(ex,st){
+  const cv=$('acqCv'),m=cv.parentNode.querySelector('video,img'),S2=ex.scan;let drag=null;
+  const say=t=>{st.msg=t;$('gstat').innerHTML=t;};
+  const draw=()=>{const R=vidRect(cv),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(R.W*d);cv.height=Math.round(R.H*d);cv.style.height=R.H+'px';
+    const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,R.W,R.H);const P=(fx,fy)=>[R.x+fx*R.w,R.y+fy*R.h];
+    if(st.color&&!st.boxOk){const [cx,cy]=P(st.box.x,st.box.y),bw=.2*R.w,bh=.22*R.h;x.strokeStyle='#d9e2e8';x.lineWidth=2;x.setLineDash([]);x.strokeRect(cx-bw/2,cy-bh/2,bw,bh);
+      x.fillStyle='rgba(76,201,240,.12)';x.fillRect(cx-bw/2,cy-bh/2,bw,bh);}
+    if(st.pw){const [ax,ay]=P(S2.apex[0],S2.apex[1]),[gx,gy]=P(st.gate.x,st.gate.y),dx=gx-ax,dy=gy-ay,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,px=-uy,py=ux;
+      x.strokeStyle='#ffd23f';x.lineWidth=1.5;x.setLineDash([4,5]);x.beginPath();x.moveTo(ax,ay);x.lineTo(ax+ux*(L+R.h*.35),ay+uy*(L+R.h*.35));x.stroke();x.setLineDash([]);x.lineWidth=3;
+      for(const o of[-5,5]){x.beginPath();x.moveTo(gx+ux*o-px*9,gy+uy*o-py*9);x.lineTo(gx+ux*o+px*9,gy+uy*o+py*9);x.stroke();}}};
+  const ptOf=e=>{const R=vidRect(cv),b=cv.getBoundingClientRect();return {x:(e.clientX-b.left-R.x)/R.w,y:(e.clientY-b.top-R.y)/R.h};};
+  const which=()=>st.pw?'gate':(st.color&&!st.boxOk)?'box':null;
+  cv.style.cursor=which()?'move':'default';
+  cv.addEventListener('pointerdown',e=>{const w=which();if(!w)return;drag=w;cv.setPointerCapture(e.pointerId);const p=ptOf(e);st[w]={x:p.x,y:p.y};draw();});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const p=ptOf(e);st[drag]={x:Math.max(0,Math.min(1,p.x)),y:Math.max(0,Math.min(1,p.y))};draw();});
+  const drop=()=>{if(!drag)return;const w=drag;drag=null;
+    if(w==='box'){if(near(st.box,S2.box)){st.boxOk=true;rr();say('Color box is over the hepatic vein: flow fills in. Now press <b>PW</b> and drag the gate into the vessel.');}
+      else say(Math.hypot(st.box.x-.6,(st.box.y-.58)*.75)<.12?'That box is over the IVC. For this step, put color on the hepatic vein: the dark curved tube above the IVC that drains into it.':'No flow in the box. Drag it over the hepatic vein, the dark curved tube above the IVC that drains into it.');return;}
+    if(near(st.gate,S2.gate)){const was=st.gateOk;st.gateOk=true;if(!was){rr();say(S2.done+(ex.spec?' The spectral waveform is below.':' This patient’s hepatic vein spectral Doppler has not been added yet.'));}else say(S2.done+(ex.spec?'':' This patient’s hepatic vein spectral Doppler has not been added yet.'));return;}
+    if(st.gateOk&&!st.skip){st.gateOk=false;rr();}
+    const z=(S2.zones||[]).find(z=>near(st.gate,z));say(z?z.msg:S2.miss);};
+  cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
+  if($('mCol'))$('mCol').onclick=()=>{st.color=!st.color;if(!st.color){st.boxOk=!S2.box;st.pw=false;}st.msg='';rr();};
+  if($('mPW'))$('mPW').onclick=()=>{st.pw=!st.pw;st.msg='';rr();};
+  m.addEventListener(m.tagName==='VIDEO'?'loadedmetadata':'load',draw);addEventListener('resize',draw);draw();
+  const def=!st.color?'Press <b>Color</b>'+(S2.box?' and drag the color box over the hepatic vein.':'.'):!st.boxOk?'Drag the color box over the hepatic vein.':!st.pw?'Color is on. Press <b>PW</b> to place the sample gate.':st.gateOk?S2.done:'Drag the gate (the two short lines) into the vessel.';
+  $('gstat').innerHTML=st.msg&&st.pw?st.msg:def;}
+
+function bindPair(ex,st){
+  const v=$('pairV'),cv=$('pairCv'),S2=ex.scan,x=cv.getContext('2d');let drag=null,raf=0;
+  const say=t=>{st.msg=t;$('gstat').innerHTML=t;};
+  const A=S2.apex;
+  const sector=(c,W,H,p)=>{const ax=A[0]*W,ay=A[1]*H,px=p.x*W,py=p.y*H,th=Math.atan2(px-ax,py-ay),r=Math.hypot(px-ax,py-ay),dt=(S2.sz||[.21])[0],dr=(S2.sz||[0,.16])[1]*H;
+    c.beginPath();c.arc(ax,ay,Math.max(5,r-dr),Math.PI/2-th-dt,Math.PI/2-th+dt);c.arc(ax,ay,r+dr,Math.PI/2-th+dt,Math.PI/2-th-dt,true);c.closePath();};
+  function frame(){if(!cv.isConnected){cancelAnimationFrame(raf);return;}
+    const d=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);}
+    x.setTransform(d,0,0,d,0,0);x.fillStyle='#000';x.fillRect(0,0,W,H);
+    const im=$('pairS');
+    if(ex.acq.inbox){if(im&&im.complete&&im.naturalWidth)x.drawImage(im,0,0,W,H);
+      if(st.color&&v.readyState>=2){const vw=v.videoWidth/2,vh=v.videoHeight;x.drawImage(v,0,0,vw,vh,0,0,W,H);x.save();sector(x,W,H,st.box);x.clip();x.drawImage(v,vw,0,vw,vh,0,0,W,H);x.restore();}}
+    else if(ex.acq.split){if(v.readyState>=2){const vw=v.videoWidth/2,vh=v.videoHeight;x.drawImage(v,0,0,vw,vh,0,0,W,H);
+        if(st.color){x.save();sector(x,W,H,st.box);x.clip();x.drawImage(v,vw,0,vw,vh,0,0,W,H);x.restore();}}
+      else if(im&&im.complete&&im.naturalWidth)x.drawImage(im,0,0,W,H);}
+    else if(st.color&&st.boxOk&&v.readyState>=2)x.drawImage(v,0,0,W,H);else if(im&&im.complete&&im.naturalWidth)x.drawImage(im,0,0,W,H);
+    if(st.color){x.save();sector(x,W,H,st.box);x.strokeStyle='#d9e2e8';x.lineWidth=1.6;x.stroke();x.restore();
+      if(ex.acq.cscale){const bx=W*.13,by=H*.14,bh=H*.14,bw=Math.max(8,W*.018),gr=x.createLinearGradient(0,by,0,by+bh);
+        gr.addColorStop(0,'#ffd23f');gr.addColorStop(.22,'#ff5a1f');gr.addColorStop(.47,'#5a0d0d');gr.addColorStop(.5,'#000');gr.addColorStop(.53,'#0d1f6b');gr.addColorStop(.78,'#1f6bff');gr.addColorStop(1,'#5fd0ff');
+        x.fillStyle=gr;x.fillRect(bx,by,bw,bh);x.fillStyle='#e6e6e6';x.font=`500 ${Math.max(11,W*.017)}px Inter,sans-serif`;x.textAlign='center';x.textBaseline='bottom';
+        x.fillText(ex.acq.cscale.toFixed(1),bx+bw/2,by-3);x.textBaseline='top';x.fillText('-'+ex.acq.cscale.toFixed(1),bx+bw/2,by+bh+3);x.fillText('cm/s',bx+bw/2,by+bh+3+Math.max(13,W*.02));}}
+    if(st.pw){const ax=A[0]*W,ay=A[1]*H,gx=st.gate.x*W,gy=st.gate.y*H,dx=gx-ax,dy=gy-ay,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,px=-uy,py=ux;
+      x.strokeStyle='#d4e157';x.lineWidth=1.4;x.setLineDash([]);x.beginPath();x.moveTo(ax,ay);x.lineTo(ax+ux*(L+H*.4),ay+uy*(L+H*.4));x.stroke();x.lineWidth=2.6;
+      for(const o of[-4,4]){x.beginPath();x.moveTo(gx+ux*o-px*8,gy+uy*o-py*8);x.lineTo(gx+ux*o+px*8,gy+uy*o+py*8);x.stroke();}}
+    raf=requestAnimationFrame(frame);}
+  v.play&&v.play().catch(()=>{});raf=requestAnimationFrame(frame);
+  const pt=e=>{const b=cv.getBoundingClientRect();return {x:Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y:Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))};};
+  const which=()=>st.pw?'gate':st.color?'box':null;
+  cv.addEventListener('pointerdown',e=>{const w=which();if(!w)return;drag=w;cv.setPointerCapture(e.pointerId);st[w]=pt(e);});
+  cv.addEventListener('pointermove',e=>{if(drag)st[drag]=pt(e);});
+  const drop=()=>{if(!drag)return;const w=drag;drag=null;
+    if(w==='box'){const was=st.boxOk;st.boxOk=near(st.box,S2.box);if(st.boxOk!==was){rr();}
+      const z=(S2.boxZones||[]).find(z=>near(st.box,z));say(st.boxOk?S2.boxDone:z?z.msg:S2.boxMiss);return;}
+    const was=st.gateOk;st.gateOk=near(st.gate,S2.gate);if(st.gateOk!==was)rr();
+    const z=(S2.zones||[]).find(z=>near(st.gate,z));say(st.gateOk?S2.done+(ex.spec?' The spectral tracing is running below.':' No real S < D tracing has been added yet.'):z?z.msg:S2.miss);};
+  cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
+  if($('mCol'))$('mCol').onclick=()=>{st.color=!st.color;if(!st.color){st.pw=false;}st.msg='';rr();};
+  if($('mPW'))$('mPW').onclick=()=>{st.pw=!st.pw;if(!st.pw)st.gateOk=false;st.msg='';rr();};
+  const T=S2.txt||{},vn=T.vessel||'hepatic vein';const def=!st.color?`Press <b>Color</b>, then drag the color box over the ${vn}.`:!st.boxOk?(T.boxHint||'Drag the color box over the hepatic vein, the dark tube running down into the IVC.'):!st.pw?'Color is on. Press <b>PW</b> to place the sample gate.':st.gateOk?S2.done:`Drag the gate (the two short lines) into the ${vn}.`;
+  $('gstat').innerHTML=st.msg||def;}
+
+/* ================= scrolling spectral display with wave labels and schematic ECG ================= */
+let spRaf=0;
+const SP={frozen:false,labels:true,off:0,last:0};
+function ecgAt(ix,E){let v=0;for(const b of E.beats){const t=ix-b;const g=(c,w)=>Math.exp(-(((t-c)/w)**2));v+=1.0*g(0,2.2)-0.22*g(-5,2.5)-0.28*g(5,2.5)+0.22*g(55,13)+(E.p?0.13*g(-30,7):0);}return v;}
+function bindSpec(ex){
+  const cv=$('spC'),img=new Image();img.src=ex.spec.src;const C=ex.spec.cal,E=ex.spec.ecg,LB=ex.spec.labels||[];cancelAnimationFrame(spRaf);
+  const x=cv.getContext('2d');
+  function geo(){const W=cv.clientWidth,s=W/img.naturalWidth,ih=img.naturalHeight*s,eh=E?54:0;return {W,s,ih,H:ih+eh,eh};}
+  function wrapX(ix){const [a0,,a1]=C.area,ax0=a0*img.naturalWidth,aw=(a1-a0)*img.naturalWidth;return ax0+(((ix-ax0-SP.off)%aw)+aw)%aw;}
+  function frame(ts){if(!cv.isConnected){cancelAnimationFrame(spRaf);return;}
+    if(!img.complete||!img.naturalWidth){spRaf=requestAnimationFrame(frame);return;}
+    const g=geo(),d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(g.W*d)||cv.height!==Math.round(g.H*d)){cv.width=Math.round(g.W*d);cv.height=Math.round(g.H*d);cv.style.height=g.H+'px';post();}
+    const dt=SP.last?Math.min(.05,(ts-SP.last)/1000):0;SP.last=ts;if(!SP.frozen)SP.off+=dt*170;
+    const iw=img.naturalWidth,ihN=img.naturalHeight,[a0,b0,a1,b1]=C.area,ax0=a0*iw,aw=(a1-a0)*iw,ay0=b0*ihN,ah=(b1-b0)*ihN;
+    const LP=(!SP.frozen&&ex.spec.loop)||[ax0,ax0+aw],L0=LP[0],LL=LP[1]-LP[0],off=SP.frozen?0:((SP.off%LL)+LL)%LL;
+    x.setTransform(d,0,0,d,0,0);x.fillStyle='#000';x.fillRect(0,0,g.W,g.H);x.drawImage(img,0,0,iw,ihN,0,0,g.W,g.ih);
+    x.fillStyle='#000';x.fillRect(ax0*g.s,ay0*g.s,aw*g.s,ah*g.s);
+    let dxp=0,src=off;while(dxp<aw){const n=Math.min(LL-src,aw-dxp);x.drawImage(img,L0+src,ay0,n,ah,(ax0+dxp)*g.s,ay0*g.s,n*g.s,ah*g.s);dxp+=n;src=0;}
+    const hidden=current().hide&&!answered(current());
+    if(SP.labels&&LB.length&&!hidden){x.font='700 13px Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';
+      for(const [t,lx,ly] of LB){if(lx<L0||lx>=L0+LL)continue;for(let k=0;k<4;k++){const rel=((lx-L0-off)%LL+LL)%LL+k*LL;if(rel>aw)break;const dx=(ax0+rel)*g.s,dy=ly*g.s;if(dx<ax0*g.s+8||dx>(ax0+aw)*g.s-8)continue;
+        x.fillStyle='rgba(0,0,0,.75)';x.beginPath();x.arc(dx,dy,10,0,7);x.fill();x.strokeStyle=t==='S'?'#4cc9f0':t==='D'?'#3ee08f':'#ffd23f';x.lineWidth=1.5;x.stroke();x.fillStyle=x.strokeStyle;x.fillText(t,dx,dy+.5);}}}
+    if(E){const y0=g.ih+30;x.fillStyle='#05080a';x.fillRect(0,g.ih,g.W,g.eh);x.strokeStyle='#3ee08f';x.lineWidth=1.5;x.beginPath();let first=true;
+      for(let px=ax0*g.s;px<=(ax0+aw)*g.s;px+=1){const ix=L0+(((px/g.s-ax0+off)%LL)+LL)%LL,y=y0-ecgAt(ix,E)*20;first?x.moveTo(px,y):x.lineTo(px,y);first=false;}x.stroke();
+      x.fillStyle='#8392a3';x.font='500 11px Inter,sans-serif';x.textAlign='left';x.textBaseline='top';x.fillText('ECG (schematic, drawn for timing; not recorded)',6,g.ih+3);}
+    if(SP.frozen){x.fillStyle='#ffd23f';x.font='700 12px "JetBrains Mono",monospace';x.textAlign='left';x.textBaseline='top';x.fillText('FROZEN',8,6);}
+    x.lineWidth=2;x.strokeStyle='#ffd23f';x.font='700 13px "JetBrains Mono",monospace';x.textAlign='left';x.textBaseline='alphabetic';
+    cal.forEach((p,i)=>{const px=p.fx*g.W,py=p.fy*g.ih;x.beginPath();x.moveTo(px-9,py);x.lineTo(px+9,py);x.moveTo(px,py-9);x.lineTo(px,py+9);x.stroke();
+      const t=`V${i+1} ${p.v>0?'+':''}${p.v.toFixed(0)}`,tw=x.measureText(t).width,tx=Math.min(px+12,g.W-tw-6);x.fillStyle='rgba(0,0,0,.7)';x.fillRect(tx-3,py-18,tw+6,16);x.fillStyle='#ffd23f';x.fillText(t,tx,py-5);});
+    spRaf=requestAnimationFrame(frame);}
+  const ptOf=e=>{const b=cv.getBoundingClientRect(),g=geo(),fx=(e.clientX-b.left)/b.width,fy=(e.clientY-b.top)/g.ih;const [x0,y0,x1,y1]=C.area;
+    if(fx<x0||fx>x1||fy<y0||fy>y1)return null;return {fx,fy,v:(C.y0-fy)/C.d20*20};};
+  const setF=f=>{SP.frozen=f;if(f)SP.off=0;else cal.length=0;$('frzBtn').textContent=f?'▶ Live':'❚❚ Freeze';updMeas();};
+  cv.addEventListener('pointerdown',e=>{if(!SP.frozen){setF(true);return;}const p=ptOf(e);if(!p)return;if(cal.length>=2)cal.length=0;cal.push(p);updMeas();if(ex.scan&&ex.scan.measure)renderRead();});
+  cv.addEventListener('pointermove',e=>{if(!SP.frozen)return;const p=ptOf(e);updMeas(p?p.v:null);});
+  $('frzBtn').onclick=()=>setF(!SP.frozen);$('labBtn').onclick=()=>{SP.labels=!SP.labels;$('labBtn').setAttribute('aria-pressed',SP.labels);};
+  $('clrBtn').onclick=()=>{cal.length=0;updMeas();};
+  if(ex.scan&&ex.scan.measure&&scanSt(ex).autoCal){scanSt(ex).autoCal=false;const go=()=>{if(!img.naturalWidth){img.onload=go;return;}
+      const iw=img.naturalWidth,ih=img.naturalHeight,P=ex.spec.show||[[iw/2,ih/4],[iw/2,ih/3]],mx={x:P[0][0],y:P[0][1]},mn={x:P[1][0],y:P[1][1]};
+      const mk=pp=>({fx:pp.x/iw,fy:pp.y/ih,v:(C.y0-pp.y/ih)/C.d20*20});SP.frozen=true;SP.off=0;cal.length=0;cal.push(mk(mx),mk(mn));$('frzBtn').textContent='▶ Live';updMeas();renderRead();};go();}
+  else{SP.frozen=false;SP.off=0;}SP.last=0;if(!SP.frozen)$('frzBtn').textContent='❚❚ Freeze';$('labBtn').setAttribute('aria-pressed',SP.labels);updMeas();spRaf=requestAnimationFrame(frame);}
+
+/* ================= calipers on real images ================= */
+function pvpf(){if(cal.length<2)return null;const a=Math.abs(cal[0].v),b=Math.abs(cal[1].v),mx=Math.max(a,b),mn=Math.min(a,b);
+  const sameSide=Math.sign(cal[0].v)===Math.sign(cal[1].v);if(!mx)return null;return sameSide?(mx-mn)/mx*100:(mx+mn)/mx*100;}
+function updMeas(hv){const el=$('meas');if(!el)return;let h='';
+  if(hv!=null)h+=`Cursor <b>${hv>0?'+':''}${hv.toFixed(1)} cm/s</b>. `;
+  cal.forEach((p,i)=>h+=`V${i+1} <b>${p.v>0?'+':''}${p.v.toFixed(1)} cm/s</b>. `);
+  if(cal.length===2&&current().v==='pv'){const f=pvpf();if(f!=null){const cat=f<30?'n':f<50?'m':'s',c=current(),W={n:'normal',m:'mildly abnormal',s:'severely abnormal'};
+    h+=`PVPF = (${Math.max(Math.abs(cal[0].v),Math.abs(cal[1].v)).toFixed(0)} − ${Math.min(Math.abs(cal[0].v),Math.abs(cal[1].v)).toFixed(0)}) ÷ ${Math.max(Math.abs(cal[0].v),Math.abs(cal[1].v)).toFixed(0)} = <b>${f.toFixed(0)}%</b> (${W[cat]}).`;
+    if(c.p&&!(c.hide&&!answered(c))){if(cat===c.p)h+=` <span style="color:var(--good)">Matches this example.</span>`;
+      else h+=` <span style="color:var(--warn)">This example is ${W[c.p]}. Put Vmax on the tallest peak of the outer envelope and Vmin on the deepest trough, then measure again.</span>`;}}}
+  el.innerHTML=h||(SP.frozen?'Click the tracing to place calipers.':'Live tracing. Freeze it to measure.');}
+
+
+/* ================= reading card ================= */
+const answered=c=>c.key&&ANS[c.key]!=null;
+function scanTasks(ex){if(!ex||!ex.scan)return [];const st=scanSt(ex),S2=ex.scan,T=[];
+  const TX=S2.txt||{};
+  if(S2.box)T.push({t:TX.findT||'Find the hepatic vein with color',x:TX.findX||'Press <b>Color</b> and drag the box over the long vein draining into the IVC. Blue means flow away from the probe, toward the heart.',ok:st.color&&st.boxOk,show:()=>{st.color=true;st.boxOk=true;st.box={x:S2.box.x,y:S2.box.y};},focus:'#mCol'});
+  T.push({t:TX.gateT||(S2.box?'Place the PW gate 1 to 2 cm from the IVC junction':'Gate an interlobar artery and vein'),x:TX.gateX||(S2.box?'Press <b>PW</b>, then drag the gate (the two short lines) into the hepatic vein about 1 to 2 cm before it joins the IVC. Avoid the junction itself.':'Color is already on at a low scale. Press <b>PW</b> and drag the gate onto a red and blue pair in the middle of the kidney. The artery shows above the baseline, the vein below.'),
+    ok:st.gateOk,show:()=>{st.color=true;st.boxOk=true;st.pw=true;st.gate={x:S2.gate.x,y:S2.gate.y};st.gateOk=true;st.msg=S2.done;},focus:'#mPW'});
+  if(S2.measure&&ex.spec)T.push({t:'Measure Vmax and Vmin',x:'Freeze the tracing, then click the highest point of the waveform and then the lowest. The readout calculates the portal vein pulsatility fraction (PVPF).',ok:st.gateOk&&cal.length===2,show:()=>{st.gateOk=true;st.pw=true;st.color=true;st.boxOk=true;st.autoCal=true;},focus:'#frzBtn'});
+  return T;}
+function renderRead(){
+  if(S.view==='trace'&&!S.mystery){renderTraceCard();return;}
+  const c=current(),v=c.v,D=Q[v];let h='';
+  if(v==='ivc'&&!S.mystery){document.querySelectorAll('.pulse').forEach(e=>e.classList.remove('pulse'));
+    $('readCard').innerHTML=`<h2>Step 1 · IVC</h2><ol class="need" style="padding-left:18px;margin:0"><li style="margin:4px 0">Measure the IVC diameter in the <b>transverse view</b>.</li><li style="margin:4px 0"><b>2.0 cm or more:</b> move on to VExUS (Steps 2 to 4).</li><li style="margin:4px 0"><b>Under 2.0 cm:</b> do not do VExUS. Grade 0.</li></ol>`;return;}
+  document.querySelectorAll('.pulse').forEach(e=>e.classList.remove('pulse'));
+  const T=scanTasks(c.ex),cur=T.findIndex(t=>!t.ok),stp=c.ex&&c.ex.scan?scanSt(c.ex):null;
+  let steps='';if(T.length){steps=`<ol class="tasks">${T.map((t,i)=>{const k=t.ok?'done':i===cur?'cur':'todo';return `<li class="task ${k}"><span class="tick">${t.ok?'✓':i+1}</span><div><div class="tt">${t.t}</div>${k==='cur'?`<div class="tx" style="margin:3px 0 0">${t.x}</div><div class="tact"><button class="btn" data-show="${i}">Show me</button></div>`:''}</div></li>`;}).join('')}</ol>`;
+    if(cur>=0&&!stp.skipQ)steps+=`<div class="qwrap" style="margin-top:8px;padding-top:8px"><button class="link" id="skipQ">Skip to the question</button></div>`;}
+  const qOpen=!T.length||cur<0||(stp&&stp.skipQ);
+  if(!c.ex){$('readCard').innerHTML=`<h2>What we still need</h2>${needList()}`;return;}
+  if(!c.hide){h=`<h2>${VIEWS[v]} · ${esc(PATT[v][c.p])}</h2>${steps}${c.ex.placeholder?`<p class="tx" style="margin-top:12px"><b>No real S &lt; D tracing yet.</b> ${D.exp[c.p]}</p>`:''}${qOpen&&!c.ex.placeholder?`<p class="tx"${T.length?' style="margin-top:12px"':''}>${v==='ivc'?'':`<b>${SEVW[c.p][0].toUpperCase()+SEVW[c.p].slice(1)}.</b> `}${D.exp[c.p]}</p>`:''}
+    <p class="note">Test yourself on clips without the label: press <b>Test yourself</b>.</p>`;}
+  else{const a=ANS[c.key],k=D.key[c.p];
+    h=`<h2>${S.mystery?'Test yourself':PATIENTS[S.pi].name+' · '+VIEWS[v]}</h2>${steps}`;
+    if(qOpen){h+=`<div class="qwrap"><div class="qtext">${D.q} ${tip(D.tip)}</div><div class="qopts">${D.opts.map((o,i)=>`<button data-o="${i}" ${a!=null?'disabled':''} class="${a==null?'':i===k?'right':i===a?'wrong':''}">${o}</button>`).join('')}</div>`;
+    if(a!=null)h+=`<div class="qfb ${a===k?'ok':'no'}"><b>${a===k?'Correct.':'Not quite.'}</b> ${D.exp[c.p]}</div>`;h+='</div>';}
+    if(S.mystery&&a!=null)h+=`<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="nextMy">Next question</button><button class="btn" id="exitMy">Back to library</button></div>`;}
+  $('readCard').innerHTML=h;
+  $('readCard').querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{T[+b.dataset.show].show();rr();});
+  if($('skipQ'))$('skipQ').onclick=()=>{stp.skipQ=true;stp.skip=true;rr();};
+  if(cur>=0&&T[cur].focus){const el=document.querySelector(T[cur].focus);if(el&&!el.disabled)el.classList.add('pulse');else{const p=$('mPW');if(p&&!p.disabled&&cur===T.length-1)p.classList.add('pulse');}}
+  $('readCard').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ANS[c.key]=+b.dataset.o;render();});
+  if($('nextMy'))$('nextMy').onclick=startMystery;if($('exitMy'))$('exitMy').onclick=()=>{S.mystery=null;render();};}
+function needList(){let li='';for(const v in LIB)for(const p in LIB[v]){const n=count(v,p);li+=`<li class="${n?'have':''}">${VIEWS[v]}: ${esc(PATT[v][p])}${n?` (${n})`:''}</li>`;}
+  return `<p class="tx">Real examples in the library so far (green = have at least one):</p><ul class="need">${li}</ul>`;}
+
+/* ================= Tracings only: three stacked real tracings, graded ================= */
+const TCASES={0:[['n','n','n'],['n','n','n']],1:[['m','m','m'],['n','m','m'],['m','n','m'],['m','m','n']],2:[['s','m','m'],['m','s','m'],['m','m','s'],['s','n','m']],3:[['s','s','s'],['s','m','s'],['m','s','s'],['s','n','s']]};
+const TIVC={0:[1.6,1.8],1:[2.3,2.4,2.2,2.5],2:[2.6,2.4,2.5,2.3],3:[2.8,2.6,2.7,2.9]};
+const TV=['hv','pv','irv'],TNAME={hv:'PW · HEPATIC VEIN',pv:'PW · PORTAL VEIN',irv:'PW · INTRARENAL'},TVIEW={hv:'Subcostal · hepatic vein',pv:'R intercostal · main portal vein',irv:'Flank · interlobar artery ▲ vein ▼'};
+const TR={labels:true,g:null,i:0,quiz:false,ans:null,frozen:false,off:0,last:0};let trRaf=0;
+function trCase(){const g=TR.g,i=TR.i;return {g,ivc:TIVC[g][i%TIVC[g].length],p:TCASES[g][i%TCASES[g].length]};}
+function trGrade(p,ivc){if(ivc!=null&&ivc<2)return 0;const n=p.filter(x=>x==='s').length;return n===0?1:n===1?2:3;}
+function pickTrace(g){TR.quiz=false;TR.ans=null;if(TR.g===g)TR.i++;else{TR.g=g;TR.i=0;}render();}
+function randomTrace(){const g=Math.floor(Math.random()*4);TR.g=g;TR.i=Math.floor(Math.random()*4);TR.quiz=true;TR.ans=null;render();}
+function renderTrace(){cancelAnimationFrame(trRaf);
+  if(TR.g==null){TR.g=2;TR.i=0;}
+  const C=trCase(),reveal=!TR.quiz||TR.ans!=null;
+  let h=`<div class="console"><span class="clab">Case</span><div class="modes">${[0,1,2,3].map(g=>`<button class="mode" data-tg="${g}" aria-pressed="${!TR.quiz&&TR.g===g}"><span class="led"></span>${g===0?'Normal':'Grade '+g}</button>`).join('')}</div><button class="chip" id="trRand" aria-pressed="${TR.quiz}">Random case</button><span class="tag ${C.ivc>=2?'warn':''}">IVC ${C.ivc.toFixed(1)} cm</span></div>
+  <div class="panel"><div class="ph"><span>${TR.quiz?'Random case: read the three veins, then grade':`${C.g===0?'Normal (grade 0)':'Grade '+C.g} example ${(TR.i%TCASES[C.g].length)+1} of ${TCASES[C.g].length}`}</span><span class="note">Click a grade again for another example</span></div>
+  ${TV.map((v,k)=>`<div class="tstrip"><canvas class="trc" data-k="${k}" aria-label="${TNAME[v]} spectral tracing"></canvas></div>`).join('')}
+  <div class="spbar"><button class="cine" id="trFrz">${TR.frozen?'▶ Live':'❚❚ Freeze'}</button><button class="chip" id="trLab" aria-pressed="${TR.labels}">Labels</button><span class="note">${reveal?'Pattern shown at the top right of each strip.':'Patterns hidden until you grade.'}</span></div></div>`;
+  $('mainCol').innerHTML=h;
+  $('mainCol').querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>pickTrace(+b.dataset.tg));
+  $('trRand').onclick=randomTrace;$('trLab').onclick=()=>{TR.labels=!TR.labels;$('trLab').setAttribute('aria-pressed',TR.labels);};$('trFrz').onclick=()=>{TR.frozen=!TR.frozen;$('trFrz').textContent=TR.frozen?'▶ Live':'❚❚ Freeze';};
+  const S3=TV.map((v,k)=>{const sp=LIB[v][C.p[k]][0].spec,img=new Image();img.src=sp.src;return {v,p:C.p[k],sp,img,cv:$('mainCol').querySelector(`.trc[data-k="${k}"]`)};});
+  S3.forEach(o=>o.img.onload=post);
+  TR.last=0;
+  function frame(ts){if(!S3[0].cv.isConnected)return;
+    const dt=TR.last?Math.min(.05,(ts-TR.last)/1000):0;TR.last=ts;if(!TR.frozen)TR.off+=dt*150;
+    for(const o of S3){const {img,cv,sp}=o;if(!img.naturalWidth)continue;
+      const d=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,iw=img.naturalWidth,ihF=img.naturalHeight,ih=o.v==='pv'?Math.min(ihF,Math.round(sp.cal.y0*ihF+0.12*ihF)):ihF,sc=W/iw,H=Math.round(Math.min(ih*sc,o.v==='pv'?Math.max(110,W*.19):Math.max(150,W*.26))),sy=H/ih;
+      if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.height=H+'px';post();}
+      const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.fillStyle='#000';x.fillRect(0,0,W,H);x.drawImage(img,0,0,iw,ih,0,0,W,H);
+      const C2=sp.cal,[a0,b0,a1,b1]=C2.area,ax0=a0*iw,aw=(a1-a0)*iw,ay0=b0*ihF,ah=Math.min((b1-b0)*ihF,ih-ay0),LP=sp.loop||[ax0,ax0+aw],L0=LP[0],LL=LP[1]-LP[0],off=((TR.off%LL)+LL)%LL;
+      x.fillStyle='#000';x.fillRect(ax0*sc,ay0*sy,aw*sc,ah*sy);
+      let dx=0,src=off;while(dx<aw){const n=Math.min(LL-src,aw-dx);x.drawImage(img,L0+src,ay0,n,ah,(ax0+dx)*sc,ay0*sy,n*sc,ah*sy);dx+=n;src=0;}
+      if(TR.labels&&reveal&&sp.labels){x.font='700 12px Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';
+        for(const [t,lx,ly] of sp.labels){if(lx<L0||lx>=L0+LL)continue;for(let q=0;q<4;q++){const rel=((lx-L0-off)%LL+LL)%LL+q*LL;if(rel>aw)break;const px=(ax0+rel)*sc,py=Math.min(ly*sy,H-10);if(px<ax0*sc+8||px>(ax0+aw)*sc-8)continue;
+          x.fillStyle='rgba(0,0,0,.75)';x.beginPath();x.arc(px,py,9,0,7);x.fill();x.strokeStyle=t==='S'?'#4cc9f0':t==='D'?'#3ee08f':'#ffd23f';x.lineWidth=1.5;x.stroke();x.fillStyle=x.strokeStyle;x.fillText(t,px,py+.5);}}}
+      if(sp.ecg){const y0=H-14;x.strokeStyle='#3ee08f';x.lineWidth=1.2;x.beginPath();let f=true;for(let px=ax0*sc;px<=(ax0+aw)*sc;px++){const ix=L0+(((px/sc-ax0+off)%LL)+LL)%LL,y=y0-ecgAt(ix,sp.ecg)*12;f?x.moveTo(px,y):x.lineTo(px,y);f=false;}x.stroke();}
+      x.font='600 12px "JetBrains Mono",monospace';x.textBaseline='top';x.textAlign='left';x.fillStyle='rgba(0,0,0,.65)';x.fillRect(4,4,250,34);x.fillStyle='#7FD3DE';x.fillText(TNAME[o.v],10,7);x.fillStyle='#9FB4BC';x.font='500 11px "JetBrains Mono",monospace';x.fillText(TVIEW[o.v],10,22);
+      if(reveal&&TR.labels){const t=PATT[o.v][o.p],col=o.p==='s'?'#ff6b81':o.p==='m'?'#ffd23f':'#3ee08f';x.font='700 13px Inter,sans-serif';const tw=x.measureText(t).width;x.fillStyle='rgba(0,0,0,.75)';x.fillRect(W-tw-86,6,tw+16,22);x.fillStyle=col;x.textAlign='right';x.fillText(t,W-78,10);}
+    }
+    trRaf=requestAnimationFrame(frame);}
+  trRaf=requestAnimationFrame(frame);post();}
+function renderTraceCard(){const C=trCase(),g=trGrade(C.p,C.ivc),sev=TV.filter((v,k)=>C.p[k]==='s');
+  const why=C.ivc<2?`IVC ${C.ivc.toFixed(1)} cm (under 2.0 cm): VExUS is not needed, grade 0. The hepatic (${PATT.hv[C.p[0]]}), portal (${PATT.pv[C.p[1]]}) and intrarenal (${PATT.irv[C.p[2]]}) patterns here are all normal too.`:`IVC ${C.ivc.toFixed(1)} cm (2.0 cm or more). Hepatic ${PATT.hv[C.p[0]]}, portal ${PATT.pv[C.p[1]]}, intrarenal ${PATT.irv[C.p[2]]}: ${sev.length||'no'} severely abnormal pattern${sev.length===1?'':'s'}, so the grade is ${g}.`;
+  let h=`<h2>Tracings only · VExUS grade ${tip('grade')}</h2>`;
+  if(TR.quiz){h+=`<p class="tx">Read all three veins, then pick the grade.</p><div class="gopts">${[0,1,2,3].map(i=>`<button data-ga="${i}" ${TR.ans!=null?'disabled':''} class="${TR.ans==null?'':i===g?'right':i===TR.ans?'wrong':''}">${i}</button>`).join('')}</div>`;
+    if(TR.ans!=null)h+=`<div class="qfb ${TR.ans===g?'ok':'no'}"><b>${TR.ans===g?'Correct.':'Not quite.'}</b> ${why}</div><div style="margin-top:10px"><button class="btn primary" id="trNext">Next random case</button></div>`;}
+  else h+=`<div class="gres"><span class="num" style="color:${GCOL[g]}">${g}</span><span class="lvl">Grade ${g}: ${GNAME[g]}</span><span class="why">${why}</span></div><p class="note" style="margin-top:10px">Grade 0: IVC under 2.0 cm. Grade 1: IVC 2.0 cm or more, no severe pattern. Grade 2: one severe pattern. Grade 3: two or three severe patterns.</p>`;
+  $('readCard').innerHTML=h;
+  $('readCard').querySelectorAll('[data-ga]').forEach(b=>b.onclick=()=>{TR.ans=+b.dataset.ga;render();});
+  if($('trNext'))$('trNext').onclick=randomTrace;}
+
+/* ================= VExUS grade calculator ================= */
+const GC={ivc:null,hv:null,pv:null,irv:null};
+const GLAB={ivc:{n:'Under 2.0 cm',s:'2.0 cm or more'},hv:{n:'S > D',m:'S < D',s:'S reversal'},pv:{n:'Under 30%',m:'30 to 49%',s:'50% or more'},irv:{n:'Continuous',m:'Biphasic S and D',s:'Monophasic D'}};
+const GSTEP={ivc:'1 · IVC diameter',hv:'2 · Hepatic vein',pv:'3 · Portal vein pulsatility',irv:'4 · Intrarenal vein'};
+const GCOL=['#3ee08f','#ffd23f','#ff9f43','#ff6b81'],GNAME=['No congestion','Mild congestion','Moderate congestion','Severe congestion'];
+function calcGrade(){if(GC.ivc==null)return null;if(GC.ivc==='n')return 0;const sev=['hv','pv','irv'].filter(v=>GC[v]==='s').length;return sev===0?1:sev===1?2:3;}
+function renderCalc(){const el=$('calcCard');el.hidden=S.mode!=='lib'||!!S.mystery||S.view==='trace';if(el.hidden)return;
+  const c=current(),canUse=c.ex&&!c.hide&&c.p&&!(c.ex.placeholder);
+  let h=`<h2>VExUS grade ${tip('grade')}</h2>`;
+  for(const v of ['ivc','hv','pv','irv']){const ps=Object.keys(GLAB[v]),off=v!=='ivc'&&GC.ivc==='n';
+    h+=`<div class="gstep"><div class="gl"><span>${GSTEP[v]}</span>${canUse&&c.v===v&&!off?`<button class="link use" data-use="${v}">Use this example</button>`:''}</div><div class="gseg ${ps.length===2?'two':''}">${ps.map(p=>`<button data-g="${v}" data-p="${p}" class="${GC[v]===p?'on '+p:''}" ${off?'disabled':''}>${esc(GLAB[v][p])}</button>`).join('')}</div></div>`;}
+  const g=calcGrade();
+  if(g==null)h+=`<p class="note">Start with the IVC. Pick each finding, or press <b>Use this example</b> while you view one.</p>`;
+  else{const sev=['hv','pv','irv'].filter(v=>GC[v]==='s').map(v=>({hv:'hepatic S reversal',pv:'portal PVPF 50% or more',irv:'intrarenal monophasic D'})[v]);
+    const miss=g>0?['hv','pv','irv'].filter(v=>GC[v]==null).length:0;
+    const why=g===0?'IVC under 2 cm. Stop here: grade 0, whatever the Doppler patterns show.':
+      `IVC 2 cm or more with ${sev.length||'no'} severely abnormal pattern${sev.length===1?'':'s'}${sev.length?' ('+sev.join(', ')+')':''}.${miss?` ${miss} view${miss===1?' is':'s are'} not graded yet; the grade can only rise if ${miss===1?'it is':'they are'} severe.`:''}`;
+    h+=`<div class="gres"><span class="num" style="color:${GCOL[g]}">${g}</span><span class="lvl">Grade ${g}: ${GNAME[g]}</span><span class="why">${why}</span></div><div class="gbar">${[0,1,2,3].map(i=>`<span class="${i<=g?'lit'+g:''}"></span>`).join('')}</div>`;}
+  h+=`<div style="margin-top:10px"><button class="chip" id="gReset">Clear</button></div>`;
+  el.innerHTML=h;
+  el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const v=b.dataset.g,p=b.dataset.p;GC[v]=GC[v]===p?null:p;renderCalc();post();});
+  el.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{GC[b.dataset.use]=c.p;renderCalc();post();});
+  $('gReset').onclick=()=>{for(const k in GC)GC[k]=null;renderCalc();post();};}
+
+/* ================= patients and grade ================= */
+function trueGrade(P){if(P.ivc<2)return 0;const n=['hv','pv','irv'].filter(v=>P.studies[v]&&P.studies[v][0]==='s').length;return n===0?1:n===1?2:3;}
+function renderGrade(){const el=$('gradeCard');el.hidden=S.mode!=='pat'||!PATIENTS.length||!!S.mystery;if(el.hidden)return;
+  const P=PATIENTS[S.pi],gk='g'+S.pi,g=ANS[gk],k=trueGrade(P);
+  const nm=v=>{const a=ANS['p'+S.pi+v];return !P.studies[v]?'not obtained':a==null?'not read yet':Q[v].opts[a].replace(/ \(.*\)/,'');};
+  let h=`<h2>VExUS grade ${tip('grade')}</h2><div class="reads"><span>IVC</span><span>${nm('ivc')}</span><span>Hepatic</span><span>${nm('hv')}</span><span>Portal</span><span>${nm('pv')}</span><span>Intrarenal</span><span>${nm('irv')}</span></div>`;
+  h+=`<div class="gopts">${[0,1,2,3].map(i=>`<button data-g="${i}" ${g!=null?'disabled':''} class="${g==null?'':i===k?'right':i===g?'wrong':''}">${i}</button>`).join('')}</div>`;
+  if(g!=null){const sev=[['hv','hepatic S reversal'],['pv','PVPF 50% or more'],['irv','intrarenal D only']].filter(([v])=>P.studies[v]&&P.studies[v][0]==='s').map(x=>x[1]);
+    const why=P.ivc<2?`The IVC is ${P.ivc.toFixed(1)} cm (under 2 cm), so the grade is 0.`:`The IVC is ${P.ivc.toFixed(1)} cm with ${sev.length||'no'} severe pattern${sev.length===1?'':'s'}${sev.length?' ('+sev.join(', ')+')':''}, so the grade is ${k}.`;
+    h+=`<div class="qfb ${g===k?'ok':'no'}"><b>${g===k?'Correct.':'Not quite.'}</b> ${why}</div>`;}
+  el.innerHTML=h;el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ANS[gk]=+b.dataset.g;renderGrade();post();});}
+function renderBar(){const pat=S.mode==='pat'&&PATIENTS.length&&!S.mystery,P=PATIENTS[S.pi];
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.mode&&!S.mystery));
+  $('patWrap').hidden=!(S.mode==='pat'&&PATIENTS.length)||!!S.mystery;$('ivcTag').hidden=$('rhTag').hidden=!pat;
+  if(pat){$('ivcTag').textContent=ANS['p'+S.pi+'ivc']!=null?`IVC ${P.ivc.toFixed(1)} cm`:'IVC: read it';$('ivcTag').classList.toggle('warn',ANS['p'+S.pi+'ivc']!=null&&P.ivc>2);
+    $('rhTag').textContent=P.rh==='af'?'ECG: irregular':`ECG: sinus ${P.hr||''}/min`;}
+  $('mystery').disabled=!Object.keys(LIB).some(total);}
+$('patSel').innerHTML=PATIENTS.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+$('patSel').onchange=e=>{S.pi=+e.target.value;S.view='ivc';render();};
+$('modeSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.v;S.mystery=null;if(S.mode==='pat')S.view='ivc';render();});
+
+/* ================= mystery ================= */
+let myN=0;
+function startMystery(){const pool=[];for(const v in LIB)for(const p in LIB[v])LIB[v][p].forEach((e,i)=>{if(!e.placeholder)pool.push({v,p,i});});if(!pool.length)return;
+  let pick=pool[Math.floor(Math.random()*pool.length)];if(pool.length>1&&S.mystery)while(pick.v===S.mystery.v&&pick.p===S.mystery.p&&pick.i===S.mystery.i)pick=pool[Math.floor(Math.random()*pool.length)];
+  delete ANS.my;S.mystery=pick;S.view=pick.v;myN++;render();}
 $('mystery').onclick=startMystery;
 
-/* ================= loop ================= */
-let last=null,frameN=0;
-function frame(ts){if(last==null)last=ts;const dt=Math.min(50,ts-last);last=ts;
-  if(c2.clientWidth!==W2||c2.clientHeight!==H2||cp.clientWidth!==Wp||cp.clientHeight!==Hp)resize();
-  if(!S.frozen){colAcc+=dt*S.sweep*4/1000;const n=Math.min(60,Math.floor(colAcc));colAcc-=n;const t0=tSim;tSim+=dt;for(let i=1;i<=n;i++)writeCol(t0+dt*i/n);}
-  if(frameN++%10===0)checkSteps(false);
-  draw2d();drawSp();requestAnimationFrame(frame);}
-['cs','cg','ps','bl'].forEach(id=>fill($(id)));
-resize();setPatient('g2',false);setView('hv');requestAnimationFrame(frame);
-try{const post=()=>parent.postMessage({labHeight:document.documentElement.scrollHeight,lab:'vexus-color'},'*');new ResizeObserver(post).observe(document.body);post();}catch(e){}
-})();
+function render(){renderBar();renderTabs();renderMain();renderRead();renderGrade();renderCalc();post();}
+function post(){try{parent.postMessage({labHeight:document.documentElement.scrollHeight,lab:'vexus-color'},'*');}catch(e){}}
+try{new ResizeObserver(post).observe(document.body);}catch(e){}
+render();
+}
 </script>
-
 </body>
 </html>
