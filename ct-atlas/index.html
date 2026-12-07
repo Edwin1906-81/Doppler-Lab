@@ -141,7 +141,7 @@ const WIN={Lung:[1500,-600],Mediastinum:[350,40],Bone:[2000,500],Brain:[80,40],S
 const PLANES=['Axial','Coronal','Sagittal'];
 const $=id=>document.getElementById(id);
 const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
-let lastH=0;const tell=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(FRAMED&&Math.abs(h-lastH)>2){lastH=h;parent.postMessage({labHeight:h,lab:'ct-atlas'},'*')}};
+let lastH=0;const tell=()=>{const h=Math.ceil(document.body.getBoundingClientRect().height);if(FRAMED&&Math.abs(h-lastH)>2){lastH=h;parent.postMessage({labHeight:h,lab:'ct-atlas'},'*')}};
 const rob=new ResizeObserver(tell);rob.observe(document.body);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cache={};
