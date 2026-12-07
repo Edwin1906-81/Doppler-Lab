@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Care CT Anatomy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, quiet, precise, a reading room at night.
+   IDEA: a PACS reading station: the scan is the light source, everything else recedes.
+   PICTURE: the live CT slice itself, large, with tap-to-name labels.
+   COLOUR and TYPE: graphite ground in both themes, bone-white ink, one coral accent for "you are here"; Archivo titles, IBM Plex Sans body.
+   LAYOUT: viewer left, structure card and list right; stacks below 900px as title, viewer, controls, card. */
+:root{color-scheme:dark;--bg:#0d1116;--panel:#151b22;--line:#253040;--ink:#e8edf2;--mute:#93a1b2;--acc:#ff6a4d;--ok:#4fd39a;--bad:#ff6a4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:20px max(3vw,16px) 14px;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(26px,3.4vw,40px);font-weight:700}
+header p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:transparent;font-weight:600}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab small{font-weight:400;opacity:.7;margin-left:4px}
+</style>
+<header>
+  <div>
+    <h1>Critical Care CT Anatomy</h1>
+    <p>Scroll the slices, tap any structure to name it, then test yourself.</p>
+  </div>
+  <nav class="tabs" id="cases" aria-label="Region"></nav>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{padding:14px max(2vw,12px);display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:40px;padding:6px 12px;background:transparent;border:0;border-right:1px solid var(--line);font-size:14px;font-weight:500}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#2a3647;color:#fff}
+.ctl{display:inline-flex;align-items:center;gap:6px}
+.lbl{font-size:12px;color:var(--mute);margin-right:2px}
+.view{position:relative;background:#000;border-radius:12px;display:grid;place-items:center;min-height:320px;overflow:hidden;user-select:none}
+.view canvas{display:block;touch-action:none;cursor:crosshair}
+.ori{position:absolute;font:600 13px "IBM Plex Sans";color:#ffd9a8;opacity:.85;pointer-events:none}
+.ori.t{top:8px;left:50%;transform:translateX(-50%)}.ori.l{left:10px;top:50%}.ori.r{right:10px;top:50%}
+.hud{position:absolute;left:10px;bottom:8px;font-size:13px;color:#cfd8e3;pointer-events:none;text-shadow:0 1px 2px #000}
+.tip{position:absolute;pointer-events:none;background:rgba(10,14,19,.92);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:13px;white-space:nowrap;display:none;z-index:2}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;background:#000}
+.slider{display:flex;gap:10px;align-items:center}
+.slider input{flex:1;accent-color:var(--acc);height:32px}
+.slider button{width:44px;height:40px;border:1px solid var(--line);border-radius:10px;background:transparent;font-size:18px}
+.note{font-size:13px;color:var(--mute);margin:0}
+</style>
+<main>
+<section class="stage" aria-label="CT viewer">
+  <div class="bar">
+    <span class="ctl"><span class="lbl">Plane</span><span class="seg" id="planes"></span></span>
+    <span class="ctl"><span class="lbl">Window</span><span class="seg" id="wins"></span></span>
+    <span class="ctl"><span class="lbl">Labels</span><span class="seg" id="labmode"></span></span>
+  </div>
+  <div class="view" id="view">
+    <canvas id="cv" aria-label="CT slice. Tap a structure to name it."></canvas>
+    <span class="ori t" id="oT"></span><span class="ori l" id="oL"></span><span class="ori r" id="oR"></span>
+    <div class="hud" id="hud"></div>
+    <div class="tip" id="tip"></div>
+    <div class="load" id="load">Loading scan…</div>
+  </div>
+  <div class="slider">
+    <button id="prev" aria-label="Previous slice">↑</button>
+    <input type="range" id="sl" min="0" max="1" value="0" aria-label="Slice">
+    <button id="next" aria-label="Next slice">↓</button>
+  </div>
+  <p class="note">Mouse wheel, arrow keys or drag up/down on the image to scroll. Images in radiological convention: patient's right on your left.</p>
+</section>
+
+<style>
+aside{padding:16px max(2vw,14px);display:flex;flex-direction:column;gap:14px}
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.mode{min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;font-weight:600;font-size:14px}
+.mode[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:24px}
+.sys{font-size:13px;color:var(--mute);margin-top:6px;display:flex;align-items:center;gap:8px}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.pearl{margin:12px 0 0;font-size:15px;border-left:3px solid var(--acc);padding-left:10px}
+.empty{color:var(--mute);font-size:15px}
+.find{width:100%;min-height:44px;font-size:16px;padding:8px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+.list{overflow:auto;max-height:520px;border-top:1px solid var(--line)}
+@media(max-width:900px){.list{max-height:420px}}
+.grp{font-size:12px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.it{display:flex;gap:9px;align-items:center;width:100%;text-align:left;min-height:36px;padding:4px 8px;border:0;border-radius:8px;background:transparent;font-size:14.5px}
+.it:hover{background:#1d2530}.it[aria-current=true]{background:#2a3647}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{min-height:46px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.no{border-color:var(--bad);color:var(--bad)}
+.score{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:8px}
+.next{margin-top:12px;min-height:44px;width:100%;border:0;border-radius:10px;background:var(--acc);color:#1a0a06;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:13px}
+.chip[aria-pressed=true]{background:#2a3647;border-color:#3c4c63}
+.res{margin-top:10px;font-weight:600}
+</style>
+<aside aria-label="Structures and quiz">
+  <div class="modes" id="modes"></div>
+  <div class="card" id="card"></div>
+  <div id="listwrap">
+    <input class="find" id="q" type="search" placeholder="Search structures" aria-label="Search structures">
+    <div class="list" id="list"></div>
+  </div>
+</aside>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:18px max(3vw,16px) 28px;color:var(--mute);font-size:13px}
+footer p{margin:0 0 6px;max-width:110ch}
+footer a{color:#b9c6d6}
+</style>
+<footer>
+  <p><b>Prototype.</b> Structure outlines were generated automatically by TotalSegmentator (open-source AI) and have not yet been reviewed by faculty. Expect rough edges and occasional mislabels. Not for clinical decisions.</p>
+  <p>Scans: chest CTA from the 3D Slicer sample data (CTA-cardio); contrast head CT courtesy of Philips via the dcm2nii sample set; abdomen/pelvis CT from the TotalSegmentator test data. All redistributed through the <a href="https://github.com/niivue/niivue-demo-images">NiiVue demo images</a> and <a href="https://github.com/wasserth/TotalSegmentator">TotalSegmentator</a> repositories. Segmentation: Wasserthal et al., Radiol Artif Intell 2023.</p>
+</footer>
+
+<script>
+{
+const CASES=[
+ {id:'chest',parts:2,name:'Chest',sub:'CTA',wins:['Lung','Mediastinum','Bone'],def:'Mediastinum'},
+ {id:'head',parts:2,name:'Head',sub:'CT',wins:['Brain','Subdural','Bone'],def:'Brain'},
+ {id:'abdomen',parts:1,name:'Abdomen',sub:'CT',wins:['Abdomen','Liver','Lung','Bone'],def:'Abdomen'}];
+const WIN={Lung:[1500,-600],Mediastinum:[350,40],Bone:[2000,500],Brain:[80,40],Subdural:[200,75],Abdomen:[400,50],Liver:[150,70]};
+const PLANES=['Axial','Coronal','Sagittal'];
+const $=id=>document.getElementById(id);
+const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+let lastH=0;const tell=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(FRAMED&&Math.abs(h-lastH)>2){lastH=h;parent.postMessage({labHeight:h,lab:'ct-atlas'},'*')}};
+const rob=new ResizeObserver(tell);rob.observe(document.body);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cache={};
+const S={c:null,d:null,plane:0,idx:[0,0,0],win:'Mediastinum',lab:'Selected',sel:0,hover:0,mode:'Explore',quiz:null,score:{r:0,n:0,streak:0},sys:new Set()};
+const cv=$('cv'),ctx=cv.getContext('2d'),off=document.createElement('canvas'),octx=off.getContext('2d');
+let lut=new Uint8Array(256),huOf=new Float32Array(256);
+
+async function gunzip(b64){
+  const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  if(window.DecompressionStream){const s=new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer());}
+  if(!window.pako)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+  return pako.ungzip(bin);
+}
+async function fetchCase(id){
+  if(cache[id])return cache[id];
+  const np=CASES.find(k=>k.id===id).parts;let got=0, parts=[];
+  for(let p=0;p<np;p++){const r=await fetch('data/'+id+'.json.'+p);if(!r.ok)throw new Error('missing data part '+p);const rd=r.body.getReader();
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('load').textContent='Loading scan… '+(got/1048576).toFixed(1)+' MB';}}
+  const j=JSON.parse(await new Blob(parts).text());
+  $('load').textContent='Preparing slices…';
+  j.vol=await gunzip(j.img);j.labv=await gunzip(j.lab);delete j.img;delete j.lab;
+  j.byId={};j.labels.forEach(l=>j.byId[l.id]=l);
+  const [kh,kl]=j.knots;
+  j.hu=new Float32Array(256).map((_,v)=>{for(let i=0;i<kl.length-1;i++)if(v<=kl[i+1])return kh[i]+(v-kl[i])*(kh[i+1]-kh[i])/(kl[i+1]-kl[i]);return kh[kh.length-1]});
+  return cache[id]=j;
+}
+function setLut(){const [w,l]=WIN[S.win],lo=l-w/2;for(let v=0;v<256;v++){const h=S.d.hu[v];lut[v]=Math.max(0,Math.min(255,(h-lo)/w*255))}}
+function dims(){const [nz,nr,nc]=S.d.shape,[sz,sr,sc]=S.d.spacing;
+  return [[nc,nr,sc,sr,nz],[nc,nz,sc,sz,nr],[nr,nz,sr,sz,nc]][S.plane];}
+function vox(u,v){const [nz,nr,nc]=S.d.shape,k=S.idx[S.plane];
+  if(S.plane===0)return k*nr*nc+v*nc+u; if(S.plane===1)return v*nr*nc+k*nc+u; return v*nr*nc+u*nc+k;}
+
+function fit(){const [w,h,sw,sh]=dims(),pw=w*sw,ph=h*sh,box=$('view'),W=box.clientWidth,H=FRAMED?Math.min(screen.height*(innerWidth<900?.5:.62),760):Math.min(innerHeight*(innerWidth<900?.62:.74),900);
+  const s=Math.min(W/pw,H/ph),dpr=devicePixelRatio||1;cv.style.width=(pw*s|0)+'px';cv.style.height=(ph*s|0)+'px';cv.width=pw*s*dpr|0;cv.height=ph*s*dpr|0;box.style.minHeight=(ph*s|0)+'px';draw();}
+function draw(){
+  if(!S.d)return;const [w,h]=dims(),d=S.d,vol=d.vol,lab=d.labv;off.width=w;off.height=h;
+  const im=octx.createImageData(w,h),px=im.data;
+  const quizHide=S.mode!=='Explore', target=S.quiz&&S.mode==='Name it'?S.quiz.t:0, showSel=S.quiz&&S.quiz.done?S.quiz.t:S.sel;
+  for(let v=0;v<h;v++)for(let u=0;u<w;u++){
+    const i=vox(u,v),g=lut[vol[i]],o=(v*w+u)*4,L=lab[i];let r=g,gg=g,b=g;
+    let a=0,col=null;
+    if(L){ if(L===target){col=[255,106,77];a=.55}
+      else if(!quizHide&&S.lab==='All'){col=d.byId[L].color;a=L===S.sel?.62:.36}
+      else if(L===showSel&&(S.lab!=='Off'||S.quiz)){col=d.byId[L].color;a=.6}
+      else if(!quizHide&&L===S.hover&&S.lab!=='Off'){col=d.byId[L].color;a=.3}
+      if(col){r=g*(1-a)+col[0]*a;gg=g*(1-a)+col[1]*a;b=g*(1-a)+col[2]*a}}
+    px[o]=r;px[o+1]=gg;px[o+2]=b;px[o+3]=255;}
+  octx.putImageData(im,0,0);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(off,0,0,cv.width,cv.height);
+  const edge=target||(showSel&&S.lab!=='Off'?showSel:0);
+  if(edge){const sx=cv.width/w,sy=cv.height/h;ctx.fillStyle=target?'#ffb39f':'#ffffff';
+    for(let v=0;v<h;v++)for(let u=0;u<w;u++){if(lab[vox(u,v)]!==edge)continue;
+      if(u===0||v===0||u===w-1||v===h-1||lab[vox(u-1,v)]!==edge||lab[vox(u+1,v)]!==edge||lab[vox(u,v-1)]!==edge||lab[vox(u,v+1)]!==edge)ctx.fillRect(u*sx,v*sy,Math.max(1,sx*.85),Math.max(1,sy*.85));}}
+  const [,,,,n]=dims();$('sl').max=n-1;$('sl').value=S.idx[S.plane];
+  const [sz,sr,sc]=d.spacing,mm=[sz,sr,sc][S.plane];
+  $('hud').textContent=PLANES[S.plane]+' '+(S.idx[S.plane]+1)+'/'+n+' · '+S.win+' '+WIN[S.win].join('/');
+  const o=[['A','R','L'],['S','R','L'],['S','A','P']][S.plane];$('oT').textContent=o[0];$('oL').textContent=o[1];$('oR').textContent=o[2];
+}
+function at(e){const r=cv.getBoundingClientRect(),[w,h]=dims(),u=Math.floor((e.clientX-r.left)/r.width*w),v=Math.floor((e.clientY-r.top)/r.height*h);
+  if(u<0||v<0||u>=w||v>=h)return null;const i=vox(u,v);return {L:S.d.labv[i],hu:Math.round(S.d.hu[S.d.vol[i]]),x:e.clientX-$('view').getBoundingClientRect().left,y:e.clientY-$('view').getBoundingClientRect().top,u,v};}
+function near(p,t){const [w,h]=dims(),R=2;for(let dv=-R;dv<=R;dv++)for(let du=-R;du<=R;du++){const u=p.u+du,v=p.v+dv;if(u>=0&&v>=0&&u<w&&v<h&&S.d.labv[vox(u,v)]===t)return true}return false}
+function step(k){const [,,,,n]=dims();S.idx[S.plane]=Math.max(0,Math.min(n-1,S.idx[S.plane]+k));draw();}
+function jump(id){const l=S.d.byId[id];if(l)S.idx[S.plane]=l.best[S.plane];}
+
+function buttons(el,arr,cur,fn){el.innerHTML=arr.map(a=>`<button type="button" aria-pressed="${a===cur}">${esc(a)}</button>`).join('');
+  [...el.children].forEach((b,i)=>b.onclick=()=>fn(arr[i]));}
+function bars(){const c=S.c;
+  buttons($('planes'),PLANES,PLANES[S.plane],p=>{S.plane=PLANES.indexOf(p);if(S.quiz&&!S.quiz.done)jump(S.quiz.t);bars();fit()});
+  buttons($('wins'),c.wins,S.win,w=>{S.win=w;setLut();bars();draw()});
+  buttons($('labmode'),['Off','Selected','All'],S.lab,m=>{S.lab=m;bars();draw()});
+  $('cases').innerHTML=CASES.map(k=>`<button class="tab" type="button" aria-pressed="${k===c}">${k.name}<small>${k.sub}</small></button>`).join('');
+  [...$('cases').children].forEach((b,i)=>b.onclick=()=>load(CASES[i]));
+  $('modes').innerHTML=['Explore','Name it','Find it'].map(m=>`<button class="mode" type="button" aria-pressed="${m===S.mode}">${m}</button>`).join('');
+  [...$('modes').children].forEach(b=>b.onclick=()=>{S.mode=b.textContent;S.quiz=null;bars();if(S.mode==='Explore')card();else newQ();draw()});
+  $('listwrap').style.display=S.mode==='Explore'?'':'none';
+}
+function card(){
+  const l=S.d&&S.d.byId[S.sel];
+  $('card').innerHTML=l?`<h2>${esc(l.name)}</h2><div class="sys"><span class="sw" style="background:rgb(${l.color})"></span>${esc(l.sys)}</div>${l.pearl?`<p class="pearl">${esc(l.pearl)}</p>`:''}`
+   :`<p class="empty">Tap a structure on the image, or pick one from the list, to see its name and a bedside pearl.</p>`;
+}
+function list(){
+  const q=$('q').value.trim().toLowerCase(),g={};
+  const ORD=['Airway & lungs','Heart & great vessels','Veins & central access','Mediastinum & neck','Brain','Head & face','Abdominal organs','Liver segments','Bones','Muscles'];
+  [...S.d.labels].sort((a,b)=>ORD.indexOf(a.sys)-ORD.indexOf(b.sys)).filter(l=>!q||l.name.toLowerCase().includes(q)||l.sys.toLowerCase().includes(q)).forEach(l=>(g[l.sys]=g[l.sys]||[]).push(l));
+  $('list').innerHTML=Object.keys(g).map(s=>`<div class="grp">${esc(s)} · ${g[s].length}</div>`+g[s].map(l=>`<button class="it" type="button" data-id="${l.id}" aria-current="${l.id===S.sel}"><span class="sw" style="background:rgb(${l.color})"></span>${esc(l.name)}</button>`).join('')).join('')||'<p class="empty">No match.</p>';
+}
+$('list').onclick=e=>{const b=e.target.closest('.it');if(!b)return;select(+b.dataset.id,true)};
+$('q').oninput=list;
+function select(id,go){S.sel=id;if(go&&id)jump(id);card();list();draw();}
+
+function pool(){return S.d.labels.filter(l=>S.sys.has(l.sys)&&l.n>150)}
+function newQ(){
+  const all=[...new Set(S.d.labels.map(l=>l.sys))];if(!S.sys.size||![...S.sys].some(s=>all.includes(s))){const D={chest:['Airway & lungs','Heart & great vessels','Veins & central access','Mediastinum & neck'],head:['Brain','Head & face','Veins & central access','Heart & great vessels'],abdomen:['Abdominal organs','Liver segments','Veins & central access','Heart & great vessels']}[S.c.id];S.sys=new Set(all.filter(s=>D.includes(s)))}
+  let P=pool();if(!P.length){S.sys=new Set(all);P=pool()}
+  const t=P[Math.random()*P.length|0];
+  const same=S.d.labels.filter(l=>l.id!==t.id&&l.sys===t.sys&&l.n>60),other=S.d.labels.filter(l=>l.id!==t.id&&l.sys!==t.sys);
+  const pick=[];const src=[...same.sort(()=>Math.random()-.5),...other.sort(()=>Math.random()-.5)];
+  for(const l of src){if(pick.length>=3)break;if(!pick.some(p=>p.name===l.name))pick.push(l)}
+  S.quiz={t:t.id,opts:[t,...pick].sort(()=>Math.random()-.5),done:false,res:''};
+  if(S.mode==='Name it')jump(t.id);
+  qcard();draw();
+}
+function qcard(){
+  const q=S.quiz,t=S.d.byId[q.t],sc=S.score,all=[...new Set(S.d.labels.map(l=>l.sys))];
+  let h=`<div class="score"><span>${sc.r}/${sc.n} correct</span><span>Streak ${sc.streak}</span></div>`;
+  if(S.mode==='Name it'){h+=`<h2>What is the highlighted structure?</h2><div class="opts">`+q.opts.map(o=>`<button class="opt${q.done?(o.id===q.t?' ok':(o.id===q.pick?' no':'')):''}" type="button" data-id="${o.id}">${esc(o.name)}</button>`).join('')+`</div>`;}
+  else h+=`<h2>Find: ${esc(t.name)}</h2><p class="note" style="margin-top:8px">Scroll and switch planes as needed, then tap it on the image.</p>`;
+  if(q.done)h+=`<p class="res" style="color:var(--${q.ok?'ok':'bad'})">${q.ok?'Correct.':'Not quite. It is the '+esc(t.name)+'.'}</p>${t.pearl?`<p class="pearl">${esc(t.pearl)}</p>`:''}<button class="next" type="button" id="nq">Next question</button>`;
+  h+=`<div class="chips" aria-label="Quiz topics">`+all.map(s=>`<button class="chip" type="button" aria-pressed="${S.sys.has(s)}">${esc(s)}</button>`).join('')+`</div>`;
+  $('card').innerHTML=h;
+  $('card').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(q.done)return;q.pick=+b.dataset.id;finish(q.pick===q.t)});
+  $('card').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const s=b.textContent;S.sys.has(s)?S.sys.delete(s):S.sys.add(s);if(!S.sys.size)S.sys.add(s);newQ()});
+  if($('nq'))$('nq').onclick=newQ;
+}
+function finish(ok){const q=S.quiz;q.done=true;q.ok=ok;S.score.n++;if(ok){S.score.r++;S.score.streak++}else S.score.streak=0;
+  if(S.mode==='Find it')jump(q.t);qcard();draw();try{localStorage.setItem('ctatlas-score',JSON.stringify(S.score))}catch(e){}}
+
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={y:e.clientY,acc:0,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+  if(drag){const dy=e.clientY-drag.y;if(Math.abs(dy)>6||drag.moved){drag.moved=true;const k=Math.trunc(dy/7);if(k){step(k);drag.y+=k*7}}return}
+  if(!S.d||e.pointerType!=='mouse')return;const p=at(e),tip=$('tip');
+  if(!p){tip.style.display='none';return}
+  const show=S.mode==='Explore'&&p.L&&S.lab!=='Off';
+  tip.textContent=(show?S.d.byId[p.L].name+' · ':'')+'HU ≈ '+p.hu;tip.style.display='block';
+  tip.style.left=Math.min(p.x+14,$('view').clientWidth-tip.offsetWidth-6)+'px';tip.style.top=(p.y+14)+'px';
+  const hv=S.mode==='Explore'?p.L:0;if(hv!==S.hover){S.hover=hv;draw()}});
+cv.addEventListener('pointerleave',()=>{$('tip').style.display='none';if(S.hover){S.hover=0;draw()}});
+cv.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.moved||!S.d)return;const p=at(e);if(!p)return;
+  if(S.mode==='Explore')select(p.L,false);
+  else if(S.mode==='Find it'&&S.quiz&&!S.quiz.done)finish(p.L===S.quiz.t||near(p,S.quiz.t));});
+cv.addEventListener('wheel',e=>{e.preventDefault();step(e.deltaY>0?1:-1)},{passive:false});
+$('sl').oninput=e=>{S.idx[S.plane]=+e.target.value;draw()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;
+  if(e.key==='ArrowUp'){e.preventDefault();step(-1)}else if(e.key==='ArrowDown'){e.preventDefault();step(1)}
+  else if('123'.includes(e.key)&&e.key.length===1){S.plane=+e.key-1;bars();fit()}});
+const ro=new ResizeObserver(()=>S.d&&fit());ro.observe($('view'));
+
+async function load(c){
+  S.c=c;S.win=c.def;S.sel=0;S.quiz=null;S.sys=new Set();bars();$('load').style.display='grid';$('load').textContent='Loading scan…';
+  try{const d=await fetchCase(c.id);if(S.c!==c)return;S.d=d;
+    const [nz,nr,nc]=d.shape;S.idx=[nz>>1,nr>>1,nc>>1];
+    const st={chest:'pulmonary_vein',head:'third_ventricle',abdomen:'pancreas'}[c.id],t=d.labels.find(l=>l.key===st)||d.labels.find(l=>l.key===(c.id==='head'?'brain':'liver'));if(t)S.idx[0]=t.best[0];
+    setLut();$('load').style.display='none';
+    if(S.mode==='Explore')card();else newQ();list();fit();location.hash=c.id;
+  }catch(err){$('load').textContent='Could not load this scan. '+err.message}
+}
+try{const s=JSON.parse(localStorage.getItem('ctatlas-score'));if(s)S.score=s}catch(e){}
+load(CASES.find(c=>c.id===location.hash.slice(1))||CASES[0]);
+}
+</script>
+</body>
+</html>
