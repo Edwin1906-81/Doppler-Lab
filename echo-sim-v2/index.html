@@ -1711,3 +1711,7 @@ if (typeof module !== 'undefined') module.exports = { threeFrag };
 /* Deep link: ?mode=tee&view=ME%204C opens the sim in TEE at that view */
 (function(){var p=new URLSearchParams(location.search);if(p.get('mode')!=='tee')return;function btn(t){return Array.prototype.find.call(document.querySelectorAll('button'),function(b){return b.textContent.trim()===t})}function go(){var b=btn('TEE');if(!b){return setTimeout(go,200)}b.click();var v=p.get('view');if(v){setTimeout(function(){var c=btn(v);if(c)c.click()},250)}}if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)})})();
 </script>
+<script>
+/* Lite mode: ?lite=1 hides wall motion and segment labels, keeps the image, 3D probe plane and TEE controls */
+(function(){var p=new URLSearchParams(location.search);if(p.get('lite')!=='1')return;var st=document.createElement('style');st.textContent='#wmDeck{display:none!important}';document.head.appendChild(st);function B(t){return Array.prototype.find.call(document.querySelectorAll('button'),function(b){return b.textContent.trim().indexOf(t)===0})}function go(){var c=B('Segment colors on');if(c)c.click();for(var i=0;i<3;i++){var o=B('On image');if(!o||/no labels/.test(o.textContent))break;o.click()}var t=B('TTE');if(t&&t.parentElement)t.parentElement.style.visibility='hidden'}addEventListener('load',function(){setTimeout(go,900)})})();
+</script>
