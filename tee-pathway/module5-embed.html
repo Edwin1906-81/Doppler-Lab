@@ -1,0 +1,93 @@
+<style>
+.ppm{background:#fff;padding:clamp(16px,3vw,32px);border-radius:16px;--ink:#14212b;--mute:#566573;--line:#dbe3ec;--card:#f5f8fb;--acc:#1f6fb2;--acc2:#e8f1fa;--bad:#c8463d;color:var(--ink);font-size:16px;line-height:1.6}
+.ppm *{box-sizing:border-box;min-width:0}
+.ppm h2{font-size:26px;line-height:1.15;margin:1.6em 0 .4em}
+.ppm h3{font-size:18px;margin:1.2em 0 .3em}
+.ppm .obj{background:var(--acc2);border-radius:14px;padding:18px 22px}
+.ppm .obj ol{margin:.3em 0 0;padding-left:1.3em}
+.ppm .fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0}
+.ppm .fig svg{display:block;width:100%;height:auto}
+.ppm figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.ppm svg text{fill:var(--ink);font-size:14px;font-family:inherit}
+.ppm svg .sm{font-size:12.5px;fill:var(--mute)}
+.ppm .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:center;margin:16px 0}
+.ppm .scroll{overflow-x:auto}
+.ppm table{border-collapse:collapse;width:100%;font-size:15px}
+.ppm th,.ppm td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ppm th{font-weight:600;color:var(--mute)}
+.ppm .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin:10px 0}
+.ppm .clip{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none;background:var(--card)}
+.ppm .clip b{display:block}.ppm .clip span{font-size:13px;color:var(--mute)}
+.ppm .vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
+.ppm .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ppm .sim{width:100%;height:1150px;border:1px solid var(--line);border-radius:14px;display:block;background:#0b0f12}
+.ppm .steps{background:var(--card);border-radius:14px;padding:16px 22px;margin:12px 0}
+.ppm .steps ol{margin:.3em 0 0;padding-left:1.3em}
+.ppm .q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.ppm .q p{margin:0 0 10px;font-weight:600}
+.ppm .q button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;min-height:44px;cursor:pointer;letter-spacing:normal;text-transform:none}
+.ppm .q button.right{border-color:var(--acc);background:var(--acc2)}
+.ppm .q button.wrong{border-color:var(--bad)}
+.ppm .ex{margin-top:10px;font-size:15px}
+.ppm .score{font-weight:600;color:var(--acc)}
+.ppm .check{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin:20px 0}
+.ppm .check .q{margin:10px 0}
+.ppm .qimg{max-width:360px;margin:4px 0 10px;border-radius:10px;overflow:hidden}
+.ppm .qimg svg{display:block;width:100%;height:auto}
+.ppm .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:10px 0}
+.ppm .launch{display:none;background:var(--ink);color:#fff;text-decoration:none;padding:14px 18px;border-radius:12px;font-weight:600;text-align:center;margin:12px 0}
+@media(max-width:700px){.ppm .sim{display:none}.ppm .launch{display:block}}
+.ppm .signoff{background:var(--acc2);border-radius:14px;padding:18px 22px;margin-top:28px}
+.ppm .signoff iframe{width:100%;height:1100px;border:0;border-radius:10px;background:#fff;margin-top:10px}
+.ppm .stack{display:grid;gap:16px;margin:16px 0;max-width:860px}
+.ppm .stack .vid{max-width:720px}
+.ppm .mute{color:var(--mute);font-size:14px}
+.ppm .lab{max-width:420px}
+.ppm .lab svg text{font-weight:700;font-size:15px}
+.ppm .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:16px 0}
+.ppm .pair figure{margin:0}
+.ppm .key{background:var(--card);border-left:4px solid var(--acc);border-radius:10px;padding:12px 16px;margin:14px 0}
+</style>
+<div class="ppm">
+<div class="obj"><b>By the end of this module, learners will be able to:</b><ol><li>Obtain the ME bicaval view</li><li>Name the SVC, IVC, RA, LA and interatrial septum</li><li>Confirm wires and cannulas in the cavae and RA</li><li>Look for a PFO, thrombus and SVC collapse</li></ol></div>
+<h2>Getting there</h2><div class="steps"><ol><li>Start at the ME 2 chamber at about <b>90 degrees</b>.</li><li><b>Turn the shaft clockwise</b>, toward the patient's right, until the RA and both venae cavae appear.</li><li>Adjust the multiplane between <b>90 and 110 degrees</b> so the SVC and IVC both open up.</li></ol></div><div class="pair"><figure class="fig"><svg viewBox="0 0 320 250" role="img"><defs><radialGradient id="tc" cx=".5" cy="0" r="1.1"><stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#a3a3a3"/></radialGradient><radialGradient id="bc" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#444"/><stop offset="1" stop-color="#141414"/></radialGradient><filter id="nc" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="cc"><path d="M160 12 L12 188 A230 230 0 0 0 308 188 Z"/></clipPath></defs><rect width="320" height="250" fill="#fff"/><path d="M160 12 L12 188 A230 230 0 0 0 308 188 Z" fill="url(#tc)"/><g clip-path="url(#cc)"><path d="M100 84 C 130 76, 190 76, 222 86 L 222 100 C 190 92, 130 92, 100 100 Z" fill="#8a8a8a" stroke="#6e6e6e" stroke-width="1"/><path d="M106 52 A54 20 0 1 0 214 52 A54 20 0 1 0 106 52 Z" fill="url(#bc)" stroke="#0d0d0d" stroke-width="1.2"/><path d="M8 104 L 84 110 C 100 96, 210 96, 236 104 L 312 86 L 312 120 L 240 136 C 230 166, 196 176, 160 176 C 116 176, 88 162, 84 146 L 8 142 Z" fill="url(#bc)" stroke="#0d0d0d" stroke-width="1.2"/><rect width="320" height="250" filter="url(#nc)" opacity=".16"/></g><path d="" fill="none" stroke="#f4f4f4" stroke-width="3.2" stroke-linecap="round"/><path d="M160 12 L12 188 A230 230 0 0 0 308 188 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><text x="160" y="59" text-anchor="middle" style="fill:#fff">LA</text><text x="160" y="144" text-anchor="middle" style="fill:#fff">RA</text><text x="282" y="108" text-anchor="middle" style="fill:#fff">SVC</text><text x="40" y="128" text-anchor="middle" style="fill:#fff">IVC</text><text x="160" y="89" text-anchor="middle" style="fill:#1a1a1a">IAS</text></svg><figcaption>ME bicaval at about 90 to 110 degrees. LA at the top, the interatrial septum below it, then the RA. The IVC enters on the left of the screen and the SVC on the right.</figcaption></figure></div><h2>What you see</h2><p>The <b>LA</b> at the top, the <b>interatrial septum</b>, the <b>RA</b>, the <b>SVC</b> on the screen right and the <b>IVC</b> on the screen left. You may also see the eustachian valve at the IVC and the right atrial appendage.</p><div class="check"><b>Quick check</b><div id="qa"></div></div><h2>ICU questions this view answers</h2><div class="key"><ul><li><b>Wire and cannula position.</b> Confirm a guidewire in the IVC or SVC before dilating for ECMO cannulas or large lines.</li><li><b>ECMO drainage cannula.</b> A femoral drainage cannula enters from the IVC side. Check the tip position for the configuration you are using.</li><li><b>PFO or ASD.</b> Color Doppler or agitated saline across the septum. This matters with hypoxemia and high right sided pressures.</li><li><b>Thrombus</b> in the RA, on catheters or in the cavae.</li><li><b>SVC collapse.</b> In a passive, ventilated patient, a large change in SVC size with each breath suggests fluid responsiveness.</li></ul></div><div class="pair"><figure class="fig"><svg viewBox="0 0 320 250" role="img"><defs><radialGradient id="tl" cx=".5" cy="0" r="1.1"><stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#a3a3a3"/></radialGradient><radialGradient id="bl" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#444"/><stop offset="1" stop-color="#141414"/></radialGradient><filter id="nl" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="cl"><path d="M160 12 L12 188 A230 230 0 0 0 308 188 Z"/></clipPath></defs><rect width="320" height="250" fill="#fff"/><path d="M160 12 L12 188 A230 230 0 0 0 308 188 Z" fill="url(#tl)"/><g clip-path="url(#cl)"><path d="M100 84 C 130 76, 190 76, 222 86 L 222 100 C 190 92, 130 92, 100 100 Z" fill="#8a8a8a" stroke="#6e6e6e" stroke-width="1"/><path d="M106 52 A54 20 0 1 0 214 52 A54 20 0 1 0 106 52 Z" fill="url(#bl)" stroke="#0d0d0d" stroke-width="1.2"/><path d="M8 104 L 84 110 C 100 96, 210 96, 236 104 L 312 86 L 312 120 L 240 136 C 230 166, 196 176, 160 176 C 116 176, 88 162, 84 146 L 8 142 Z" fill="url(#bl)" stroke="#0d0d0d" stroke-width="1.2"/><path d="M8 118 L 96 122 M8 130 L 96 134" fill="none" stroke="#f2f2f2" stroke-width="3"/><rect width="320" height="250" filter="url(#nl)" opacity=".16"/></g><path d="" fill="none" stroke="#f4f4f4" stroke-width="3.2" stroke-linecap="round"/><path d="M160 12 L12 188 A230 230 0 0 0 308 188 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg><figcaption>Cannula in the IVC: the bright parallel lines of a cannula entering the RA from the IVC.</figcaption></figure></div><h2>Try it in the simulator</h2><div class="steps"><b>The 3D heart shows the probe and its imaging plane while the image updates live. Watch for the flashing Omniplane control.</b><ol><li>The simulator opens at <b>ME bicaval</b>. Slide <b>Turn</b> back toward the left and watch the cavae disappear as you return toward the ME 2 chamber.</li><li>Change <b>Omniplane</b> between 90 and 110 degrees and watch the SVC and IVC open up.</li></ol></div><iframe class="sim" src="https://edwin1906-81.github.io/Doppler-Lab/echo-sim-v2/?mode=tee&amp;view=ME%20bicaval&amp;lite=1" title="TEE simulator" loading="lazy"></iframe><a class="launch" href="https://edwin1906-81.github.io/Doppler-Lab/echo-sim-v2/?mode=tee&amp;view=ME%20bicaval&amp;lite=1">Open the TEE simulator full screen</a><p class="mute"><a href="https://edwin1906-81.github.io/Doppler-Lab/echo-sim-v2/?mode=tee&amp;view=ME%20bicaval&amp;lite=1">Open the simulator in its own page</a></p><div class="check"><b>Quick check</b><div id="qc"></div></div><h2>Name that view</h2><div id="qv"></div><h2>Check your understanding</h2><div id="q5"></div>
+<div class="signoff"><b>Sign off on Module 5</b><p id="sotext" style="margin:.3em 0 0">Finish the questions above, then submit this form so your completion is recorded. Your score fills in automatically.</p><iframe id="sof" title="Module sign-off form" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSdIUBAX9NdE89TJHb09ey3q63GkWJ8jvM5S6iQYvFzixYaYsA/viewform?embedded=true&amp;usp=pp_url&amp;entry.893353267=Module+5"></iframe></div>
+</div>
+<script>
+{
+const VW={"ecmo": "<svg viewBox=\"0 0 320 250\" role=\"img\"><defs><radialGradient id=\"tl\" cx=\".5\" cy=\"0\" r=\"1.1\"><stop offset=\"0\" stop-color=\"#d9d9d9\"/><stop offset=\"1\" stop-color=\"#a3a3a3\"/></radialGradient><radialGradient id=\"bl\" cx=\".45\" cy=\".4\" r=\".7\"><stop offset=\"0\" stop-color=\"#444\"/><stop offset=\"1\" stop-color=\"#141414\"/></radialGradient><filter id=\"nl\" x=\"0\" y=\"0\" width=\"100%\" height=\"100%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".85\" numOctaves=\"2\" seed=\"7\"/><feColorMatrix type=\"saturate\" values=\"0\"/></filter><clipPath id=\"cl\"><path d=\"M160 12 L12 188 A230 230 0 0 0 308 188 Z\"/></clipPath></defs><rect width=\"320\" height=\"250\" fill=\"#fff\"/><path d=\"M160 12 L12 188 A230 230 0 0 0 308 188 Z\" fill=\"url(#tl)\"/><g clip-path=\"url(#cl)\"><path d=\"M100 84 C 130 76, 190 76, 222 86 L 222 100 C 190 92, 130 92, 100 100 Z\" fill=\"#8a8a8a\" stroke=\"#6e6e6e\" stroke-width=\"1\"/><path d=\"M106 52 A54 20 0 1 0 214 52 A54 20 0 1 0 106 52 Z\" fill=\"url(#bl)\" stroke=\"#0d0d0d\" stroke-width=\"1.2\"/><path d=\"M8 104 L 84 110 C 100 96, 210 96, 236 104 L 312 86 L 312 120 L 240 136 C 230 166, 196 176, 160 176 C 116 176, 88 162, 84 146 L 8 142 Z\" fill=\"url(#bl)\" stroke=\"#0d0d0d\" stroke-width=\"1.2\"/><path d=\"M8 118 L 96 122 M8 130 L 96 134\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"3\"/><rect width=\"320\" height=\"250\" filter=\"url(#nl)\" opacity=\".16\"/></g><path d=\"\" fill=\"none\" stroke=\"#f4f4f4\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M160 12 L12 188 A230 230 0 0 0 308 188 Z\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></svg>", "bicaval": "<svg viewBox=\"0 0 320 250\" role=\"img\"><defs><radialGradient id=\"tc\" cx=\".5\" cy=\"0\" r=\"1.1\"><stop offset=\"0\" stop-color=\"#d9d9d9\"/><stop offset=\"1\" stop-color=\"#a3a3a3\"/></radialGradient><radialGradient id=\"bc\" cx=\".45\" cy=\".4\" r=\".7\"><stop offset=\"0\" stop-color=\"#444\"/><stop offset=\"1\" stop-color=\"#141414\"/></radialGradient><filter id=\"nc\" x=\"0\" y=\"0\" width=\"100%\" height=\"100%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".85\" numOctaves=\"2\" seed=\"7\"/><feColorMatrix type=\"saturate\" values=\"0\"/></filter><clipPath id=\"cc\"><path d=\"M160 12 L12 188 A230 230 0 0 0 308 188 Z\"/></clipPath></defs><rect width=\"320\" height=\"250\" fill=\"#fff\"/><path d=\"M160 12 L12 188 A230 230 0 0 0 308 188 Z\" fill=\"url(#tc)\"/><g clip-path=\"url(#cc)\"><path d=\"M100 84 C 130 76, 190 76, 222 86 L 222 100 C 190 92, 130 92, 100 100 Z\" fill=\"#8a8a8a\" stroke=\"#6e6e6e\" stroke-width=\"1\"/><path d=\"M106 52 A54 20 0 1 0 214 52 A54 20 0 1 0 106 52 Z\" fill=\"url(#bc)\" stroke=\"#0d0d0d\" stroke-width=\"1.2\"/><path d=\"M8 104 L 84 110 C 100 96, 210 96, 236 104 L 312 86 L 312 120 L 240 136 C 230 166, 196 176, 160 176 C 116 176, 88 162, 84 146 L 8 142 Z\" fill=\"url(#bc)\" stroke=\"#0d0d0d\" stroke-width=\"1.2\"/><rect width=\"320\" height=\"250\" filter=\"url(#nc)\" opacity=\".16\"/></g><path d=\"\" fill=\"none\" stroke=\"#f4f4f4\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M160 12 L12 188 A230 230 0 0 0 308 188 Z\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></svg>"};
+const Q_qa=[{"q": "From the ME 2 chamber, how do you reach the ME bicaval?", "o": ["Turn the shaft clockwise", "Turn the shaft counterclockwise", "Advance into the stomach", "Lower the multiplane to 0 degrees"], "a": 0, "e": "Clockwise turning swings the plane to the patient's right, bringing in the RA and venae cavae."}, {"q": "In the ME bicaval, the SVC is on which side of the screen?", "o": ["Right", "Left", "Top", "Bottom"], "a": 0, "e": "The SVC is on the screen right and the IVC on the screen left."}];
+const Q_qc=[{"q": "In the simulator, which control takes you from ME bicaval back toward the ME 2 chamber?", "o": ["Turn counterclockwise", "Advance", "Flex forward", "Depth"], "a": 0, "e": "Turning back counterclockwise swings the plane from the right heart to the left heart."}];
+const Q_qv=[{"q": "Which view is this?", "o": ["ME bicaval", "ME long axis", "ME 4 chamber", "TG mid SAX"], "a": 0, "e": "LA on top, RA below with the septum between, the IVC on the left and the SVC on the right: the ME bicaval.", "i": VW["bicaval"]}, {"q": "What do the bright parallel lines on the left show?", "o": ["A cannula in the IVC", "A pacing wire in the SVC", "Calcium in the septum", "A normal eustachian valve"], "a": 0, "e": "Parallel bright lines entering from the IVC side are a cannula, such as an ECMO drainage cannula.", "i": VW["ecmo"]}];
+const Q_q5=[{"q": "Before dilating for a femoral VV ECMO drainage cannula, you want to see the guidewire:", "o": ["In the IVC and RA on the bicaval view", "In the descending aorta", "Across the aortic valve", "In the LV"], "a": 0, "e": "A wire seen in the IVC and RA confirms venous placement. A wire in the aorta means arterial placement."}, {"q": "A patient with refractory hypoxemia and a dilated RV may have shunting through:", "o": ["A PFO across the interatrial septum", "The aortic valve", "The mitral valve", "The LVOT"], "a": 0, "e": "High right sided pressure can open a PFO and cause right to left shunting. Use color or agitated saline in the bicaval view."}, {"q": "In a passive, ventilated patient, marked SVC collapse with each breath suggests:", "o": ["Fluid responsiveness", "Tamponade", "LV failure", "Aortic dissection"], "a": 0, "e": "Large respiratory change in SVC size in a passive, ventilated patient suggests the patient is likely to respond to fluids."}, {"q": "The IVC appears on which side of the bicaval view?", "o": ["Left", "Right", "Top", "Center"], "a": 0, "e": "The IVC is on the screen left and the SVC on the screen right."}];
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+let G=0,GD=0,GT=0;
+function quiz(id,qs){
+ const box=document.getElementById(id);let got=0,done=0;GT+=qs.length;
+ const sc=document.createElement('p');sc.className='score';
+ qs.forEach((it,i)=>{
+  const d=document.createElement('div');d.className='q';
+  const p=document.createElement('p');p.textContent=(i+1)+'. '+it.q;d.append(p);
+  if(it.i){const f=document.createElement('div');f.className='qimg';f.innerHTML=it.i;d.append(f)}
+  const ex=document.createElement('div');ex.className='ex';ex.hidden=true;
+  shuffle(it.o.map((t,k)=>({t,k}))).forEach(op=>{
+   const b=document.createElement('button');b.type='button';b.textContent=op.t;
+   b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;GD++;
+    const ok=op.k===it.a;if(ok){got++;G++}
+    d.querySelectorAll('button').forEach(x=>{if(x.textContent===it.o[it.a])x.classList.add('right')});
+    if(!ok)b.classList.add('wrong');
+    ex.textContent=(ok?'Correct. ':'Not quite. ')+it.e;ex.hidden=false;
+    sc.textContent=done===qs.length?'Score: '+got+' of '+qs.length:'';
+    if(GD===GT)signoff();};
+   d.append(b)});
+  d.append(ex);box.append(d)});
+ box.append(sc);
+}
+function signoff(){const f=document.getElementById('sof');if(!f)return;const sc=G+' of '+GT;
+ f.src='https://docs.google.com/forms/d/e/1FAIpQLSdIUBAX9NdE89TJHb09ey3q63GkWJ8jvM5S6iQYvFzixYaYsA/viewform?embedded=true&usp=pp_url&entry.893353267='+encodeURIComponent(MOD)+'&entry.1479464995='+encodeURIComponent(sc);
+ document.getElementById('sotext').textContent='All questions done. Your score: '+sc+'. Submit the form below to record it.';}
+const MOD='Module 5';
+addEventListener('message',e=>{const d=e.data;if(d&&d.lab==='echo-sim'&&d.labHeight){const f=document.querySelector('.ppm .sim');if(f)f.style.height=(d.labHeight+8)+'px'}});
+quiz('qa',Q_qa);quiz('qc',Q_qc);quiz('qv',Q_qv);quiz('q5',Q_q5);
+}
+</script>
