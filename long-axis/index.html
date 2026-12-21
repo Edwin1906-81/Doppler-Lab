@@ -80,6 +80,7 @@ figure.vid{max-width:760px}
 .opt[disabled]{cursor:default;color:inherit;opacity:1}
 .fb{display:none;margin-top:12px;border-radius:10px;padding:12px 14px}
 .fb.show{display:block}
+.reveal .ans:not([hidden]){display:block;margin-top:12px}
 .fb.ok{background:var(--okbg);border:1px solid #b7dfc7}
 .fb.no{background:var(--badbg);border:1px solid #f2c2bd}
 .fb strong{display:block;margin-bottom:4px}
@@ -176,9 +177,37 @@ const CHAPTERS=[
 ]},
 {id:"s10",title:"PW Doppler over the RVOT",sub:"Pulmonary artery acceleration time",cards:[
  {t:"PW over the RVOT and pulmonary artery acceleration time",x:"PW Doppler across the pulmonary valve measures the pulmonary acceleration time, normally about 130 ms, which shortens in proportion to pulmonary artery pressure.\n\n- Normal: 120-140 ms\n- Borderline: 100 ms\n- Usually pulmonary hypertension: < 80-90 ms\n- Severe pulmonary hypertension: < 60 ms\n\nTIP:Place the PW sample volume in the center of the RVOT just proximal to the pulmonic valve. The opening click is a reproducible marker for the onset of flow; measure from valve opening to peak systolic velocity.",img:[m("722afc85-09e5-47c2-ab98-323bc2a9e3c4")]}
-]}
+]},
+{id:"la",quiz:"la",title:"Mastering the Long Axis quiz",sub:"Check your knowledge of the 10-step exam"}
 ];
-const QUIZZES={};
+const IMG_QZ="https://hive.forms.usercontent.microsoft/images/1113be34-aed1-4d00-ab4b-cdd02510be91/fdda7ec9-d95a-4c61-8b7c-8fc945a8b393/T76GXL514P2MYGZDKWWW6W5IMG/";
+const qz=id=>IMG_QZ+id;
+const QUIZZES={la:{intro:"Test yourself on the long-axis exam, in the same order you scan. Multiple-choice questions are scored. For the label-the-image questions, name the structures yourself, then press Show answer.",items:[
+ {k:"t",t:"Patient and transducer position",x:"Left lateral decubitus, transducer in the 2nd to 4th left intercostal space with the indicator toward the right shoulder.",img:qz("d0040e67-5c95-4308-b5be-fb369fc79817")},
+ {k:"t",t:"Section 2: PLAX 2D imaging",x:""},
+ {k:"r",q:"Name structures 1, 5, 8 and 9.",v:"Y-jdXsS4Fes",ans:"Check your answers against the labeled clip.",ev:"O-XJMF_wSqM"},
+ {k:"r",q:"Which cusp of the aortic valve is at the tip of the white arrow?",v:"QHgrNQR5vXM",ans:"Check your answer against the labeled clip.",ev:"xYdmnw9n4eQ"},
+ {k:"q",q:"Name the structure at the tip of the white arrow.",v:"xosf6HrEzF0",o:["Coronary sinus","Descending aorta","SVC"],a:0,e:"This is a dilated coronary sinus.\n\nDifferential diagnosis:\n- Elevated RA pressure\n- Persistent left SVC\n- Pulmonary hypertension\n\nThe normal coronary sinus diameter in adults is about 2 to 5 mm. A diameter above 10 mm is dilated; marked dilation is often seen with pulmonary hypertension (mean about 12.3 mm).",eimg:qz("bbafb88f-a7a8-4b90-a04e-e926d5265989")},
+ {k:"r",q:"Can you name the LV segments labeled 1, 2 and 3?",v:"MwkHKxsnBmk",ans:"PLAX LV segments:\n- 2 = Basal anteroseptal; 8 = Mid anteroseptal; 13 = Apical anterior\n- 5 = Basal inferolateral; 11 = Mid inferolateral; 16 = Apical lateral",eimg:qz("7bad7528-14ea-44cf-84ba-fbab858c6ef2"),eimg2:qz("93b88f9a-74b3-48c4-b8b2-6d6553af128a")},
+ {k:"q",q:"The LV is divided into 17 segments. Which segment is at the tip of the white arrow?",v:"6CNpDtrQnR4",o:["Basal anteroseptal","Mid anteroseptal","Apical anterior"],a:0,e:"Basal anteroseptal (segment 2). In the PLAX, the anteroseptal wall runs 2 (basal), 8 (mid), 13 (apical anterior).",eimg:qz("7bad7528-14ea-44cf-84ba-fbab858c6ef2")},
+ {k:"q",q:"What valvulopathy is present?",v:"1NJdfhc52xU",o:["Tricuspid valve regurgitation","Add color Doppler to make the diagnosis","Aortic regurgitation"],a:1,e:"You cannot diagnose regurgitation from 2D alone. Add color Doppler over the valves (color scale at least 70 cm/s).",ev:"ZsuD0bh3kU0"},
+ {k:"t",t:"Section 4: EPSS",x:""},
+ {k:"q",q:"What type of ultrasound is pictured below?",img:qz("06136e8d-2c3e-4191-9e84-9ec12a96927a"),o:["Tissue Doppler","M-mode","Pulsed wave Doppler","Continuous wave Doppler"],a:1,e:"EPSS is measured with M-mode through the tip of the anterior mitral leaflet."},
+ {k:"q",q:"What point does the green arrow represent?",img:qz("77b7e9d8-5a10-4f74-8fe6-bb978c1698e4"),o:["A point","E point","C point","I don't know"],a:1,e:"The E point is the maximum early diastolic opening of the anterior mitral leaflet. EPSS is the distance from the E point to the septum (normal 0 to 7 mm)."},
+ {k:"t",t:"Section 5: LVOT diameter",x:""},
+ {k:"q",q:"In what part of the cardiac cycle should the LVOT diameter be measured?",img:qz("88e0a53b-2abf-40dc-a0e1-cc6fd24994d3"),o:["Early diastole","Early systole","Mid systole"],a:2,e:"Measure the LVOT diameter in mid systole, inner edge to inner edge, just proximal to the aortic leaflet insertion. Normal is 2.0 to 2.2 cm."},
+ {k:"t",t:"Section 6: RV inflow 2D anatomy",x:""},
+ {k:"q",q:"What transducer movement allows the transition from the PLAX to the RV inflow view?",v:"6wEX3qVzfqA",o:["Rotation","Fanning","Rocking"],a:1,e:"Fan (tilt) the transducer tail toward the patient's left shoulder, aiming the beam inferior and medial."},
+ {k:"q",q:"Numbers 5, 6 and 8 represent what structures?",img:qz("d28cae53-5b0b-42c4-a105-20b790c80260"),o:["5 = IVC, 6 = anterior leaflet of the TV, 8 = Eustachian valve","5 = descending aorta, 6 = posterior leaflet of the TV, 8 = artifact","5 = coronary sinus, 6 = septal leaflet of the TV, 8 = Eustachian valve"],a:0,e:"- 5. IVC\n- 6. Anterior leaflet of the TV\n- 7. Posterior leaflet of the TV\n- 8. Eustachian valve",eimg:qz("905b3448-a9b7-4be9-ba6b-eb559b91de7f")},
+ {k:"t",t:"Section 7: Screen the tricuspid valve and measure TR",x:""},
+ {k:"q",q:"What valvulopathy is shown here?",v:"KDRqLbnZjgk",o:["Aortic regurgitation","Tricuspid regurgitation","Mitral regurgitation"],a:1,e:"Color Doppler over the tricuspid valve in the RV inflow view shows tricuspid regurgitation."},
+ {k:"q",q:"If this patient has a right atrial pressure of 10 mmHg, what is the RVSP?",img:qz("4f23502e-134d-48c2-8fa6-8fefdbfced0f"),o:["47 mmHg","37 mmHg","57 mmHg","67 mmHg"],a:2,e:"RVSP = 4 x (TR Vmax)\u00b2 + RAP. The measured gradient is about 47 mmHg; add the RAP of 10 mmHg for an RVSP of about 57 mmHg."},
+ {k:"t",t:"Section 8: RV outflow 2D",x:""},
+ {k:"q",q:"What transducer manipulation makes this view?",v:"8LqIn9XD4Ys",o:["Fanning","Rocking","Rotation"],a:0,e:"From the PLAX, fan (tilt) the transducer tail toward the patient's right hip, the opposite of the RV inflow view."},
+ {k:"q",q:"A patient has a pulmonary artery acceleration time of 52 ms and the spectral Doppler profile pictured. What is the most likely diagnosis?",img:qz("f360af65-9429-48d6-a9b7-f398da603db1"),o:["Pulmonary hypertension","Normal"],a:0,e:"PA acceleration time: normal 120 to 140 ms; under 80 to 90 ms usually means pulmonary hypertension; under 60 ms suggests severe pulmonary hypertension."},
+ {k:"t",t:"POCUS reimbursement rundown",x:"The next question covers billing and coding for POCUS examinations."},
+ {k:"q",q:"What is the CPT code and wRVU for the limited TTE cardiac exam?",o:["CPT 93308 and wRVU 0.53","CPT 99291 and wRVU 4.5","CPT 93971 and wRVU 0.45"],a:0,e:"Limited echo: CPT 93308 (wRVU 0.53; professional fee $26.15 when this quiz was written). Add the 26 modifier for the professional component.",links:[["More on POCUS billing","https://forms.office.com/r/EQGj3XSAT4"]]}
+]}};
 
 /* Areas covered on images that show the hospital name (x, y, w, h in % of the image) */
 const MASK={"32f1afe8-e1af-4e20-8bb3-8664edefb83d":1,"4da49a64-ce58-48d8-8c18-45a5b7e25bc9":1,"722afc85-09e5-47c2-ab98-323bc2a9e3c4":1,"974fe841-c844-48b0-9873-062a84dd510a":1,"c57e5002-31d7-4b92-8a76-5cc67d53120f":1,"28ca3ffc-7e8f-4e75-8f2e-0e2bbd08258e":1};
@@ -241,6 +270,7 @@ function quizHtml(key){
  h+='<section class="card teach">'+fmt(Q.intro)+"</section>";
  Q.items.forEach((it,idx)=>{
   if(it.k==="t"){h+='<section class="card teach">'+(it.t?"<h3>"+esc(it.t)+"</h3>":"")+fmt(it.x)+((it.v||it.img)?'<div class="media">'+(it.v?yt(it.v,it.t):"")+(it.img?img(it.img,it.t):"")+"</div>":"")+linksHtml(it.links)+"</section>";return;}
+  if(it.k==="r"){h+='<div class="q reveal"><div class="qn">Label it</div><h3>'+esc(it.q)+"</h3>"+((it.v||it.img)?'<div class="media">'+(it.v?yt(it.v,"Question clip"):"")+(it.img?img(it.img,"Question image"):"")+"</div>":"")+'<button class="btn ghost" type="button" data-reveal>Show answer</button><div class="fb ok ans" hidden>'+fmt(it.ans)+((it.ev||it.eimg)?'<div class="media">'+(it.ev?yt(it.ev,"Answer clip"):"")+(it.eimg?img(it.eimg,"Answer image"):"")+(it.eimg2?img(it.eimg2,"Answer image"):"")+"</div>":"")+"</div></div>";return;}
   n++;
   h+='<div class="q" data-q="'+idx+'"><div class="qn">Question '+n+" of "+total+"</div><h3>"+esc(it.q)+"</h3>"+((it.v||it.img)?'<div class="media">'+(it.v?yt(it.v,"Question clip"):"")+(it.img?img(it.img,"Question image"):"")+"</div>":"")+'<div class="opts">'+it.o.map((o,i)=>'<button class="opt" type="button" data-o="'+i+'"><span class="l">'+"ABCDE"[i]+"</span><span>"+esc(o)+"</span></button>").join("")+'</div><div class="fb"></div></div>';
  });
@@ -251,7 +281,7 @@ function answer(key,qEl,choice,silent){
  qEl.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(i===it.a)b.classList.add("right");else if(i===choice)b.classList.add("wrong");});
  const fb=qEl.querySelector(".fb");
  fb.className="fb show "+(right?"ok":"no");
- fb.innerHTML="<strong>"+(right?"Correct":"Not quite. The answer is "+"ABCDE"[it.a]+": "+esc(it.o[it.a]))+"</strong>"+fmt(it.e)+((it.ev||it.eimg)?'<div class="media">'+(it.ev?yt(it.ev,"Answer clip"):"")+(it.eimg?img(it.eimg,"Answer image"):"")+"</div>":"");
+ fb.innerHTML="<strong>"+(right?"Correct":"Not quite. The answer is "+"ABCDE"[it.a]+": "+esc(it.o[it.a]))+"</strong>"+fmt(it.e)+((it.ev||it.eimg)?'<div class="media">'+(it.ev?yt(it.ev,"Answer clip"):"")+(it.eimg?img(it.eimg,"Answer image"):"")+"</div>":"")+linksHtml(it.links);
  if(!silent){state.quiz[key]=state.quiz[key]||{};state.quiz[key][idx]=choice;save();}
  updScore(key); sendHeight();
 }
@@ -261,9 +291,9 @@ function updScore(key){const a=state.quiz[key]||{},Q=QUIZZES[key];let r=0,t=0;Q.
 let cur=0;
 function show(i,scroll){
  cur=i; const ch=CHAPTERS[i];
- let h='<div class="chap-h"><div><h2>'+(i>0?"Step "+i+": ":"")+esc(ch.title)+"</h2><p>"+esc(ch.sub)+"</p></div></div>";
+ let h='<div class="chap-h"><div><h2>'+(i>0&&!ch.quiz?"Step "+i+": ":"")+esc(ch.title)+"</h2><p>"+esc(ch.sub)+"</p></div></div>";
  h+= ch.quiz?quizHtml(ch.quiz):ch.cards.map(card).join("");
- h+='<div class="foot">'+(i>0?'<button class="btn ghost" type="button" data-nav="'+(i-1)+'">&larr; '+(i-1>0?"Step "+(i-1)+": ":"")+esc(CHAPTERS[i-1].title)+"</button>":"<span></span>")+(ch.quiz?"":'<button class="btn" type="button" data-done="'+ch.id+'">'+(state.done[ch.id]?"Completed \u2713":"Mark chapter complete")+"</button>")+(i<CHAPTERS.length-1?'<button class="btn ghost" type="button" data-nav="'+(i+1)+'">'+"Step "+(i+1)+": "+esc(CHAPTERS[i+1].title)+" &rarr;</button>":"<span></span>")+"</div>";
+ h+='<div class="foot">'+(i>0?'<button class="btn ghost" type="button" data-nav="'+(i-1)+'">&larr; '+(i-1>0?"Step "+(i-1)+": ":"")+esc(CHAPTERS[i-1].title)+"</button>":"<span></span>")+(ch.quiz?"":'<button class="btn" type="button" data-done="'+ch.id+'">'+(state.done[ch.id]?"Completed \u2713":"Mark chapter complete")+"</button>")+(i<CHAPTERS.length-1?'<button class="btn ghost" type="button" data-nav="'+(i+1)+'">'+(CHAPTERS[i+1].quiz?"":"Step "+(i+1)+": ")+esc(CHAPTERS[i+1].title)+" &rarr;</button>":"<span></span>")+"</div>";
  $("#view").innerHTML=h;
  if(ch.quiz){const a=state.quiz[ch.quiz]||{};Object.keys(a).forEach(k=>{const q=$('[data-q="'+k+'"]');if(q)answer(ch.quiz,q,a[k],true);});updScore(ch.quiz);}
  if($("#rV")){["rV","rR"].forEach(x=>$("#"+x).addEventListener("input",runRvsp));runRvsp();}
@@ -300,6 +330,7 @@ function build(){
   const nv=e.target.closest("[data-nav]"); if(nv){show(+nv.dataset.nav,true);return;}
   const g=e.target.closest("[data-go]"); if(g){e.preventDefault();show(CHAPTERS.findIndex(c=>c.id===g.dataset.go),true);return;}
   const d=e.target.closest("[data-done]"); if(d){const id=d.dataset.done;state.done[id]=!state.done[id];save();updProg();d.textContent=state.done[id]?"Completed \u2713":"Mark chapter complete";return;}
+  const rv=e.target.closest("[data-reveal]"); if(rv){const a=rv.nextElementSibling;a.hidden=!a.hidden;rv.textContent=a.hidden?"Show answer":"Hide answer";sendHeight();return;}
   const r=e.target.closest("[data-reset]"); if(r){const k=r.dataset.reset;delete state.quiz[k];delete state.done[k];save();updProg();show(cur,false);return;}
  });
  const start=Math.max(0,CHAPTERS.findIndex(c=>"#"+c.id===location.hash));
