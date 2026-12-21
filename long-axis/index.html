@@ -104,6 +104,40 @@ figure.vid{max-width:760px}
  .card{padding:16px}
  .chap-h h2{font-size:22px}
 }
+
+/* ---- Board-exam style quiz ---- */
+.exam{font-family:Arial,Helvetica,sans-serif;border:1px solid #9fb6d3;border-radius:6px;overflow:hidden;background:#fff;color:#111}
+.exam .xh{background:linear-gradient(#2d6bb3,#1c4f8f);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;font-size:14px;flex-wrap:wrap}
+.exam .xh b{font-size:15px;letter-spacing:.2px}
+.exam .tm{background:#0f3767;border:1px solid #5d8fcb;border-radius:4px;padding:4px 10px;font-variant-numeric:tabular-nums;font-weight:700}
+.exam .tm.low{background:#8b1a1a;border-color:#e07a7a}
+.exam .xt{background:#dfe9f6;border-bottom:1px solid #9fb6d3;display:flex;justify-content:space-between;align-items:center;padding:6px 14px;font-size:13.5px;color:#1c3f6e;gap:10px;flex-wrap:wrap}
+.exam .xt label{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.exam .xb{padding:18px 20px 22px;min-height:300px}
+.exam .sec{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#2d6bb3;font-weight:700;margin-bottom:6px}
+.exam .stem{font-size:16.5px;line-height:1.5;margin:0 0 12px}
+.exam .xo{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.exam .xo button{display:flex;align-items:flex-start;gap:10px;text-align:left;background:#fff;border:1px solid #c9d6e6;border-radius:3px;padding:9px 12px;font:inherit;font-size:15px;cursor:pointer;color:#111}
+.exam .xo button:hover{background:#f1f6fc}
+.exam .xo .rd{flex:none;width:16px;height:16px;border:2px solid #1c4f8f;border-radius:50%;margin-top:2px;position:relative}
+.exam .xo button.sel{background:#e3eefb;border-color:#2d6bb3}
+.exam .xo button.sel .rd:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#1c4f8f}
+.exam .xo .lt{font-weight:700;color:#1c4f8f;min-width:16px}
+.exam .xf{background:linear-gradient(#2d6bb3,#1c4f8f);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap}
+.exam .xf button,.exam .xbtn{background:#f4f7fb;color:#1c3f6e;border:1px solid #0f3767;border-radius:3px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.exam .xf button:hover{background:#fff}
+.exam .xf button:disabled{opacity:.45;cursor:default}
+.exam .xbtn.pri{background:#1c4f8f;color:#fff}
+.exam .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:12px 0}
+.exam .grid button{padding:8px 0;border:1px solid #9fb6d3;background:#fff;border-radius:3px;font:inherit;font-weight:700;cursor:pointer;position:relative}
+.exam .grid button.an{background:#dfe9f6}
+.exam .grid button.mk:after{content:"\2691";position:absolute;top:-2px;right:2px;font-size:11px;color:#c0392b}
+.exam .grid button.cur{outline:2px solid #1c4f8f}
+.exam .legend{font-size:12.5px;color:#444}
+.exam .rv{border-top:1px solid #dfe9f6;padding:14px 0}
+.exam .rv .ok{color:#1e7a46;font-weight:700}.exam .rv .no{color:#b3261e;font-weight:700}.exam .rv .un{color:#666;font-weight:700}
+.exam .big{font-size:30px;font-weight:700;color:#1c4f8f;margin:4px 0}
+.exam .ansbox{background:#eef4fb;border:1px solid #c9d6e6;border-radius:4px;padding:10px 12px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -183,7 +217,7 @@ const CHAPTERS=[
 ];
 const IMG_QZ="img/";
 const qz=id=>IMG_QZ+id+EXT(id);
-const QUIZZES={la:{intro:"Test yourself on the long-axis exam, in the same order you scan. Multiple-choice questions are scored. For the label-the-image questions, name the structures yourself, then press Show answer.",items:[
+const QUIZZES={la:{exam:true,intro:"Test yourself on the long-axis exam, in the same order you scan. Multiple-choice questions are scored. For the label-the-image questions, name the structures yourself, then press Show answer.",items:[
  {k:"t",t:"Patient and transducer position",x:"Left lateral decubitus, transducer in the 2nd to 4th left intercostal space with the indicator toward the right shoulder.",img:qz("d0040e67-5c95-4308-b5be-fb369fc79817")},
  {k:"t",t:"Section 2: PLAX 2D imaging",x:""},
  {k:"r",q:"Name structures 1, 5, 8 and 9.",v:"Y-jdXsS4Fes",ans:"Check your answers against the labeled clip.",ev:"O-XJMF_wSqM"},
@@ -289,14 +323,73 @@ function answer(key,qEl,choice,silent){
 function updScore(key){const a=state.quiz[key]||{},Q=QUIZZES[key];let r=0,t=0;Q.items.forEach((it,i)=>{if(it.k!=="q")return;t++;if(a[i]===it.a)r++;});const el=$("#sc");if(el)el.textContent="Score: "+r+" / "+t+"  ("+Object.keys(a).length+" answered)";
  if(Object.keys(a).length===t){state.done[key]=true;save();updProg();}}
 
+
+/* ---- Board-exam style engine ---- */
+const SEC_PER_Q=90;
+function exPages(key){const Q=QUIZZES[key];let sec="";const P=[];Q.items.forEach((it,idx)=>{if(it.k==="t"){sec=it.t.replace(/^Section \d+:\s*/,"");if(it.x&&!it.img)P.push({idx,note:true,sec});return;}P.push({idx,sec});});return P.filter(p=>!p.note);}
+function exState(key){state.exam=state.exam||{};return state.exam[key]=state.exam[key]||{started:false,cur:0,ans:{},mk:{},left:null,done:false,show:{},view:"q"};}
+let exTimer=null;
+function exStop(){if(exTimer){clearInterval(exTimer);exTimer=null;}}
+function fmtT(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?String(h).padStart(2,"0")+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0");}
+function examHtml(key){
+ const Q=QUIZZES[key],P=exPages(key),S=exState(key),N=P.length,scored=P.filter(p=>Q.items[p.idx].k==="q").length,total=N*SEC_PER_Q;
+ const head=(mid)=>'<div class="xh"><b>Mastering the Long Axis &middot; Practice Exam</b><span>'+mid+'</span><span class="tm'+(S.left!==null&&S.left<120&&!S.done?" low":"")+'" id="xTm">Time Remaining '+fmtT(S.left===null?total:S.left)+"</span></div>";
+ if(!S.started){
+  return '<div class="exam">'+head("")+'<div class="xb"><div class="sec">Instructions</div><p class="stem">This practice exam is styled after the computer-based NBE Critical Care Echocardiography exam (CCEeXAM). It is not affiliated with or endorsed by the NBE.</p><ul><li>'+N+" questions ("+scored+" scored, "+(N-scored)+" label-the-image)</li><li>Time allowed: "+fmtT(total)+" ("+(SEC_PER_Q/60)+" minutes per question). The clock keeps running until you end the exam.</li><li>One question per screen. Use Previous and Next, or Review to jump to any question.</li><li>Use Mark to flag a question to come back to.</li><li>Answers and explanations are shown after you end the exam.</li></ul><button class=\"xbtn pri\" type=\"button\" data-x=\"start\">Begin exam</button></div></div>";
+ }
+ if(S.done) return '<div class="exam">'+head("Results")+'<div class="xb">'+resultsHtml(key)+"</div></div>";
+ if(S.view==="grid"){
+  let g='<div class="grid">'+P.map((p,i)=>'<button type="button" data-x="go" data-i="'+i+'" class="'+(S.ans[p.idx]!==undefined||S.show[p.idx]?"an ":"")+(S.mk[p.idx]?"mk ":"")+(i===S.cur?"cur":"")+'">'+(i+1)+"</button>").join("")+"</div>";
+  const un=P.filter(p=>Q.items[p.idx].k==="q"&&S.ans[p.idx]===undefined).length,mk=P.filter(p=>S.mk[p.idx]).length;
+  return '<div class="exam">'+head("Review")+'<div class="xt"><span>'+un+" unanswered &middot; "+mk+' marked</span></div><div class="xb"><p class="legend">Shaded = answered &middot; &#9873; = marked. Select a number to go to that question.</p>'+g+'</div><div class="xf"><button type="button" data-x="back">Return to question</button><button type="button" data-x="end">End exam</button></div></div>';
+ }
+ if(S.view==="confirm"){
+  const un=P.filter(p=>Q.items[p.idx].k==="q"&&S.ans[p.idx]===undefined).length;
+  return '<div class="exam">'+head("End exam")+'<div class="xb"><p class="stem">Are you sure you want to end the exam?</p>'+(un?"<p>You have <b>"+un+"</b> unanswered question"+(un>1?"s":"")+".</p>":"")+'<p>After you end the exam you will see your score and the answers.</p></div><div class="xf"><button type="button" data-x="back">No, return to exam</button><button type="button" data-x="finish">Yes, end exam</button></div></div>';
+ }
+ const pg=P[S.cur],it=Q.items[pg.idx];
+ let b='<div class="sec">'+esc(pg.sec||"")+(it.k==="r"?" &middot; label the image (unscored)":"")+'</div><p class="stem">'+esc(it.q)+"</p>"+((it.v||it.img)?'<div class="media">'+(it.v?yt(it.v,"Question clip"):"")+(it.img?img(it.img,"Question image"):"")+"</div>":"");
+ if(it.k==="q") b+='<div class="xo">'+it.o.map((o,i)=>'<button type="button" data-x="pick" data-o="'+i+'" class="'+(S.ans[pg.idx]===i?"sel":"")+'"><span class="rd"></span><span class="lt">'+"ABCDE"[i]+".</span><span>"+esc(o)+"</span></button>").join("")+"</div>";
+ else b+=(S.show[pg.idx]?'<div class="ansbox">'+fmt(it.ans)+((it.ev||it.eimg)?'<div class="media">'+(it.ev?yt(it.ev,"Answer clip"):"")+(it.eimg?img(it.eimg,"Answer image"):"")+(it.eimg2?img(it.eimg2,"Answer image"):"")+"</div>":"")+"</div>":'<p><button class="xbtn" type="button" data-x="show">Show answer</button></p>');
+ return '<div class="exam">'+head("Question "+(S.cur+1)+" of "+N)+'<div class="xt"><label><input type="checkbox" data-x="mark"'+(S.mk[pg.idx]?" checked":"")+'> Mark for review</label><span>'+(it.k==="q"?(S.ans[pg.idx]!==undefined?"Answered":"Not answered"):"Unscored")+'</span></div><div class="xb">'+b+'</div><div class="xf"><button type="button" data-x="prev"'+(S.cur===0?" disabled":"")+'>&laquo; Previous</button><button type="button" data-x="grid">Review</button><button type="button" data-x="next"'+(S.cur===N-1?" disabled":"")+'>Next &raquo;</button><button type="button" data-x="end">End exam</button></div></div>';
+}
+function resultsHtml(key){
+ const Q=QUIZZES[key],P=exPages(key),S=exState(key);let r=0,t=0;
+ P.forEach(p=>{const it=Q.items[p.idx];if(it.k!=="q")return;t++;if(S.ans[p.idx]===it.a)r++;});
+ const used=P.length*SEC_PER_Q-(S.left||0);
+ let h='<div class="sec">Your score</div><div class="big">'+r+" / "+t+" ("+Math.round(100*r/Math.max(t,1))+'%)</div><p>Time used: '+fmtT(used)+'</p><p><button class="xbtn" type="button" data-x="retake">Retake exam</button></p>';
+ P.forEach((p,i)=>{const it=Q.items[p.idx];if(it.k!=="q")return;const a=S.ans[p.idx],ok=a===it.a;
+  h+='<div class="rv"><div class="sec">Question '+(i+1)+(p.sec?" &middot; "+esc(p.sec):"")+'</div><p class="stem">'+esc(it.q)+'</p><p><span class="'+(a===undefined?"un":ok?"ok":"no")+'">'+(a===undefined?"Not answered":ok?"Correct":"Incorrect")+"</span>"+(a!==undefined&&!ok?" &middot; Your answer: "+"ABCDE"[a]+". "+esc(it.o[a]):"")+"<br><b>Correct answer: "+"ABCDE"[it.a]+". "+esc(it.o[it.a])+"</b></p>"+fmt(it.e)+((it.ev||it.eimg)?'<div class="media">'+(it.ev?yt(it.ev,"Answer clip"):"")+(it.eimg?img(it.eimg,"Answer image"):"")+"</div>":"")+linksHtml(it.links)+"</div>";});
+ return h;
+}
+function exRender(key){const v=$("#exam");if(v){v.innerHTML=examHtml(key);sendHeight();}}
+function exTick(key){exStop();const S=exState(key);if(!S.started||S.done)return;exTimer=setInterval(()=>{if(CHAPTERS[cur].quiz!==key){exStop();return;}S.left=Math.max(0,(S.left===null?exPages(key).length*SEC_PER_Q:S.left)-1);if(S.left%5===0)save();const el=$("#xTm");if(el){el.textContent="Time Remaining "+fmtT(S.left);el.classList.toggle("low",S.left<120);}if(S.left<=0){S.done=true;state.done[key]=true;save();updProg();exStop();exRender(key);}},1000);}
+function exClick(key,el){
+ const S=exState(key),P=exPages(key),act=el.dataset.x;
+ if(act==="start"){S.started=true;S.left=P.length*SEC_PER_Q;S.cur=0;S.view="q";}
+ else if(act==="pick"){S.ans[P[S.cur].idx]=+el.dataset.o;}
+ else if(act==="mark"){S.mk[P[S.cur].idx]=el.checked;save();return;}
+ else if(act==="show"){S.show[P[S.cur].idx]=true;}
+ else if(act==="prev"){S.cur=Math.max(0,S.cur-1);}
+ else if(act==="next"){S.cur=Math.min(P.length-1,S.cur+1);}
+ else if(act==="grid"){S.view="grid";}
+ else if(act==="go"){S.cur=+el.dataset.i;S.view="q";}
+ else if(act==="back"){S.view="q";}
+ else if(act==="end"){S.view="confirm";}
+ else if(act==="finish"){S.done=true;S.view="q";state.done[key]=true;updProg();exStop();}
+ else if(act==="retake"){state.exam[key]=null;delete state.done[key];updProg();save();exRender(key);return;}
+ save();exRender(key);
+ if(act==="start")exTick(key);
+ if(["prev","next","go","start"].includes(act)){try{$("#exam").scrollIntoView({block:"start"});parent.postMessage({f3ScrollTop:true},"*");}catch(e){}}
+}
 let cur=0;
 function show(i,scroll){
  cur=i; const ch=CHAPTERS[i];
  let h='<div class="chap-h"><div><h2>'+(i>0&&!ch.quiz?"Step "+i+": ":"")+esc(ch.title)+"</h2><p>"+esc(ch.sub)+"</p></div></div>";
- h+= ch.quiz?quizHtml(ch.quiz):ch.cards.map(card).join("");
+ h+= ch.quiz?(QUIZZES[ch.quiz].exam?'<div id="exam">'+examHtml(ch.quiz)+"</div>":quizHtml(ch.quiz)):ch.cards.map(card).join("");
  h+='<div class="foot">'+(i>0?'<button class="btn ghost" type="button" data-nav="'+(i-1)+'">&larr; '+(i-1>0?"Step "+(i-1)+": ":"")+esc(CHAPTERS[i-1].title)+"</button>":"<span></span>")+(ch.quiz?"":'<button class="btn" type="button" data-done="'+ch.id+'">'+(state.done[ch.id]?"Completed \u2713":"Mark chapter complete")+"</button>")+(i<CHAPTERS.length-1?'<button class="btn ghost" type="button" data-nav="'+(i+1)+'">'+(CHAPTERS[i+1].quiz?"":"Step "+(i+1)+": ")+esc(CHAPTERS[i+1].title)+" &rarr;</button>":"<span></span>")+"</div>";
  $("#view").innerHTML=h;
- if(ch.quiz){const a=state.quiz[ch.quiz]||{};Object.keys(a).forEach(k=>{const q=$('[data-q="'+k+'"]');if(q)answer(ch.quiz,q,a[k],true);});updScore(ch.quiz);}
+ exStop(); if(ch.quiz&&QUIZZES[ch.quiz].exam){exTick(ch.quiz);} else if(ch.quiz){const a=state.quiz[ch.quiz]||{};Object.keys(a).forEach(k=>{const q=$('[data-q="'+k+'"]');if(q)answer(ch.quiz,q,a[k],true);});updScore(ch.quiz);}
  if($("#rV")){["rV","rR"].forEach(x=>$("#"+x).addEventListener("input",runRvsp));runRvsp();}
  if($("#cD")){["cD","cV","cH"].forEach(x=>$("#"+x).addEventListener("input",runCalc));runCalc();}
  document.querySelectorAll("nav button").forEach((b,j)=>b.classList.toggle("on",j===i));
@@ -324,9 +417,11 @@ function build(){
  dl.innerHTML='<span class="n">\u2193</span><span>Download the one-page card (PDF)</span>'; nav.appendChild(dl);
  const dl2=dl.cloneNode(true); dl2.classList.add("dl-m"); sel.insertAdjacentElement("afterend",dl2);
  sel.onchange=()=>show(+sel.value,true);
- document.addEventListener("click",e=>{
+ document.addEventListener("change",e=>{const xx=e.target.closest('input[data-x="mark"]');if(xx)exClick(CHAPTERS[cur].quiz,xx);});
+document.addEventListener("click",e=>{
   const y=e.target.closest(".yt");
   if(y&&!y.querySelector("iframe")){y.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+y.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube video"></iframe>';return;}
+  const xx=e.target.closest("[data-x]"); if(xx&&xx.tagName!=="INPUT"&&!xx.disabled){exClick(CHAPTERS[cur].quiz,xx);return;}
   const o=e.target.closest(".opt"); if(o&&!o.disabled){answer(CHAPTERS[cur].quiz,o.closest(".q"),+o.dataset.o);return;}
   const nv=e.target.closest("[data-nav]"); if(nv){show(+nv.dataset.nav,true);return;}
   const g=e.target.closest("[data-go]"); if(g){e.preventDefault();show(CHAPTERS.findIndex(c=>c.id===g.dataset.go),true);return;}
