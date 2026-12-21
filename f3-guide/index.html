@@ -44,7 +44,11 @@ main{min-width:0}
 .yt .lbl{position:absolute;left:14px;bottom:10px;color:#fff;font-size:13px;z-index:1}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 figure{margin:0;max-width:760px}
-figure img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#000}
+figure img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#000}
+.iw{position:relative}
+.mask{position:absolute;left:0;bottom:0;width:14%;height:12%;background:#000;border-bottom-left-radius:10px}
+.cite{font-size:11.5px;line-height:1.4;color:var(--muted);margin-top:5px}
+figure.vid{max-width:760px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--accent2)}
@@ -154,7 +158,7 @@ const CHAPTERS=[
  {t:"Anatomy: PSAX pulmonic valve level",v:[["BPgQ1Z1htbo","PSAX pulmonic valve anatomy"]]}
 ]},
 {id:"apical",title:"Apical views",sub:"Apical 4, 5, 3 and 2 chamber views",cards:[
- {t:"Apical views",x:"The apical views are considered the most difficult; however, they provide a wealth of information, and with small adjustments these images can be obtained.\n\n- Apical 4 chamber\n- Apical 3 chamber\n- Apical 2 chamber"},
+ {t:"Apical views",x:"The apical views are considered the most difficult; however, they provide a wealth of information, and with small adjustments these images can be obtained.\n\n- Apical 4 chamber\n- Apical 5 chamber\n- Apical 3 chamber\n- Apical 2 chamber"},
  {t:"Apical 4 chamber",x:"Obtain this view with the patient turned to the left lateral decubitus position. Place the transducer at the point of maximal apical impulse. The notch of the transducer is up (towards the nipple) or down (towards the umbilicus) depending on whether the LV is displayed on the right or left side of the image. Place the LV on the right side of the screen, so the indicator faces up toward the nipple (standard cardiac format, non-Mayo). Direct the beam superiorly and medially toward the patient's right scapula.\n\nFlow of blood: parallel to the AV valves.\n\nWhat can be recorded from this view?\n\n- Doppler and color recording of the AV valves\n- Diastolic function calculations and measurements\n- LV and RV volumes and size\n- Biplane method of disks\n- MAPSE and TAPSE\n- Inferoseptal and anterolateral walls\n\nPlace color Doppler over the mitral and tricuspid valves to screen for valvular pathology.",v:[["XLSOEOIRYSQ","Apical 4 chamber"],["A0QL23jON5M","Apical 4 chamber, additional clip"]]},
  {t:"Apical 5 chamber",x:"Slight counterclockwise rotation of the transducer followed by superior tilting. Because the aortic valve is superior to the mitral valve, the aortic root and valve are imaged in addition to the four chambers.\n\nThe aortic root occupies the region where the crux of the heart was recorded in the standard apical 4 chamber view.\n\nFlow of blood: parallel to the aorta.\n\nWhat can be recorded from this view?\n\n- Aortic regurgitation\n- Velocity and VTI needed for SV and subsequent CO calculation",v:[["RqSOEQIDWWE","Apical 5 chamber"]]},
  {t:"Probe movement from apical 4 to apical 3",v:[["WwtNOJCAzpM","A4C to A3C"]]},
@@ -231,6 +235,21 @@ color:{intro:"Last week, we learned about pulsed wave (PW) and continuous wave (
 ]}
 };
 
+
+/* Areas covered on images that show the hospital name (x, y, w, h in % of the image) */
+const MASK={"4da49a64-ce58-48d8-8c18-45a5b7e25bc9":1,"722afc85-09e5-47c2-ab98-323bc2a9e3c4":1,"974fe841-c844-48b0-9873-062a84dd510a":1,"c57e5002-31d7-4b92-8a76-5cc67d53120f":1,"28ca3ffc-7e8f-4e75-8f2e-0e2bbd08258e":1};
+const PP_IMG="Image: Pulmonary POCUS";
+const LANG="Image: Lang RM, et al. Recommendations for cardiac chamber quantification by echocardiography in adults. J Am Soc Echocardiogr. 2015;28:1-39.";
+const RUDSKI="Image: Rudski LG, et al. Guidelines for the echocardiographic assessment of the right heart in adults. J Am Soc Echocardiogr. 2010;23:685-713.";
+const CITE_IMG={"3d31c215-a3cd-4da8-b5ee-7ebc43c8b601":LANG,"78d7a927-2924-4c3d-b4c0-d29fe8d48958":RUDSKI};
+/* images whose original source is still being confirmed: no citation line yet */
+const CITE_PENDING=["1b5ecffc","3e48c413","ed0db761","3f4be1a9","c60303e6","355a77c2","c77d5f94","82221abc","b5fe9884","6007ded1","d0ac0abd","a038685b","218878f1","537c1dca"];
+const CITE_VID={"OJB8ZNtVAvA":"Video: Paul Mayo, MD. Advanced Critical Care Echocardiography (YouTube)."};
+const SIM_VIDS=["PFA6Wcw8Gb4","GMFxnn5dRmU","6uT2JzneMus","R2Bb7BQ_680","gw-d_NX175Y","A0QL23jON5M","Bf40dmLdM3k"];
+function imgCite(src){const id=src.split("/").pop();if(CITE_IMG[id])return CITE_IMG[id];if(CITE_PENDING.some(p=>id.startsWith(p)))return "";return PP_IMG;}
+function vidCite(id){if(CITE_VID[id])return CITE_VID[id];if(SIM_VIDS.includes(id))return "Video: Pulmonary POCUS (echocardiography simulator recording)";return "Video: Pulmonary POCUS";}
+const citeHtml=t=>t?'<figcaption class="cite">'+esc(t)+"</figcaption>":"";
+
 /* ---------- rendering ---------- */
 const $=(sel,el=document)=>el.querySelector(sel);
 const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -245,8 +264,8 @@ function fmt(x){
   return tip?'<div class="tip"><b>Sonographer tips</b>'+html+"</div>":html;
  }).join("");
 }
-function yt(id,label){return '<button class="yt" type="button" data-yt="'+id+'" style="background-image:url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)" aria-label="Play video: '+esc(label||"clip")+'"><span class="play"></span><span class="lbl">'+esc(label||"")+'</span></button>';}
-function img(src,alt){return '<figure><img loading="lazy" src="'+src+'" alt="'+esc(alt||"Ultrasound image")+'" onerror="this.closest(\'figure\').style.display=\'none\'"></figure>';}
+function yt(id,label){return '<figure class="vid"><button class="yt" type="button" data-yt="'+id+'" style="background-image:url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)" aria-label="Play video: '+esc(label||"clip")+'"><span class="play"></span><span class="lbl">'+esc(label||"")+'</span></button>'+citeHtml(vidCite(id))+'</figure>';}
+function img(src,alt){const id=src.split("/").pop();return '<figure><div class="iw"><img loading="lazy" src="'+src+'" alt="'+esc(alt||"Ultrasound image")+'" onerror="this.closest(\'figure\').style.display=\'none\'">'+(MASK[id]?'<span class="mask"></span>':"")+'</div>'+citeHtml(imgCite(src))+'</figure>';}
 function linksHtml(ls){return ls?'<div class="links">'+ls.map(([t,h])=>'<a class="btn ghost" href="'+h+'"'+(h.startsWith("#")?' data-go="'+h.slice(1)+'"':' target="_blank" rel="noopener"')+'>'+esc(t)+"</a>").join("")+"</div>":"";}
 function card(cd){
  const media=[...(cd.v||[]).map(([id,l])=>yt(id,l)),...(cd.img||[]).map(u=>img(u,cd.t))].join("");
@@ -322,7 +341,6 @@ function build(){
   const g=e.target.closest("[data-go]"); if(g){e.preventDefault();show(CHAPTERS.findIndex(c=>c.id===g.dataset.go),true);return;}
   const d=e.target.closest("[data-done]"); if(d){const id=d.dataset.done;state.done[id]=!state.done[id];save();updProg();d.textContent=state.done[id]?"Completed \u2713":"Mark chapter complete";return;}
   const r=e.target.closest("[data-reset]"); if(r){const k=r.dataset.reset;delete state.quiz[k];delete state.done[k];save();updProg();show(cur,false);return;}
-  const im=e.target.closest("figure img"); if(im){window.open(im.src,"_blank","noopener");return;}
  });
  const start=Math.max(0,CHAPTERS.findIndex(c=>"#"+c.id===location.hash));
  updProg(); show(start,false);
