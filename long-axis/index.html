@@ -123,8 +123,9 @@ figure.vid{max-width:760px}
 </div>
 <div class="credit">Pulmonary POCUS &middot; Questions or a 1-on-1 POCUS session: <a href="mailto:pulmonarypocus@gmail.com">pulmonarypocus@gmail.com</a></div>
 <script>
-const IMG_MAIN="https://hive.forms.usercontent.microsoft/images/1113be34-aed1-4d00-ab4b-cdd02510be91/fdda7ec9-d95a-4c61-8b7c-8fc945a8b393/T4XEVDNBV5RC4A7SKO3WQZ54RX/";
-const m=id=>IMG_MAIN+id;
+const IMG_MAIN="img/";
+const JPG=new Set(["32f1afe8", "4da49a64", "722afc85", "06136e8d", "4f23502e"]);const EXT=id=>JPG.has(id.slice(0,8))?".jpg":".png";
+const m=id=>IMG_MAIN+id+EXT(id);
 const F3="https://www.pulmonarypocus.com/f3-study-guide";
 
 const CHAPTERS=[
@@ -180,8 +181,8 @@ const CHAPTERS=[
 ]},
 {id:"la",quiz:"la",title:"Mastering the Long Axis quiz",sub:"Check your knowledge of the 10-step exam"}
 ];
-const IMG_QZ="https://hive.forms.usercontent.microsoft/images/1113be34-aed1-4d00-ab4b-cdd02510be91/fdda7ec9-d95a-4c61-8b7c-8fc945a8b393/T76GXL514P2MYGZDKWWW6W5IMG/";
-const qz=id=>IMG_QZ+id;
+const IMG_QZ="img/";
+const qz=id=>IMG_QZ+id+EXT(id);
 const QUIZZES={la:{intro:"Test yourself on the long-axis exam, in the same order you scan. Multiple-choice questions are scored. For the label-the-image questions, name the structures yourself, then press Show answer.",items:[
  {k:"t",t:"Patient and transducer position",x:"Left lateral decubitus, transducer in the 2nd to 4th left intercostal space with the indicator toward the right shoulder.",img:qz("d0040e67-5c95-4308-b5be-fb369fc79817")},
  {k:"t",t:"Section 2: PLAX 2D imaging",x:""},
@@ -210,7 +211,7 @@ const QUIZZES={la:{intro:"Test yourself on the long-axis exam, in the same order
 ]}};
 
 /* Areas covered on images that show the hospital name (x, y, w, h in % of the image) */
-const MASK={"06136e8d-2c3e-4191-9e84-9ec12a96927a":1,"88e0a53b-2abf-40dc-a0e1-cc6fd24994d3":1,"4f23502e-134d-48c2-8fa6-8fefdbfced0f":1,"d28cae53-5b0b-42c4-a105-20b790c80260":1,"32f1afe8-e1af-4e20-8bb3-8664edefb83d":1,"4da49a64-ce58-48d8-8c18-45a5b7e25bc9":1,"722afc85-09e5-47c2-ab98-323bc2a9e3c4":1,"974fe841-c844-48b0-9873-062a84dd510a":1,"c57e5002-31d7-4b92-8a76-5cc67d53120f":1,"28ca3ffc-7e8f-4e75-8f2e-0e2bbd08258e":1};
+const MASK={} /* hospital labels are now blacked out in the image files themselves */;
 const PP_IMG="Image: Pulmonary POCUS";
 const LANG="Image: Lang RM, et al. Recommendations for cardiac chamber quantification by echocardiography in adults. J Am Soc Echocardiogr. 2015;28:1-39.";
 const RUDSKI="Image: Rudski LG, et al. Guidelines for the echocardiographic assessment of the right heart in adults. J Am Soc Echocardiogr. 2010;23:685-713.";
@@ -226,7 +227,7 @@ const CITE_IMG={"3d31c215-a3cd-4da8-b5ee-7ebc43c8b601":LANG,"78d7a927-2924-4c3d-
 const CITE_PENDING=["e0e5d24d"];
 const CITE_VID={"OJB8ZNtVAvA":"Video: Paul Mayo, MD. Advanced Critical Care Echocardiography (YouTube)."};
 const SIM_VIDS=["PFA6Wcw8Gb4","GMFxnn5dRmU","6uT2JzneMus","R2Bb7BQ_680","gw-d_NX175Y","A0QL23jON5M","Bf40dmLdM3k"];
-function imgCite(src){const id=src.split("/").pop();if(CITE_IMG[id])return CITE_IMG[id];if(CITE_PENDING.some(p=>id.startsWith(p)))return "";return PP_IMG;}
+function imgCite(src){const id=src.split("/").pop().replace(/\.(png|jpg)$/,"");if(CITE_IMG[id])return CITE_IMG[id];if(CITE_PENDING.some(p=>id.startsWith(p)))return "";return PP_IMG;}
 function vidCite(id){if(CITE_VID[id])return CITE_VID[id];if(SIM_VIDS.includes(id))return "Video: Pulmonary POCUS, recorded on the HeartWorks echocardiography simulator (Intelligent Ultrasound)";return "Video: Pulmonary POCUS";}
 const citeHtml=t=>t?'<figcaption class="cite">'+esc(t)+"</figcaption>":"";
 
@@ -247,7 +248,7 @@ function fmt(x){
  }).join("");
 }
 function yt(id,label){return '<figure class="vid"><button class="yt" type="button" data-yt="'+id+'" style="background-image:url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)" aria-label="Play video: '+esc(label||"clip")+'"><span class="play"></span><span class="lbl">'+esc(label||"")+'</span></button>'+citeHtml(vidCite(id))+'</figure>';}
-function img(src,alt){const id=src.split("/").pop();return '<figure><div class="iw"><img loading="lazy" src="'+src+'" alt="'+esc(alt||"Ultrasound image")+'" onerror="this.closest(\'figure\').style.display=\'none\'">'+(MASK[id]?'<span class="mask"></span>':"")+'</div>'+citeHtml(imgCite(src))+'</figure>';}
+function img(src,alt){const id=src.split("/").pop().replace(/\.(png|jpg)$/,"");return '<figure><div class="iw"><img loading="lazy" src="'+src+'" alt="'+esc(alt||"Ultrasound image")+'" onerror="this.closest(\'figure\').style.display=\'none\'">'+(MASK[id]?'<span class="mask"></span>':"")+'</div>'+citeHtml(imgCite(src))+'</figure>';}
 function linksHtml(ls){return ls?'<div class="links">'+ls.map(([t,h])=>'<a class="btn ghost" href="'+h+'"'+(h.startsWith("#")?' data-go="'+h.slice(1)+'"':' target="_blank" rel="noopener"')+'>'+esc(t)+"</a>").join("")+"</div>":"";}
 function card(cd){
  const media=[...(cd.v||[]).map(([id,l])=>yt(id,l)),...(cd.img||[]).map(u=>img(u,cd.t))].join("");
