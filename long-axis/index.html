@@ -21,6 +21,10 @@ html,body{margin:0;min-height:0;background:var(--bg);color:var(--ink);font:16px/
 nav{position:sticky;top:12px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
 nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:6px 10px 8px}
 nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+nav a.dl{display:flex;align-items:center;gap:10px;margin-top:8px;border-top:1px solid var(--line);padding:11px 10px 7px;color:var(--accent);font-weight:600;font-size:14px;text-decoration:none;border-radius:0 0 8px 8px}
+nav a.dl:hover{background:#fdecec}
+nav a.dl .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#fdecec;color:var(--accent)}
+a.dl-m{display:none}
 nav button:hover{background:var(--bg)}
 nav button.on{background:#f3e6e6;color:var(--accent);font-weight:600}
 nav .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--bg);color:var(--muted)}
@@ -91,6 +95,8 @@ figure.vid{max-width:760px}
  nav{display:none}
  .sel{display:block;width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:14px}
  .hero{padding:22px 16px}
+ a.dl-m{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--accent);font-weight:600;text-decoration:none}
+ a.dl-m .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fdecec}
  .hero .logo{position:static;width:110px;margin:0 0 12px}
  .hero h1,.hero .authors,.hero>p{padding-right:0}
  .hero h1{font-size:22px}
@@ -282,6 +288,10 @@ function build(){
   b.onclick=()=>show(i,true); nav.appendChild(b);
   const o=document.createElement("option"); o.value=i; o.textContent=(ch.quiz?"Quiz: ":(i===0?"":"Step "+i+": "))+ch.title; sel.appendChild(o);
  });
+ const PDF="Mastering-the-Long-Axis-Card.pdf";
+ const dl=document.createElement("a"); dl.className="dl"; dl.href=PDF; dl.download=PDF; dl.target="_blank"; dl.rel="noopener";
+ dl.innerHTML='<span class="n">\u2193</span><span>Download the one-page card (PDF)</span>'; nav.appendChild(dl);
+ const dl2=dl.cloneNode(true); dl2.classList.add("dl-m"); sel.insertAdjacentElement("afterend",dl2);
  sel.onchange=()=>show(+sel.value,true);
  document.addEventListener("click",e=>{
   const y=e.target.closest(".yt");
