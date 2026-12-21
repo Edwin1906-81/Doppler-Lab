@@ -37,6 +37,9 @@ main{min-width:0}
 .card p{margin:0 0 10px}
 .card ul,.card ol{margin:0 0 10px;padding-left:22px}
 .card li{margin:2px 0}
+ol.numlist{margin:6px 0;padding-left:32px}
+ol.numlist li{margin:3px 0;padding-left:4px}
+ol.numlist li::marker{color:var(--accent);font-weight:700}
 .tip{background:#fdecec;border-left:4px solid #c0392b;border-radius:6px;padding:10px 14px;margin:10px 0}
 .tip b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#a52a2a;margin-bottom:4px}
 .media{margin-top:12px;display:grid;gap:12px}
@@ -201,7 +204,9 @@ function fmt(x){
   let tip=false; if(block.startsWith("TIP:")){tip=true;block=block.slice(4);}
   const lines=block.split("\n");
   let html;
-  if(lines.every(l=>l.startsWith("- "))) html="<ul>"+lines.map(l=>"<li>"+esc(l.slice(2))+"</li>").join("")+"</ul>";
+  const NUM=/^- \d+\.\s+/;
+  if(lines.every(l=>NUM.test(l))) html="<ol class=\"numlist\">"+lines.map(l=>"<li>"+esc(l.replace(NUM,""))+"</li>").join("")+"</ol>";
+  else if(lines.every(l=>l.startsWith("- "))) html="<ul>"+lines.map(l=>"<li>"+esc(l.slice(2))+"</li>").join("")+"</ul>";
   else html=lines.map(l=>l.startsWith("- ")?"<ul><li>"+esc(l.slice(2))+"</li></ul>":"<p>"+esc(l)+"</p>").join("");
   return tip?'<div class="tip"><b>Sonographer tips</b>'+html+"</div>":html;
  }).join("");
