@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Care Ultrasound F3 Study Guide | Pulmonary POCUS</title>
+<style>
+:root{--ink:#1d1d1f;--muted:#5f6368;--line:#e3e3e6;--bg:#f6f6f7;--card:#fff;--accent:#8b1a1a;--accent2:#b8322f;--ok:#1e7a46;--okbg:#e8f5ee;--bad:#b3261e;--badbg:#fdecea;--dark:#2a292b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.hero{background:var(--dark);color:#fff;padding:28px 24px 22px}
+.hero h1{margin:0 0 6px;font-size:28px;letter-spacing:.2px}
+.hero p{margin:0;color:#d6d6d8;max-width:820px}
+.prog{margin-top:16px;display:flex;align-items:center;gap:12px;font-size:14px;color:#d6d6d8}
+.bar{flex:0 1 320px;height:8px;background:#4a494c;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#e05b52;transition:width .3s}
+.wrap{display:grid;grid-template-columns:270px 1fr;gap:24px;max-width:1240px;margin:0 auto;padding:24px}
+nav{position:sticky;top:12px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:6px 10px 8px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+nav button:hover{background:var(--bg)}
+nav button.on{background:#f3e6e6;color:var(--accent);font-weight:600}
+nav .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--bg);color:var(--muted)}
+nav button.on .n{background:var(--accent);color:#fff}
+nav button.done .n{background:var(--ok);color:#fff}
+nav .tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--accent2)}
+.sel{display:none}
+main{min-width:0}
+.chap-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px}
+.chap-h h2{margin:0;font-size:26px}
+.chap-h p{margin:4px 0 0;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 16px}
+.card h3{margin:0 0 10px;font-size:19px}
+.card p{margin:0 0 10px}
+.card ul,.card ol{margin:0 0 10px;padding-left:22px}
+.card li{margin:2px 0}
+.tip{background:#fff8e6;border-left:4px solid #e2a400;border-radius:6px;padding:10px 14px;margin:10px 0}
+.tip b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#8a6500;margin-bottom:4px}
+.media{margin-top:12px;display:grid;gap:12px}
+.yt{position:relative;width:100%;max-width:760px;aspect-ratio:16/9;background:#000 center/cover no-repeat;border-radius:10px;overflow:hidden;cursor:pointer;border:0;padding:0}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+.yt .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#d0021b;border-radius:12px;z-index:1}
+.yt .play::before{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
+.yt .lbl{position:absolute;left:14px;bottom:10px;color:#fff;font-size:13px;z-index:1}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+figure{margin:0;max-width:760px}
+figure img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#000}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:#f3e6e6}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 30px}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px;background:#fff}
+.q .qn{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin-bottom:4px}
+.q h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:700;font-size:13px}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .l{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;color:inherit;opacity:1}
+.fb{display:none;margin-top:12px;border-radius:10px;padding:12px 14px}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);border:1px solid #b7dfc7}
+.fb.no{background:var(--badbg);border:1px solid #f2c2bd}
+.fb strong{display:block;margin-bottom:4px}
+.score{position:sticky;top:0;z-index:2;background:var(--dark);color:#fff;border-radius:10px;padding:10px 16px;margin:0 0 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.score .btn{padding:6px 12px;font-size:13px}
+.teach{border-left:4px solid var(--accent);}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+.lightbox.show{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+.credit{color:var(--muted);font-size:13px;text-align:center;padding:10px 24px 30px}
+@media (max-width:860px){
+ .wrap{grid-template-columns:1fr;padding:14px}
+ nav{display:none}
+ .sel{display:block;width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:14px}
+ .hero{padding:22px 16px}
+ .hero h1{font-size:22px}
+ .card{padding:16px}
+ .chap-h h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <h1>Critical Care Ultrasound F3 Study Guide</h1>
+ <p>Advanced Critical Care Echocardiography (ACCE): every view, measurement and Doppler skill you need, with clips, images and self-check quizzes.</p>
+ <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 of 0 chapters complete</span></div>
+</header>
+<div class="wrap">
+ <nav id="nav"><h2>Chapters</h2></nav>
+ <main>
+  <select class="sel" id="sel" aria-label="Choose a chapter"></select>
+  <div id="view"></div>
+ </main>
+</div>
+<div class="credit">Pulmonary POCUS &middot; Questions or a 1-on-1 POCUS session: <a href="mailto:pulmonarypocus@gmail.com">pulmonarypocus@gmail.com</a></div>
+<script>
+const IMG_MAIN="https://hive.forms.usercontent.microsoft/images/1113be34-aed1-4d00-ab4b-cdd02510be91/fdda7ec9-d95a-4c61-8b7c-8fc945a8b393/T3QQ0UY6PNA2C4PBH6IBHTF1N9/";
+const IMG_SPEC="https://hive.forms.usercontent.microsoft/images/1113be34-aed1-4d00-ab4b-cdd02510be91/fdda7ec9-d95a-4c61-8b7c-8fc945a8b393/T0FYCVBZOVBGNSWWZNMQQE3VG1/";
+const IMG_COLOR="https://hive.forms.usercontent.microsoft/images/1113be34-aed1-4d00-ab4b-cdd02510be91/fdda7ec9-d95a-4c61-8b7c-8fc945a8b393/TDMDBSHW21EVA3SPE93PKD4QCW/";
+const m=id=>IMG_MAIN+id, s=id=>IMG_SPEC+id, c=id=>IMG_COLOR+id;
+
+/* Text format: blank line = new paragraph; lines starting "- " = bullet list; "TIP:" paragraph = sonographer tip box */
+const CHAPTERS=[
+{id:"start",title:"Start here",sub:"What the ACCE exam covers and how to use this guide",cards:[
+ {t:"Advanced Critical Care Echocardiography Exam",x:"The transition from the Basic Cardiac POCUS examination to the Advanced Critical Care Echocardiography (ACCE) examination requires the physician sonographer to understand and apply pulsed wave, continuous wave, tissue, and color Doppler (spectral Doppler). Start with the two Doppler quizzes and the tissue Doppler video below.",
+  links:[["Spectral Doppler quiz","#spectral"],["Color Doppler quiz","#color"]],v:[["3SVOJrbTFH4","Tissue Doppler"]]},
+ {t:"What is on my exam?",x:"The ACCE examination mirrors the basic TTE examination by adding the RV inflow/outflow views, apical 2, 3 and 5 chamber views, and the calculation of RVSP, SV, CO as well as the 17 LV segments, and mitral inflow patterns."},
+ {t:"What is a passing score?",x:"70%"},
+ {t:"How should I use this guide?",x:"Use this guide in conjunction with the F3 study guide. Both will help you obtain common critical care POCUS views.\n\nI strongly recommend watching the entire Advanced Critical Care Echocardiography video produced by Paul Mayo. It highlights all the cardiac views and demonstrates how color Doppler should be used to screen for valvular pathology.\n\nReview the DVT exam from the Fellow's lecture series; watching this video until minute 22 should be sufficient.\n\nDo not hesitate to email me with any questions or to schedule a 1-on-1 POCUS session.",
+  v:[["OJB8ZNtVAvA","Advanced Critical Care Echocardiography (Paul Mayo)"],["WaaB-AIgbDA","DVT exam (watch to minute 22)"]]}
+]},
+{id:"plax",title:"Parasternal long axis",sub:"Effusions, mitral and aortic valves, EPSS and LVOT diameter",cards:[
+ {t:"Parasternal long axis (PLAX), depth 16-19 cm",x:"Start all exams in the parasternal long axis view at 16-19 cm.",v:[["EiHQq7hD3nU","PLAX at 16-19 cm"]]},
+ {t:"PLAX 16-19 cm: find the descending aorta",x:"At this depth you should look for the descending aorta (DA).\n\n- Fluid above the DA is pericardial fluid (posterior LV wall pericardial effusion)\n- Fluid below the DA is a left pleural effusion",img:[m("2708af1c-4976-4c2a-8174-c61186c9bbcc")]},
+ {t:"Mitral and aortic valve",x:"Once you have looked for pericardial and pleural effusions, your exam of the cardiac structures should begin.\n\nPLAX with an evaluation of the mitral and aortic valves with color Doppler. This evaluation is meant to screen for significant valvulopathies such as mitral valve regurgitation/stenosis and aortic valve regurgitation/stenosis.\n\nTIP:- The color map should be adjusted to at least 70 cm/s\n- Mitral valve assessment: place the color box over the MV and the first half of the LA\n- Aortic valve assessment: place the color box over the LVOT and aortic valve\n- Note the direction of color flow\n\nThe clip shows mitral regurgitation (MR).",v:[["LbSUzFN6DPk","Mitral regurgitation, PLAX color"]]},
+ {t:"Aortic and mitral valve regurgitation",x:"This clip shows mitral and aortic valve regurgitation.",v:[["3uZNkQ_r8Ag","AR and MR"]]},
+ {t:"AR zoomed",x:"When AR or MR is discovered, always zoom in on the valve to look for vegetations.",v:[["ZsuD0bh3kU0","AR zoomed"]]},
+ {t:"EPSS (E-point septal separation)",x:"The clip shows the measurement of EPSS using the Sonosite PX.\n\nDuring early diastole, the mitral valve opens maximally, and passive filling of the LV occurs. In a normal, healthy heart, the tip of the anterior mitral valve leaflet nearly or completely meets the interventricular septum.\n\nA simple definition of EPSS is the distance between the anterior leaflet of the mitral valve and the interventricular septum.\n\n- Normal EPSS is 0 to 7 mm\n- EPSS of >7-10 mm is correlated with an abnormal EF\n- EPSS of >18 mm suggests a severely abnormal EF (30%)\n\nEPSS is an M-mode measurement, which means the true EF cannot be calculated using this method. However, EPSS helps you screen for reductions in EF.\n\nNote: EPSS is invalid in patients with a prosthetic mitral valve and mitral valve stenosis. You will not make the mistake of using EPSS in mitral disease if you perform the exam in the order outlined here.",v:[["0ulykJpNaNE","Measuring EPSS"]]},
+ {t:"EPSS: understanding the points",x:"- E point: during early diastole, the leaflets separate widely; the maximum early diastolic motion of the anterior leaflet is the E point. Typically, only a small distance is present between the E point and the maximal posterior motion of the ventricular septum (E-point septal separation). In the absence of mitral stenosis, an increased EPSS indicates LV dilation, systolic dysfunction, or aortic regurgitation.\n- F point: onset of diastasis, slow flow\n- A point: atrial contraction; the leaflets move towards each other in mid-diastole (diastasis) and then separate again with atrial systole, resulting in the late diastolic peak (atrial kick)\n- C point: the anterior and posterior leaflets of the mitral valve come together during systole\n- D point: mitral valve opening at the beginning of diastole",img:[m("1b5ecffc-4eb9-4537-848e-013b7d38208a")]},
+ {t:"LVOT diameter (LVOT-D) measurement",x:"The measurement is taken from the endothelial borders at mid-systole just proximal to the insertion of the aortic leaflets.\n\nTIP:- Remember to zoom in\n- Normal LVOT diameter = 2.0-2.2 cm\n\nThis measurement should be taken during all ACCE examinations. The LVOT diameter is required to perform the stroke volume calculation.",v:[["l6FoxEPc0mY","LVOT diameter"]]},
+ {t:"LVOT zoomed",x:"Stroke volume = LVOT VTI (more on this later) x the cross-sectional area of the LVOT.\n\n(LVOT VTI x LVOT CSA) = SV\n\nWe need the area, which equals \u03c0r\u00b2, where r = radius = diameter divided by 2. The LVOT cross-sectional area = \u03c0r\u00b2.",img:[m("4da49a64-ce58-48d8-8c18-45a5b7e25bc9")]}
+]},
+{id:"rv",title:"RV inflow and outflow",sub:"Tricuspid valve, RVOT, pulmonary valve, acceleration time",cards:[
+ {t:"Right ventricular inflow (RV inflow)",x:"This is the first view that is not seen in the basic cardiac POCUS examination. The RV inflow view is obtained with the transducer at the same intercostal space as the PLAX view."},
+ {t:"RV inflow probe movements",x:"TIP:The transducer is tilted inferiorly medially (the tail towards the patient's left shoulder). This provides a view of the right atrium and right ventricle: the tricuspid valve (anterior and septal leaflets) and the coronary sinus.",v:[["edXNTmsfMig","RV inflow probe movement"]]},
+ {t:"RV inflow color Doppler",x:"The clip shows tricuspid valve regurgitation.\n\nColor Doppler should be placed over the tricuspid valve to evaluate for tricuspid regurgitation. TR max velocity can be obtained from this view and incorporated into the equation for right ventricular systolic pressure. A rapid swirl can also be performed here to confirm central line placement.",v:[["5ulZEayE0ko","Tricuspid regurgitation"]]},
+ {t:"RV outflow",x:"The next view is the RV outflow view. The right ventricular outflow tract can be visualized along with the pulmonary valve.",v:[["EkgskiWSETc","RV outflow view"]]},
+ {t:"RV outflow probe movement",x:"TIP:This view is made from the parasternal long axis by tilting the transducer tail towards the patient's right hip, the opposite of the RV inflow view.",v:[["wTAR3F3jK9M","RV outflow probe movement"]]},
+ {t:"RV outflow anatomy",img:[m("3e48c413-e7ef-4224-b533-8dadb097a532")]},
+ {t:"RV outflow structures",x:"The RV outflow view visualizes the PV and outflow of the right ventricle. Structures seen include the RVOT, two leaflets of the PV, the main pulmonary artery (PA), and in some instances, the bifurcation of the PA.",v:[["PFA6Wcw8Gb4","RV outflow structures"]]},
+ {t:"RVOT color flow",x:"Color flow Doppler is placed within the right ventricular outflow tract. Notice the blue color assigned to the blood flow from the RV to the main pulmonary artery.\n\n- The color scale should be > 60 cm/s\n- RVOT diameter and velocity time integral can be measured from here",v:[["g-ZFZMSnNJY","RVOT color flow"]]},
+ {t:"Pulmonary artery acceleration time and RVOT VTI",x:"PW Doppler recording across the pulmonary valve allows measurement of the pulmonary acceleration time, which is normally about 130 ms and shortens in proportion to pulmonary artery pressure.\n\n- Normal: 120-140 ms\n- Borderline: 100 ms\n- Usually pulmonary hypertension: < 80-90 ms\n- Severe pulmonary hypertension: < 60 ms\n\nTIP:The PW Doppler sample volume is placed in the center of the RVOT just proximal to the pulmonic valve. The opening click serves as a highly reproducible signal for the onset of flow, and the time from valve opening to peak systolic velocity is measured.\n\nRVOT VTI: the RVOT spectral profile has a more rounded contour than the LVOT, reflecting the lower downstream pulmonary vascular resistance compared with the systemic vascular resistance faced by the LV.\n\nTIP:Place the PW Doppler sample volume just proximal to the pulmonary valve. The RV outflow view can be obtained from either the parasternal short axis or the subcostal view at the aortic valve level. Then align the Doppler beam with the RVOT.\n\nThe maximum velocity in the RVOT is typically 0.8 to 1.0 m/s.",img:[m("722afc85-09e5-47c2-ab98-323bc2a9e3c4")]}
+]},
+{id:"psax",title:"Parasternal short axis",sub:"The 17-segment LV model, papillary muscles, aortic and pulmonic levels",cards:[
+ {t:"Parasternal short axis",x:"From the PLAX, rotate the transducer clockwise so the plane of the ultrasound beam is perpendicular to the plane of the long axis. The indicator moves from the patient's right shoulder to the left shoulder.\n\n- Rotate the transducer 90 degrees toward the left shoulder",v:[["atHLvolgvz0","PLAX to PSAX"]]},
+ {t:"17-segment LV model",x:"The segments are named and localized with reference to both the long axis of the ventricle and the 360\u00b0 circumferential locations on the short-axis views. Basal, mid-cavity, and apical define the location along the long axis of the ventricle from the apex to the base.\n\nCircumferentially, the basal and mid-cavity slices are divided into 6 segments of 60\u00b0 each.\n\nThe apex is small and has only 4 segments of 90\u00b0 each. Finally, the 17th segment is the apical cap: the true muscle at the extreme tip of the ventricle where there is no longer a cavity present."},
+ {t:"Probe movement from base to mid to apex",v:[["wTAR3F3jK9M","Base to apex sweep"]]},
+ {t:"PSAX basal (mitral valve level)",x:"This shows the left ventricle at the level of the mitral valve leaflets. From here, the mitral valve should be evaluated, and in some cases, planimetry can be performed.\n\nEvaluate segmental wall motion in these six segments:\n\n- 1. Basal anterior (A)\n- 2. Basal anteroseptal (AS)\n- 3. Basal inferoseptal (IS)\n- 4. Basal inferior (I)\n- 5. Basal inferolateral (IL)\n- 6. Basal anterolateral (AL)",v:[["GMFxnn5dRmU","PSAX basal"]]},
+ {t:"PSAX papillary muscle level",x:"Tilt the transducer inferiorly to evaluate the papillary muscle (mid-ventricular) view. The anterolateral and posteromedial papillary muscles should be evaluated. Evaluate the interventricular septum in systole and diastole for flattening, which suggests pressure or volume overload depending on when in the cardiac cycle the flattening occurs.\n\nEvaluate segmental wall motion in these six segments:\n\n- 7. Mid anterior (A)\n- 8. Mid anteroseptal (AS)\n- 9. Mid inferoseptal (IS)\n- 10. Mid inferior (I)\n- 11. Mid inferolateral (IL)\n- 12. Mid anterolateral (AL)",v:[["6uT2JzneMus","PSAX papillary level"]]},
+ {t:"Papillary muscles",v:[["R2Bb7BQ_680","Papillary muscles"]]},
+ {t:"PSAX apical level",x:"Tilt the probe further and evaluate the apical portion of the left ventricle. Again, evaluate segmental wall motion. There are four segments:\n\n- 13. Apical anterior (A)\n- 14. Apical septal (S)\n- 15. Apical inferior (I)\n- 16. Apical lateral (L)\n\nThe 17th segment is the apical cap, which is not pictured.",v:[["gw-d_NX175Y","PSAX apical level"]]},
+ {t:"17-segment model of the LV and coronary territories",x:"Understanding this model is essential to identifying wall motion abnormalities and understanding which coronary artery distribution is affected.\n\n- LAD (left anterior descending artery): purple\n- LCx (left circumflex): green\n- RCA (right coronary artery): orange\n\nWe will discuss this in detail in future quizzes and clips.",img:[m("ed0db761-81d5-4ee8-8c79-c4aa4a410562")]},
+ {t:"PSAX base (aortic valve level)",x:"Tilt the probe superiorly to the base of the heart. At this level the aorta appears as a circle in the middle of the screen. You will see the trileaflet aortic valve and the right ventricular outflow tract coursing anterior to the aorta from left to right, wrapping around the aorta and giving a sausage-shaped appearance.\n\nThe tricuspid valve is seen on the left side of the screen; place color Doppler over it. The tricuspid regurgitant jet (TR max) can be measured here and placed into the equation for right ventricular systolic pressure.\n\nZoom in on the aortic valve and evaluate it for stenosis or abnormal leaflet morphology. Also zoom in on and evaluate the interatrial septum.\n\nSlight rotation of the transducer reveals the pulmonic valve, and the right ventricular outflow tract can be evaluated further with color Doppler over both the valve and the tract. RVOT VTI and pulmonary artery acceleration time can be obtained here.",img:[m("3f4be1a9-b2f2-48a0-877b-b7a3c9271854")]},
+ {t:"Anatomy: PSAX aortic valve level",v:[["BJ_CHuKU7xs","PSAX aortic valve anatomy"]]},
+ {t:"PSAX PA view",x:"In this view, the aorta above the valve is seen in cross section, and the RVOT, PV, main PA, and the beginning of the left and right PA branches are visualized. Image quality may improve by moving the transducer up one interspace.",img:[m("c60303e6-4ccb-401d-840e-1943295dcec4")],v:[["8PCh0NreqaU","PSAX PA view"]]},
+ {t:"Anatomy: PSAX pulmonic valve level",v:[["BPgQ1Z1htbo","PSAX pulmonic valve anatomy"]]}
+]},
+{id:"apical",title:"Apical views",sub:"Apical 4, 5, 3 and 2 chamber views",cards:[
+ {t:"Apical views",x:"The apical views are considered the most difficult; however, they provide a wealth of information, and with small adjustments these images can be obtained.\n\n- Apical 4 chamber\n- Apical 3 chamber\n- Apical 2 chamber"},
+ {t:"Apical 4 chamber",x:"Obtain this view with the patient turned to the left lateral decubitus position. Place the transducer at the point of maximal apical impulse. The notch of the transducer is up (towards the nipple) or down (towards the umbilicus) depending on whether the LV is displayed on the right or left side of the image. Place the LV on the right side of the screen, so the indicator faces up toward the nipple (standard cardiac format, non-Mayo). Direct the beam superiorly and medially toward the patient's right scapula.\n\nFlow of blood: parallel to the AV valves.\n\nWhat can be recorded from this view?\n\n- Doppler and color recording of the AV valves\n- Diastolic function calculations and measurements\n- LV and RV volumes and size\n- Biplane method of disks\n- MAPSE and TAPSE\n- Inferoseptal and anterolateral walls\n\nPlace color Doppler over the mitral and tricuspid valves to screen for valvular pathology.",v:[["XLSOEOIRYSQ","Apical 4 chamber"],["A0QL23jON5M","Apical 4 chamber, additional clip"]]},
+ {t:"Apical 5 chamber",x:"Slight counterclockwise rotation of the transducer followed by superior tilting. Because the aortic valve is superior to the mitral valve, the aortic root and valve are imaged in addition to the four chambers.\n\nThe aortic root occupies the region where the crux of the heart was recorded in the standard apical 4 chamber view.\n\nFlow of blood: parallel to the aorta.\n\nWhat can be recorded from this view?\n\n- Aortic regurgitation\n- Velocity and VTI needed for SV and subsequent CO calculation",v:[["RqSOEQIDWWE","Apical 5 chamber"]]},
+ {t:"Probe movement from apical 4 to apical 3",v:[["WwtNOJCAzpM","A4C to A3C"]]},
+ {t:"Apical 3 chamber",x:"From the apical 2 chamber view, rotate the transducer counterclockwise until the indicator points toward the patient's right shoulder.\n\nFlow of blood: parallel to both the mitral and aortic valves.\n\nWhat can be recorded from this view?\n\n- LVOT\n- Aortic valve VTI (same as in the 5 chamber view)\n- Mitral valve\n- Anteroseptal and inferolateral walls",v:[["_ZValjy3xAA","Apical 3 chamber"],["Bf40dmLdM3k","Apical 3 chamber, additional clip"]],img:[m("76a544d1-244b-41b0-b869-c89598b8e90e"),m("355a77c2-1639-4ab7-a2b2-fd6013300be8")]},
+ {t:"Apical 2 chamber",x:"Further counterclockwise rotation (about 60-90 degrees) of the transducer until the right ventricle leaves the image reveals the apical 2 chamber view.\n\nFlow of blood: parallel to the AV valves.\n\nWhat can be recorded from this view?\n\n- Anterior and inferior walls of the LV (wall motion can be evaluated)\n- Left atrial appendage (also seen in the short axis of the aorta)\n- Thoracic descending aorta",v:[["e_0dFlMmm9Y","Apical 2 chamber"]],img:[m("7610646a-82f5-410c-b787-63686c91b907"),m("c77d5f94-0d50-4760-ae72-0e63f0429da7")]},
+ {t:"Putting it all together",img:[m("3d31c215-a3cd-4da8-b5ee-7ebc43c8b601")]}
+]},
+{id:"diast",title:"Diastology",sub:"Mitral inflow and grade I diastolic dysfunction",cards:[
+ {t:"Diastology",x:"Diastole is the time interval between aortic valve closure and mitral valve closure.\n\nDiastole in a healthy heart: intrinsic ventricular relaxation decreases the pressure in the ventricle, creating a pressure gradient between the atrium and the ventricle that draws blood from the LA to the LV. Blood is sucked from the LA to the LV. Remember, a healthy heart sucks!\n\nDiastole in a diseased heart: relaxation of the left ventricle fails, and left atrial pressure (LAP) increases to create a pressure gradient between the LA and LV. Blood is pushed from the LA to the LV.\n\nThis point is critical and is discussed in greater detail later.\n\nDiastole consists of four time intervals:\n\n- 1. Isovolumetric relaxation time (IVRT): time between aortic valve closure and mitral valve opening\n- 2. E wave (early wave): early peak filling velocity, when about 70% of total diastolic filling occurs. The normal E wave shows rapid acceleration and deceleration. E wave velocity reflects the LA-LV pressure gradient in early diastole and is affected by the rate of LV relaxation and left atrial pressure\n- 3. Diastasis: mid-diastole, when LA and LV pressures equilibrate\n- 4. A wave (atrial wave): the atrial kick pushes the remaining blood from the LA to the LV after diastasis and is influenced by LV compliance and LA contractility. A wave velocity reflects the LA-LV pressure gradient in late diastole. It is usually smaller than the E wave, except in grade I diastolic dysfunction",img:[m("82221abc-c965-43f1-9757-c53ad968c2c3")]},
+ {t:"Apical 4 chamber: mitral leaflet tips",x:"Record the mitral inflow pattern from the apical 4 chamber view with PW, placing a 1-2 mm sample volume between the mitral valve leaflet tips at their narrowest point, at end-expiration during normal breathing.\n\n- Sweep speed: 50-100 mm/s\n- Measure the peak modal velocity in early diastole at the leading edge of the spectral waveform",v:[["JflKHeG1vkU","Mitral inflow PW at the leaflet tips"]]},
+ {t:"Normal mitral inflow (PW)",x:"Blood flows from the left atrium to the left ventricle during diastole. The flow moves toward the transducer and makes a positive deflection.\n\nThe E wave is seen in early diastolic filling, and the A wave during atrial contraction. The example is a normal mitral inflow pattern.",img:[m("4e97886e-fedc-4c2b-af92-b3420c2122f6")]},
+ {t:"Grade I: impaired relaxation",x:"With the impaired relaxation filling pattern, the gradient between the LA and LV is reduced, so most of the flow happens later in diastole (reduced E wave, big A wave).\n\nThis occurs when the LV myocardium becomes stiff: left ventricular pressure is elevated, but left atrial pressure (LAP) is normal.\n\n- E/A ratio: < 0.8\n- E velocity: < 50 cm/s\n- E wave morphology: low velocity, longer slope\n- A wave morphology: higher velocity\n- E/e\u2032 ratio: normal\n\nThink: ventricular relaxation is impaired, but LAP has not yet increased. In the diseased heart, the size of the E wave correlates with left atrial pressure. This is a very important concept.",img:[m("b813434b-837c-40d8-b688-5611837e9b6d")]}
+]},
+{id:"rvfx",title:"RV function",sub:"RV-focused view, TAPSE and tissue Doppler S\u2032",cards:[
+ {t:"RV-focused view",x:"To obtain the RV-focused view, first obtain the A4C view. Then rotate the transducer slightly counterclockwise while keeping it at the apex to maximize the RV area.\n\nKeep the plane in the center of the left ventricle, avoiding anterior tilt into a five chamber view. Make fine adjustments to maximize the visualized area of the right ventricle.\n\nNote the size difference of the right ventricle from #3 to #1 in the image. The RV is shown at its maximal width in #1.",v:[["HllshSjNAwA","RV-focused view"]],img:[m("78d7a927-2924-4c3d-b4c0-d29fe8d48958")]},
+ {t:"TAPSE",x:"TAPSE assesses RV longitudinal function, reflecting the RV's dominant deep fibers, and correlates with RV EF. It is obtained in the apical 4 chamber RV-focused view with M-mode.\n\nAlign the M-mode line parallel to the RV free wall to measure the lateral tricuspid annulus. TAPSE measures RV longitudinal shortening: the distance the lateral tricuspid annulus moves toward the RV apex from end-diastole to end-systole.\n\n- TAPSE < 17 mm (ASE guidelines) suggests RV dysfunction\n- 5 mm \u2248 EF 20%\n- 10 mm \u2248 EF 30%\n- 15 mm \u2248 EF 40%",v:[["wAT046kLUIM","TAPSE"]]},
+ {t:"Reading the TAPSE tracing",x:"TAPSE measures the vertical excursion of the lateral tricuspid annulus. Both arrows (red and white) labeled lateral TV are the same structure on the M-mode display.\n\nRemember, M-mode displays depth and time. The lateral TV annulus labeled with the red arrow is less deep (higher) and later in time.",img:[m("215039b7-692c-4cdc-bf9c-20d84b3b31f3")]},
+ {t:"Tissue Doppler of the tricuspid annulus (S\u2032)",x:"During systolic contraction, the RV pulls the tricuspid annulus toward the RV apex, and the speed of this displacement can be used as a surrogate for RV systolic function. This movement is represented by S\u2032 (S prime).\n\n- An S\u2032 < 9.5 cm/s is consistent with decreased RV longitudinal function\n\nThe velocity of the tricuspid annulus represents the velocity of change in the RV long-axis dimension. In systole, the annulus moves toward the RV apex. In diastole, it returns to its initial position in two phases, generating two waveforms: e\u2032 (e prime) and a\u2032 (a prime).",v:[["H7eer6Tp__8","Tricuspid annular tissue Doppler"]]},
+ {t:"Deflections on tissue Doppler",x:"- Positive deflections = myocardial movement toward the probe\n- Negative deflections = myocardial movement away from the probe",img:[m("6b585f9c-17cb-4c02-b971-2a1081c75b89")]},
+ {t:"Labeling the tissue Doppler waveform",x:"- S\u2032 = S prime (systolic annular velocity)\n- e\u2032 = e prime (early diastolic)\n- a\u2032 = a prime (late diastolic, atrial)\n- IVC = isovolumetric contraction",img:[m("e295b5bf-7a44-40d7-bf34-ed6a244745d7")]}
+]},
+{id:"rvsp",title:"RVSP",sub:"Estimating RV systolic pressure from the TR jet",cards:[
+ {t:"RVSP calculation",x:"Steps in RVSP measurement:\n\n- 1. Use the right ventricular inflow view, apical 4 chamber, or PSAX view\n- 2. The jet is a negative deflection because the flow moves away from the probe\n- 3. Add color to locate the jet, then use continuous wave (CW) Doppler to measure the peak velocity. A TR velocity of about 2.8 m/s correlates with a pulmonary artery systolic pressure (PASP) of about 36 mmHg; RVSP < 36 mmHg is normal\n- 4. Measure the velocity at the peak and place it into the simplified Bernoulli equation\n\nRVSP (= PA systolic pressure) = 4 x (TR Vmax)\u00b2 + RAP\n\nOptimizing the spectral tracing: measure the dense, well-defined edge of the envelope, not the faint feathering (\"beard\") at the peak. Bearding may occur because of intrinsic spectral broadening or non-laminar flow.\n\nPitfall: the TR velocity may be less than 2.0 m/s when RA pressure is markedly increased because of RV infarct, RV failure, or severe TR. An increased TR velocity represents increased RV systolic pressure, not the severity of TR.",v:[["3JRy8Y6Emmo","Measuring RVSP"]]}
+]},
+{id:"sv",title:"Stroke volume and CO",sub:"LVOT diameter, CSA, LVOT VTI, SV and cardiac output",cards:[
+ {t:"LVOT VTI and stroke volume",img:[m("c6fa50d2-f5b4-48c2-9780-2125b78c9884")]},
+ {t:"Step 1: measure the LVOT diameter",x:"Measure the LVOT diameter in the parasternal long-axis view, from the endothelial borders at mid-systole just proximal to the insertion of the aortic leaflets (at the valve annulus).\n\n- Normal LVOT diameter = 2.0-2.2 cm"},
+ {t:"Step 2: convert LVOT diameter to cross-sectional area",x:"- 1. We need the area, which equals \u03c0r\u00b2\n- 2. r = radius = diameter divided by 2 (LVOT D / 2)\n- 3. LVOT cross-sectional area = \u03c0r\u00b2",img:[m("7395f68e-345c-4f92-866d-a0209c32c9e5")]},
+ {t:"Step 3: measure the LVOT VTI",x:"Obtain the apical 5 chamber view with a clear view of the LVOT positioned as parallel as possible to the beam. Position the PW sample volume just proximal to the aortic annulus and obtain a Doppler envelope.",v:[["RqSOEQIDWWE","LVOT VTI from the apical 5 chamber"]]},
+ {t:"Step 4: trace the envelope",x:"Use the machine software to trace the outline of the envelope from the start of systole through aortic valve closure. This gives the LVOT VTI.\n\n- Normal LVOT VTI is > 18 cm (22 \u00b1 2 cm)",img:[m("974fe841-c844-48b0-9873-062a84dd510a")]},
+ {t:"Step 5: stroke volume and cardiac output",x:"Stroke volume = LVOT VTI x LVOT cross-sectional area.\n\nCardiac output = stroke volume x heart rate.\n\nNote: CSA can be calculated using either LVOT D\u00b2 x 0.785 or \u03c0r\u00b2.",calc:true}
+]},
+{id:"spectral",title:"Spectral Doppler quiz",sub:"Quiz/Clip of the Week #21: PW and CW Doppler",quiz:"spectral"},
+{id:"color",title:"Color Doppler quiz",sub:"Quiz/Clip of the Week #22: color flow Doppler",quiz:"color"}
+];
+
+/* Quizzes: items are teaching cards (k:"t") or questions (k:"q", a = index of correct option, e = explanation) */
+const QUIZZES={
+spectral:{intro:"Last week, we learned about tissue Doppler to help diagnose RV dysfunction. This week, we take a deep dive into the basics of Doppler. Understanding spectral Doppler will help you advance from basic POCUS to Advanced Critical Care Echocardiography.\n\nDoppler echocardiography consists of 3 modalities: pulsed wave (PW), continuous wave (CW) and color Doppler. Here we focus on PW and CW, which are used to quantify flow velocity. This velocity can be used to understand hemodynamics.",items:[
+ {k:"t",t:"What is spectral Doppler?",x:"Spectral Doppler uses continuous or pulsed wave Doppler, which evaluates returning echoes from moving objects. In cardiac ultrasound, the moving objects are red blood cells. The spectral Doppler display shows velocity (y-axis) and time (x-axis)."},
+ {k:"q",q:"What is velocity?",o:["Velocity = speed","Velocity = speed and direction","Velocity = direction"],a:1,e:"Speed is purely a magnitude: the distance a red blood cell travels in 1 second, reported in cm/s or m/s. Velocity has both magnitude and direction.\n\nExample from Understanding Ultrasound Physics: a car traveling from Indiana to Texas at 50 miles per hour has a speed of 50 mph. Its velocity is 50 mph to the south."},
+ {k:"q",q:"What type of Doppler is being shown in this clip?",v:"pftVVFZsa9I",o:["Color flow Doppler and pulsed wave Doppler","Color flow Doppler and continuous wave Doppler","Tissue Doppler"],a:0,e:"The color box is active and the PW sample gate sits on the 2D image (the screen reads PW: 4 mm). This is color flow Doppler with pulsed wave Doppler."},
+ {k:"q",q:"What type of Doppler is being shown in this clip?",v:"Uklf0HN6y1M",o:["Color flow Doppler and pulsed wave Doppler","Color flow Doppler and continuous wave Doppler","Tissue Doppler"],a:1,e:"Color is on, and the spectral display is labeled CW with a full, filled-in envelope. This is color flow Doppler with continuous wave Doppler."},
+ {k:"q",q:"What type of Doppler does this picture show?",img:s("a92cc18c-cc5e-4389-863e-6bdda03f1b94"),o:["Pulsed wave Doppler (PW)","Continuous wave Doppler (CW)","Tissue Doppler (TDI)"],a:1,e:"The cursor carries a diamond marker and the display is labeled CW. The envelope is completely filled in, which is typical of CW."},
+ {k:"q",q:"What type of Doppler does this picture show?",img:s("c57e5002-31d7-4b92-8a76-5cc67d53120f"),o:["Pulsed wave Doppler (PW)","Continuous wave Doppler (CW)","Tissue Doppler (TDI)"],a:0,e:"The display is labeled PW with a sample volume gate on the cursor, and the mitral inflow envelope shows a clear spectral window. This is pulsed wave Doppler."},
+ {k:"t",t:"How do I determine if the Doppler is PW or CW?",x:"There are two major ways to tell PW from CW on a Sonosite machine:\n\n- 1. Indicator marker: an equals sign indicates PW (picture on the left); a diamond indicates CW (picture on the right)\n- 2. Type of spectral envelope: PW typically displays a spectral window; CW always displays a full spectral envelope",img:s("9ae400e8-3b56-4988-bce5-90cca06815d5")},
+ {k:"t",t:"Type of spectral envelope: PW vs CW",x:"- PW typically displays a spectral window (picture on the left)\n- CW always displays a full spectral envelope (picture on the right)",img:s("b5fe9884-6bf9-4a0c-af06-d1cf6a9f888f")},
+ {k:"q",q:"Range specificity is seen only with what type of Doppler?",o:["PW","CW","PW and CW"],a:0,e:"PW sends a pulse and listens at a set time, so it can calculate velocity at one exact location (the sample volume). That is range specificity. CW samples along the whole beam and has range ambiguity."},
+ {k:"q",q:"Aliasing is seen with what type of Doppler?",o:["PW","CW","PW and CW"],a:0,e:"Aliasing happens with intermittent sampling when velocities exceed the Nyquist limit. It occurs with PW and never with CW."},
+ {k:"q",q:"What is this phenomenon called?",img:s("6007ded1-0033-464b-9215-df61d197aa61"),o:["Scatter artifact","Over gain artifact","Aliasing"],a:2,e:"High velocities in one direction wrap around and appear on the opposite side of the baseline. This is aliasing."},
+ {k:"t",t:"Pulsed wave (PW) Doppler",x:"PW Doppler produces a feathered, unfilled waveform (an unfilled envelope). The brightest band of velocities represents the modal velocity, the velocity at which most RBCs travel.\n\nThe dark area beneath the modal velocity envelope is the spectral window, shown by the large white arrow.",img:s("d0ac0abd-2b32-480e-8f44-7ccd163101c5")},
+ {k:"t",t:"PW Doppler: advantages, disadvantages and common applications",x:"PW Doppler uses a single crystal that transmits and then waits to receive and analyze the returning signal. The time it takes to receive the signal allows PW to calculate velocities at a specific point. PW measures flow at an exact location or sample volume; this is called range specificity.\n\nAdvantages: range specificity. You position a marker (equals sign), the sample volume, on the 2D image. The machine calculates the time of flight for the pulse traveling to and from the sample volume, so the exact location of the RBCs is known.\n\nDisadvantages: inaccurate measurement of high velocities. High-velocity flow in one direction is incorrectly displayed as traveling in the opposite direction. This is called aliasing.\n\nCommon applications: cardiac output (LVOT VTI x LVOT CSA = SV; SV x HR = CO), regurgitant volume, and diastolic function through mitral inflow velocities."},
+ {k:"t",t:"PW Doppler disadvantage: aliasing",x:"Aliasing is inherent to Doppler modalities that use intermittent sampling: an insufficient sampling rate makes it impossible to record direction and velocity accurately. Alias means false identity. In PW, very high velocities in one direction are incorrectly displayed as going in the opposite direction.\n\nIn the picture, flow below the baseline is moving away from the transducer, reaches the bottom of the spectral display, and then wraps around and reappears at the top of the display.\n\nWhat conditions create aliasing?\n\n- Aliasing only occurs with PW and never with CW\n- Aliasing occurs when the sampling rate is too low compared with the measured velocities\n\nHow do I stop aliasing?\n\n- 1. Shift the zero baseline\n- 2. Switch to CW Doppler\n- 3. Increase the Nyquist limit and PRF by reducing image depth and using a low-frequency transducer",img:s("a038685b-f5f5-4295-9bf8-14edbf669767"),links:[["More on aliasing (Toronto PIE)","https://pie.med.utoronto.ca/TEE/TEE_content/TEE_spectral_intro.html#performing"]]},
+ {k:"t",t:"Continuous wave (CW) Doppler",x:"CW has two crystals. One sends a Doppler signal and the other continuously receives it.\n\n- CW measures blood flow along the entire path of the beam\n- A diamond indicates CW\n- CW always shows a full spectral envelope",img:s("218878f1-380a-4e9c-93a5-e3b340ea32b4")},
+ {k:"t",t:"CW Doppler: advantages, disadvantages and common applications",x:"Advantages: CW can measure extremely high velocities (600 cm/s) without aliasing.\n\nDisadvantages: the exact location of the moving red blood cells cannot be determined. This is called range ambiguity, and it occurs because signals from all RBCs along the beam overlap between the transmit and receive beams.\n\nCommon applications: high velocities across restrictive orifices or large-volume regurgitation. These velocities are converted into pressure gradients with the simplified Bernoulli equation (pressure gradient = 4V\u00b2). A common example is the pressure gradient from tricuspid regurgitation."},
+ {k:"t",t:"How do I select PW on the Sonosite PX?",v:"naScl3veiAw"},
+ {k:"t",t:"How do I select CW on the Sonosite PX?",v:"4cvWrMCoEyI"},
+ {k:"q",q:"Which direction is blood flowing?",img:s("28ca3ffc-7e8f-4e75-8f2e-0e2bbd08258e"),o:["Towards the ultrasound transducer","Away from the ultrasound transducer"],a:0,e:"The waveform is above the baseline (positive), so flow is toward the transducer. This is mitral inflow from the apical 4 chamber view."},
+ {k:"t",t:"Which way is the flow going?",x:"The Doppler principle: the frequency of reflected ultrasound is altered by a moving target such as red blood cells. The magnitude of the Doppler shift relates to the velocity of the blood cells, and the polarity of the shift reflects the direction of flow toward or away from the transducer.\n\n- Flow toward the probe = positive\n- Flow away from the probe = negative",v:"Hvhezxl5_L0"},
+ {k:"t",t:"Tricuspid regurgitation",img:s("5e29c7b2-2b81-46b5-8c91-c9617af20d88")},
+ {k:"t",t:"Want to take a deep dive into spectral Doppler?",x:"Understanding Ultrasound Physics by Edelman is an outstanding text and will prepare you for the physics portions of the CCEeXAM and RDCS exams. If you are not planning to take the ultrasound boards, it is probably overkill.",links:[["Understanding Ultrasound Physics (Edelman)","https://www.amazon.com/Understanding-Ultrasound-Physics-Sidney-Edelman/dp/0962644455"]]}
+]},
+color:{intro:"Last week, we learned about pulsed wave (PW) and continuous wave (CW) Doppler. This week, we take a closer look at color flow Doppler.\n\nRemember: \"If you see a valve, you should put some color on it.\" (Paul Mayo, MD)\n\nUnderstanding color Doppler lets you quickly screen for valvular pathology and place your PW and CW in the correct position to obtain the highest velocity measurements.",items:[
+ {k:"t",t:"What is color Doppler?",x:"Color Doppler uses shorter pulses from multiple locations to build a color map. Instead of assessing velocities at a single location (PW) or along a transmit line (CW), color Doppler codes velocity information into colors superimposed on the 2D image. Black and white identifies anatomic structures, and color identifies blood flow velocities.\n\n- Color Doppler is a pulsed technique\n- Color Doppler reports the direction of blood flow\n- Color Doppler reports average (mean) velocities\n\nColor Doppler includes velocity mode, variance mode and power mode. Velocity mode is typically used in critical care and is the focus here.",img:c("537c1dca-43db-42e5-8d39-013c31645b0d")},
+ {k:"q",q:"Question 1: What valvular abnormality does this clip show?",v:"KEPCt6ApygU",o:["Mitral stenosis","Mitral regurgitation","Aortic regurgitation","Aortic stenosis","I cannot determine based on this clip"],a:4,e:"The valvular abnormality cannot be determined without color Doppler. The answer clip is the same 2D echo with color added: there are both AR and MR.\n\nColor Doppler is a powerful screening tool for valvulopathy and should be performed routinely. If you see a valve, put color on it!",ev:"3uZNkQ_r8Ag"},
+ {k:"q",q:"Question 2: What valvulopathy is shown here?",v:"qpk9D8sNmlE",o:["Mitral regurgitation","Tricuspid stenosis","Aortic regurgitation","I don't know, I need to put color on it"],a:3,e:"Without color, regurgitation cannot be identified. Question 3 shows the same view with color added."},
+ {k:"q",q:"Question 3: What valvulopathy is shown here?",v:"may89EPR5Wc",o:["Mitral regurgitation","Aortic regurgitation","Tricuspid regurgitation"],a:2,e:"This is an apical 4 chamber RV-focused view showing tricuspid regurgitation. Notice how it is impossible to detect valvular regurgitation without color Doppler."},
+ {k:"q",q:"Question 4: What valvulopathy is shown here?",v:"9n_sAHOTH8w",o:["Pulmonic regurgitation","Pulmonic stenosis","Aortic regurgitation"],a:0,e:"This is a modified pulmonary artery view. The red jet indicates blood flowing toward the transducer. This backward flow from the PA into the RVOT is pulmonic regurgitation.",eimg:c("e8981483-96f4-4222-b63e-7d4af0b4d777")},
+ {k:"q",q:"Question 5: Based on this color map, blood traveling at 35 cm/s toward the transducer is what color?",img:c("58341df3-a1b0-474a-96f2-5bf6ba4afcac"),o:["Black","Reddish orange","Bluish white"],a:1,e:"Flow toward the probe is shown above the black band. At 35 cm/s, about halfway up the scale, the color is reddish orange. Black means no Doppler shift, and blue shades mean flow away from the probe."},
+ {k:"t",t:"Color map",x:"Color Doppler maps convert measured velocities into the colors that appear on the 2D image. The map is a vertical bar with various colors and a black region in the center.\n\n- The black region in the middle indicates no Doppler shift\n- Colors above the black strip indicate blood moving toward the probe (positive Doppler shift)\n- Colors below the black strip indicate blood moving away from the probe (negative Doppler shift)\n- Colors closer to the black line indicate lower velocities; colors further away indicate higher velocities",img:c("4bb59390-1feb-4993-ba3b-13d65d744ec3")},
+ {k:"t",t:"How do I choose color Doppler and adjust my color scale?",x:"Choosing color Doppler on the Sonosite PX and LX:\n\n- 1. Select C for color Doppler\n- 2. Make sure your color scale is > 60 cm/s, ideally 70 cm/s for cardiac echo\n\nIncreasing the color scale decreases sensitivity to slower flows. Decreasing the color scale increases sensitivity to slower flows. Think about portal vein and renal vein flow: these vascular beds have slower flows and need lower color scales.",v:"qCh1POo5WTA"},
+ {k:"t",t:"How do I size my color box?",x:"Flow velocities are measured inside the box. You can move the box over the region of interest and change its size. A smaller box takes less computing power and increases the frame rate. To change the box size, press the select button, then adjust the size with your finger and thumb.",v:"nr3tCzy2SVg"},
+ {k:"t",t:"Slow flow in the portal vein",x:"The portal vein drains blood from the gut to the liver (toward the transducer in this clip). The slow flow requires decreasing the color scale from 70 cm/s to 16 cm/s to prevent color aliasing.",v:"q7MfjqOOJzU"}
+]}
+};
+
+/* ---------- rendering ---------- */
+const $=(sel,el=document)=>el.querySelector(sel);
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function fmt(x){
+ if(!x) return "";
+ return x.split(/\n\n+/).map(block=>{
+  let tip=false; if(block.startsWith("TIP:")){tip=true;block=block.slice(4);}
+  const lines=block.split("\n");
+  let html;
+  if(lines.every(l=>l.startsWith("- "))) html="<ul>"+lines.map(l=>"<li>"+esc(l.slice(2))+"</li>").join("")+"</ul>";
+  else html=lines.map(l=>l.startsWith("- ")?"<ul><li>"+esc(l.slice(2))+"</li></ul>":"<p>"+esc(l)+"</p>").join("");
+  return tip?'<div class="tip"><b>Sonographer tips</b>'+html+"</div>":html;
+ }).join("");
+}
+function yt(id,label){return '<button class="yt" type="button" data-yt="'+id+'" style="background-image:url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)" aria-label="Play video: '+esc(label||"clip")+'"><span class="play"></span><span class="lbl">'+esc(label||"")+'</span></button>';}
+function img(src,alt){return '<figure><img loading="lazy" src="'+src+'" alt="'+esc(alt||"Ultrasound image")+'" onerror="this.closest(\'figure\').style.display=\'none\'"></figure>';}
+function linksHtml(ls){return ls?'<div class="links">'+ls.map(([t,h])=>'<a class="btn ghost" href="'+h+'"'+(h.startsWith("#")?' data-go="'+h.slice(1)+'"':' target="_blank" rel="noopener"')+'>'+esc(t)+"</a>").join("")+"</div>":"";}
+function card(cd){
+ const media=[...(cd.v||[]).map(([id,l])=>yt(id,l)),...(cd.img||[]).map(u=>img(u,cd.t))].join("");
+ return '<section class="card">'+(cd.t?"<h3>"+esc(cd.t)+"</h3>":"")+fmt(cd.x)+(cd.calc?calcHtml():"")+(media?'<div class="media">'+media+"</div>":"")+linksHtml(cd.links)+"</section>";
+}
+function calcHtml(){return '<div class="tip" style="background:#eef4fb;border-color:#2f6db5"><b style="color:#24538a">Try it: SV and CO calculator</b><p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0">LVOT D <input id="cD" type="number" step="0.1" value="2.0" style="width:70px"> cm &nbsp; LVOT VTI <input id="cV" type="number" step="0.5" value="20" style="width:70px"> cm &nbsp; HR <input id="cH" type="number" value="80" style="width:70px"> bpm</p><p id="cOut" style="margin:0;font-weight:600"></p></div>';}
+function runCalc(){const D=+$("#cD").value,V=+$("#cV").value,H=+$("#cH").value;const csa=0.785*D*D,sv=csa*V,co=sv*H/1000;$("#cOut").textContent="CSA "+csa.toFixed(2)+" cm\u00b2  \u00b7  SV "+sv.toFixed(0)+" mL  \u00b7  CO "+co.toFixed(1)+" L/min";}
+
+const LS="pp_f3_guide_v1";
+let state={done:{},quiz:{}};
+try{state=Object.assign(state,JSON.parse(localStorage.getItem(LS)||"{}"));}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+
+function quizHtml(key){
+ const Q=QUIZZES[key]; let n=0; const ans=state.quiz[key]||{};
+ const total=Q.items.filter(i=>i.k==="q").length;
+ let h='<div class="score"><span id="sc">Score: 0 / '+total+'</span><button class="btn ghost" type="button" data-reset="'+key+'">Reset quiz</button></div>';
+ h+='<section class="card teach">'+fmt(Q.intro)+"</section>";
+ Q.items.forEach((it,idx)=>{
+  if(it.k==="t"){h+='<section class="card teach">'+(it.t?"<h3>"+esc(it.t)+"</h3>":"")+fmt(it.x)+((it.v||it.img)?'<div class="media">'+(it.v?yt(it.v,it.t):"")+(it.img?img(it.img,it.t):"")+"</div>":"")+linksHtml(it.links)+"</section>";return;}
+  n++;
+  h+='<div class="q" data-q="'+idx+'"><div class="qn">Question '+n+" of "+total+"</div><h3>"+esc(it.q)+"</h3>"+((it.v||it.img)?'<div class="media">'+(it.v?yt(it.v,"Question clip"):"")+(it.img?img(it.img,"Question image"):"")+"</div>":"")+'<div class="opts">'+it.o.map((o,i)=>'<button class="opt" type="button" data-o="'+i+'"><span class="l">'+"ABCDE"[i]+"</span><span>"+esc(o)+"</span></button>").join("")+'</div><div class="fb"></div></div>';
+ });
+ return h;
+}
+function answer(key,qEl,choice,silent){
+ const idx=+qEl.dataset.q, it=QUIZZES[key].items[idx], right=choice===it.a;
+ qEl.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(i===it.a)b.classList.add("right");else if(i===choice)b.classList.add("wrong");});
+ const fb=qEl.querySelector(".fb");
+ fb.className="fb show "+(right?"ok":"no");
+ fb.innerHTML="<strong>"+(right?"Correct":"Not quite. The answer is "+"ABCDE"[it.a]+": "+esc(it.o[it.a]))+"</strong>"+fmt(it.e)+((it.ev||it.eimg)?'<div class="media">'+(it.ev?yt(it.ev,"Answer clip"):"")+(it.eimg?img(it.eimg,"Answer image"):"")+"</div>":"");
+ if(!silent){state.quiz[key]=state.quiz[key]||{};state.quiz[key][idx]=choice;save();}
+ updScore(key); sendHeight();
+}
+function updScore(key){const a=state.quiz[key]||{},Q=QUIZZES[key];let r=0,t=0;Q.items.forEach((it,i)=>{if(it.k!=="q")return;t++;if(a[i]===it.a)r++;});const el=$("#sc");if(el)el.textContent="Score: "+r+" / "+t+"  ("+Object.keys(a).length+" answered)";
+ if(Object.keys(a).length===t){state.done[key]=true;save();updProg();}}
+
+let cur=0;
+function show(i,scroll){
+ cur=i; const ch=CHAPTERS[i];
+ let h='<div class="chap-h"><div><h2>'+esc(ch.title)+"</h2><p>"+esc(ch.sub)+"</p></div></div>";
+ h+= ch.quiz?quizHtml(ch.quiz):ch.cards.map(card).join("");
+ h+='<div class="foot">'+(i>0?'<button class="btn ghost" type="button" data-nav="'+(i-1)+'">&larr; '+esc(CHAPTERS[i-1].title)+"</button>":"<span></span>")+(ch.quiz?"":'<button class="btn" type="button" data-done="'+ch.id+'">'+(state.done[ch.id]?"Completed \u2713":"Mark chapter complete")+"</button>")+(i<CHAPTERS.length-1?'<button class="btn ghost" type="button" data-nav="'+(i+1)+'">'+esc(CHAPTERS[i+1].title)+" &rarr;</button>":"<span></span>")+"</div>";
+ $("#view").innerHTML=h;
+ if(ch.quiz){const a=state.quiz[ch.quiz]||{};Object.keys(a).forEach(k=>{const q=$('[data-q="'+k+'"]');if(q)answer(ch.quiz,q,a[k],true);});updScore(ch.quiz);}
+ if($("#cD")){["cD","cV","cH"].forEach(x=>$("#"+x).addEventListener("input",runCalc));runCalc();}
+ document.querySelectorAll("nav button").forEach((b,j)=>b.classList.toggle("on",j===i));
+ $("#sel").value=i;
+ try{history.replaceState(null,"","#"+ch.id);}catch(e){}
+ if(scroll){window.scrollTo({top:0});try{parent.postMessage({f3ScrollTop:true},"*");}catch(e){}}
+ sendHeight();
+}
+function updProg(){
+ const n=CHAPTERS.filter(c=>state.done[c.id]).length;
+ $("#pbar").style.width=(100*n/CHAPTERS.length)+"%";
+ $("#ptxt").textContent=n+" of "+CHAPTERS.length+" chapters complete";
+ document.querySelectorAll("nav button").forEach((b,j)=>b.classList.toggle("done",!!state.done[CHAPTERS[j].id]));
+}
+function build(){
+ const nav=$("#nav"), sel=$("#sel");
+ CHAPTERS.forEach((ch,i)=>{
+  const b=document.createElement("button"); b.type="button";
+  b.innerHTML='<span class="n">'+(ch.quiz?"?":i+1)+"</span><span>"+esc(ch.title)+"</span>"+(ch.quiz?'<span class="tag">QUIZ</span>':"");
+  b.onclick=()=>show(i,true); nav.appendChild(b);
+  const o=document.createElement("option"); o.value=i; o.textContent=(ch.quiz?"Quiz: ":(i+1)+". ")+ch.title; sel.appendChild(o);
+ });
+ sel.onchange=()=>show(+sel.value,true);
+ document.addEventListener("click",e=>{
+  const y=e.target.closest(".yt");
+  if(y&&!y.querySelector("iframe")){y.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+y.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube video"></iframe>';return;}
+  const o=e.target.closest(".opt"); if(o&&!o.disabled){answer(CHAPTERS[cur].quiz,o.closest(".q"),+o.dataset.o);return;}
+  const nv=e.target.closest("[data-nav]"); if(nv){show(+nv.dataset.nav,true);return;}
+  const g=e.target.closest("[data-go]"); if(g){e.preventDefault();show(CHAPTERS.findIndex(c=>c.id===g.dataset.go),true);return;}
+  const d=e.target.closest("[data-done]"); if(d){const id=d.dataset.done;state.done[id]=!state.done[id];save();updProg();d.textContent=state.done[id]?"Completed \u2713":"Mark chapter complete";return;}
+  const r=e.target.closest("[data-reset]"); if(r){const k=r.dataset.reset;delete state.quiz[k];delete state.done[k];save();updProg();show(cur,false);return;}
+  const im=e.target.closest("figure img"); if(im){window.open(im.src,"_blank","noopener");return;}
+ });
+ const start=Math.max(0,CHAPTERS.findIndex(c=>"#"+c.id===location.hash));
+ updProg(); show(start,false);
+}
+/* auto-resize when embedded in a Squarespace code block iframe */
+function sendHeight(){try{parent.postMessage({labHeight:document.documentElement.scrollHeight,lab:"f3-guide"},"*");}catch(e){}}
+window.addEventListener("load",sendHeight);
+window.addEventListener("resize",sendHeight);
+if(window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+build();
+</script>
+</body>
+</html>
