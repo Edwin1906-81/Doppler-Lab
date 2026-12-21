@@ -167,6 +167,7 @@ const CHAPTERS=[
  {t:"Mastering the Long Axis",x:"For the critical care practitioner (fellow, nurse practitioner, hospitalist, attending physician), the long axis is the first view that is used. When time is critical, it is important to be able to obtain a differential diagnosis in this view.\n\nWhat if I told you that you could look at each valve (aortic, mitral, tricuspid, and pulmonic) to screen them all for regurgitant or stenotic lesions, as well as get a one-dimensional ejection fraction estimate, as well as look for right ventricular and pulmonary pressures, as well as pericardial effusions and pleural effusions, with just 2 simple motions from the standard parasternal long axis?\n\nWelcome to Mastering the Long Axis."},
  {t:"Order of sonation",x:"- 1. Position the patient\n- 2. PLAX 2D imaging: normal vs abnormal anatomic findings\n- 3. Screen the mitral and aortic valves\n- 4. EPSS\n- 5. LVOT diameter\n- 6. RV inflow 2D\n- 7. Screen the tricuspid valve; measure TR if applicable\n- 8. RV outflow 2D\n- 9. Screen the pulmonic valve\n- 10. PW Doppler over the RVOT\n\nEach step below is its own chapter. Work through them in order and mark each one complete."}
 ]},
+{id:"pre",quiz:"pre",tag:"PRE",title:"Pre-test",sub:"See what you know before you start"},
 {id:"s1",title:"Positioning the patient",sub:"Patient and transducer position for the PLAX",cards:[
  {t:"Positioning the patient",x:"Patient position: place your patient in the left lateral decubitus position. This improves the image quality of the PLAX view.\n\nTransducer position: the transducer goes in the 2nd to 4th left intercostal space with the indicator toward the right shoulder.\n\nFlow of blood: perpendicular to the transducer. Blood flow is at 90 degrees here, so Doppler should NOT be performed in this view.",img:[m("e0e5d24d-da37-4a62-a965-ba4c6fc605e6")]}
 ]},
@@ -243,6 +244,22 @@ const QUIZZES={la:{exam:true,intro:"Test yourself on the long-axis exam, in the 
  {k:"t",t:"POCUS reimbursement rundown",x:"The next question covers billing and coding for POCUS examinations."},
  {k:"q",q:"What is the CPT code and wRVU for the limited TTE cardiac exam?",o:["CPT 93308 and wRVU 0.53","CPT 99291 and wRVU 4.5","CPT 93971 and wRVU 0.45"],a:0,e:"Limited echo: CPT 93308 (wRVU 0.53; professional fee $26.15 when this quiz was written). Add the 26 modifier for the professional component.",links:[["More on POCUS billing","https://forms.office.com/r/EQGj3XSAT4"]]}
 ]}};
+QUIZZES.pre={exam:true,pre:true,timed:false,title:"Mastering the Long Axis &middot; Pre-test",items:[
+ {k:"t",t:"Setup",x:""},
+ {k:"q",q:"What patient position gives the best parasternal long-axis (PLAX) window?",o:["Supine with the head of bed flat","Left lateral decubitus","Right lateral decubitus","Sitting upright"],a:1,e:"Left lateral decubitus brings the heart toward the chest wall and improves PLAX image quality."},
+ {k:"q",q:"Why should spectral Doppler NOT be used in the standard PLAX view?",o:["The image depth is too shallow","Blood flow is roughly perpendicular (90 degrees) to the beam","The aortic valve is not seen","Color Doppler is more accurate in this view"],a:1,e:"Doppler velocities depend on the angle to flow. In PLAX, flow is close to 90 degrees to the beam, so velocities are greatly underestimated."},
+ {k:"q",q:"At 16 to 19 cm depth in the PLAX, fluid seen ANTERIOR to (above) the descending aorta is most likely:",o:["A left pleural effusion","A pericardial effusion","Ascites","A dilated coronary sinus"],a:1,e:"Fluid above the descending aorta is pericardial; fluid below (posterior to) it is a left pleural effusion."},
+ {k:"t",t:"Valves and LV function",x:""},
+ {k:"q",q:"When screening the mitral and aortic valves with color Doppler, the color scale should be set to at least:",o:["20 cm/s","40 cm/s","70 cm/s","150 cm/s"],a:2,e:"A color scale of at least 70 cm/s avoids overcalling regurgitation from low-velocity flow."},
+ {k:"q",q:"What is a normal E-point septal separation (EPSS)?",o:["0 to 7 mm","8 to 12 mm","12 to 18 mm","Greater than 18 mm"],a:0,e:"Normal EPSS is 0 to 7 mm. Above 7 to 10 mm suggests reduced EF; above 18 mm suggests severely reduced EF."},
+ {k:"q",q:"EPSS is NOT valid in which situation?",o:["Atrial fibrillation","Mitral stenosis","Pericardial effusion","Tachycardia"],a:1,e:"Mitral stenosis or a prosthetic mitral valve restricts leaflet opening, so EPSS no longer reflects LV function. Screen the valves before measuring EPSS."},
+ {k:"q",q:"The LVOT diameter should be measured during:",o:["Early diastole","Late diastole","Mid systole","Isovolumic relaxation"],a:2,e:"Measure in mid systole, inner edge to inner edge, just proximal to the aortic leaflet insertion. Normal is 2.0 to 2.2 cm."},
+ {k:"t",t:"Right heart",x:""},
+ {k:"q",q:"From the PLAX, how do you obtain the RV outflow view?",o:["Rotate the probe 90 degrees clockwise","Tilt the probe tail toward the patient's right hip","Tilt the probe tail toward the patient's left shoulder","Slide the probe one rib space lower"],a:1,e:"Tilting toward the right hip opens the RV outflow view. The opposite tilt (toward the left shoulder) gives the RV inflow view."},
+ {k:"q",q:"Which equation estimates RV systolic pressure?",o:["RVSP = 4 x (TR Vmax)\u00b2 + RAP","RVSP = 4 x TR Vmax + RAP","RVSP = (TR Vmax)\u00b2 - RAP","RVSP = LVOT VTI x CSA"],a:0,e:"The simplified Bernoulli equation: RVSP = 4 x (TR Vmax)\u00b2 + right atrial pressure."},
+ {k:"q",q:"A pulmonary artery acceleration time of 55 ms most likely indicates:",o:["Normal pulmonary pressures","Low cardiac output","Severe pulmonary hypertension","Severe tricuspid regurgitation"],a:2,e:"Normal PA acceleration time is 120 to 140 ms. Under 80 to 90 ms usually means pulmonary hypertension; under 60 ms suggests severe pulmonary hypertension."}
+]};
+
 
 /* Areas covered on images that show the hospital name (x, y, w, h in % of the image) */
 const MASK={} /* hospital labels are now blacked out in the image files themselves */;
@@ -333,7 +350,10 @@ function exStop(){if(exTimer){clearInterval(exTimer);exTimer=null;}}
 function fmtT(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?String(h).padStart(2,"0")+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0");}
 function examHtml(key){
  const Q=QUIZZES[key],P=exPages(key),S=exState(key),N=P.length,scored=P.filter(p=>Q.items[p.idx].k==="q").length,total=N*SEC_PER_Q;
- const head=(mid)=>'<div class="xh"><b>Mastering the Long Axis &middot; Practice Exam</b><span>'+mid+'</span><span class="tm'+(S.left!==null&&S.left<120&&!S.done?" low":"")+'" id="xTm">Time Remaining '+fmtT(S.left===null?total:S.left)+"</span></div>";
+ const timed=Q.timed!==false;const head=(mid)=>'<div class="xh"><b>'+(Q.title||"Mastering the Long Axis &middot; Practice Exam")+'</b><span>'+mid+'</span>'+(timed?'<span class="tm'+(S.left!==null&&S.left<120&&!S.done?" low":"")+'" id="xTm">Time Remaining '+fmtT(S.left===null?total:S.left)+"</span>":'<span class="tm">Untimed</span>')+"</div>";
+ if(!S.started&&Q.pre){
+  return '<div class="exam">'+head("")+'<div class="xb"><div class="sec">Before you begin</div><p class="stem">Take this short pre-test before working through the guide, so you can see what you already know.</p><ul><li>'+N+' multiple-choice questions, untimed</li><li>Answer what you can; it is fine to guess</li><li>Your score and the answers are shown at the end</li><li>Then take the practice exam at the end of the guide to see how much you improved</li></ul><button class="xbtn pri" type="button" data-x="start">Begin pre-test</button></div></div>';
+ }
  if(!S.started){
   return '<div class="exam">'+head("")+'<div class="xb"><div class="sec">Instructions</div><p class="stem">This practice exam is styled after the computer-based NBE Critical Care Echocardiography exam (CCEeXAM). It is not affiliated with or endorsed by the NBE.</p><ul><li>'+N+" questions ("+scored+" scored, "+(N-scored)+" label-the-image)</li><li>Time allowed: "+fmtT(total)+" ("+(SEC_PER_Q/60)+" minutes per question). The clock keeps running until you end the exam.</li><li>One question per screen. Use Previous and Next, or Review to jump to any question.</li><li>Use Mark to flag a question to come back to.</li><li>Answers and explanations are shown after you end the exam.</li></ul><button class=\"xbtn pri\" type=\"button\" data-x=\"start\">Begin exam</button></div></div>";
  }
@@ -356,14 +376,15 @@ function examHtml(key){
 function resultsHtml(key){
  const Q=QUIZZES[key],P=exPages(key),S=exState(key);let r=0,t=0;
  P.forEach(p=>{const it=Q.items[p.idx];if(it.k!=="q")return;t++;if(S.ans[p.idx]===it.a)r++;});
- const used=P.length*SEC_PER_Q-(S.left||0);
- let h='<div class="sec">Your score</div><div class="big">'+r+" / "+t+" ("+Math.round(100*r/Math.max(t,1))+'%)</div><p>Time used: '+fmtT(used)+'</p><p><button class="xbtn" type="button" data-x="retake">Retake exam</button></p>';
+ const used=P.length*SEC_PER_Q-(S.left||0);const pre=(key!=="pre"&&state.exam&&state.exam.pre&&state.exam.pre.done)?preScore():null;
+ let h='<div class="sec">Your score</div><div class="big">'+r+" / "+t+" ("+Math.round(100*r/Math.max(t,1))+'%)</div>'+(QUIZZES[key].timed===false?"":'<p>Time used: '+fmtT(used)+"</p>")+(pre?'<p>Your pre-test score was <b>'+pre+'</b>.</p>':"")+(key==="pre"?'<p>Now work through the 10 steps of the guide, then take the practice exam at the end.</p>':"")+'<p><button class="xbtn" type="button" data-x="retake">Retake</button></p>';
  P.forEach((p,i)=>{const it=Q.items[p.idx];if(it.k!=="q")return;const a=S.ans[p.idx],ok=a===it.a;
   h+='<div class="rv"><div class="sec">Question '+(i+1)+(p.sec?" &middot; "+esc(p.sec):"")+'</div><p class="stem">'+esc(it.q)+'</p><p><span class="'+(a===undefined?"un":ok?"ok":"no")+'">'+(a===undefined?"Not answered":ok?"Correct":"Incorrect")+"</span>"+(a!==undefined&&!ok?" &middot; Your answer: "+"ABCDE"[a]+". "+esc(it.o[a]):"")+"<br><b>Correct answer: "+"ABCDE"[it.a]+". "+esc(it.o[it.a])+"</b></p>"+fmt(it.e)+((it.ev||it.eimg)?'<div class="media">'+(it.ev?yt(it.ev,"Answer clip"):"")+(it.eimg?img(it.eimg,"Answer image"):"")+"</div>":"")+linksHtml(it.links)+"</div>";});
  return h;
 }
+function preScore(){const Q=QUIZZES.pre,S=state.exam.pre;let r=0,t=0;Q.items.forEach((it,i)=>{if(it.k!=="q")return;t++;if(S.ans[i]===it.a)r++;});return r+" / "+t+" ("+Math.round(100*r/t)+"%)";}
 function exRender(key){const v=$("#exam");if(v){v.innerHTML=examHtml(key);sendHeight();}}
-function exTick(key){exStop();const S=exState(key);if(!S.started||S.done)return;exTimer=setInterval(()=>{if(CHAPTERS[cur].quiz!==key){exStop();return;}S.left=Math.max(0,(S.left===null?exPages(key).length*SEC_PER_Q:S.left)-1);if(S.left%5===0)save();const el=$("#xTm");if(el){el.textContent="Time Remaining "+fmtT(S.left);el.classList.toggle("low",S.left<120);}if(S.left<=0){S.done=true;state.done[key]=true;save();updProg();exStop();exRender(key);}},1000);}
+function exTick(key){exStop();const S=exState(key);if(!S.started||S.done||QUIZZES[key].timed===false)return;exTimer=setInterval(()=>{if(CHAPTERS[cur].quiz!==key){exStop();return;}S.left=Math.max(0,(S.left===null?exPages(key).length*SEC_PER_Q:S.left)-1);if(S.left%5===0)save();const el=$("#xTm");if(el){el.textContent="Time Remaining "+fmtT(S.left);el.classList.toggle("low",S.left<120);}if(S.left<=0){S.done=true;state.done[key]=true;save();updProg();exStop();exRender(key);}},1000);}
 function exClick(key,el){
  const S=exState(key),P=exPages(key),act=el.dataset.x;
  if(act==="start"){S.started=true;S.left=P.length*SEC_PER_Q;S.cur=0;S.view="q";}
@@ -382,12 +403,13 @@ function exClick(key,el){
  if(act==="start")exTick(key);
  if(["prev","next","go","start"].includes(act)){try{$("#exam").scrollIntoView({block:"start"});parent.postMessage({f3ScrollTop:true},"*");}catch(e){}}
 }
+function stepLabel(j){if(j===0||CHAPTERS[j].quiz)return "";let n=0;for(let k=1;k<=j;k++)if(!CHAPTERS[k].quiz)n++;return "Step "+n+": ";}
 let cur=0;
 function show(i,scroll){
  cur=i; const ch=CHAPTERS[i];
- let h='<div class="chap-h"><div><h2>'+(i>0&&!ch.quiz?"Step "+i+": ":"")+esc(ch.title)+"</h2><p>"+esc(ch.sub)+"</p></div></div>";
+ let h='<div class="chap-h"><div><h2>'+stepLabel(i)+esc(ch.title)+"</h2><p>"+esc(ch.sub)+"</p></div></div>";
  h+= ch.quiz?(QUIZZES[ch.quiz].exam?'<div id="exam">'+examHtml(ch.quiz)+"</div>":quizHtml(ch.quiz)):ch.cards.map(card).join("");
- h+='<div class="foot">'+(i>0?'<button class="btn ghost" type="button" data-nav="'+(i-1)+'">&larr; '+(i-1>0?"Step "+(i-1)+": ":"")+esc(CHAPTERS[i-1].title)+"</button>":"<span></span>")+(ch.quiz?"":'<button class="btn" type="button" data-done="'+ch.id+'">'+(state.done[ch.id]?"Completed \u2713":"Mark chapter complete")+"</button>")+(i<CHAPTERS.length-1?'<button class="btn ghost" type="button" data-nav="'+(i+1)+'">'+(CHAPTERS[i+1].quiz?"":"Step "+(i+1)+": ")+esc(CHAPTERS[i+1].title)+" &rarr;</button>":"<span></span>")+"</div>";
+ h+='<div class="foot">'+(i>0?'<button class="btn ghost" type="button" data-nav="'+(i-1)+'">&larr; '+stepLabel(i-1)+esc(CHAPTERS[i-1].title)+"</button>":"<span></span>")+(ch.quiz?"":'<button class="btn" type="button" data-done="'+ch.id+'">'+(state.done[ch.id]?"Completed \u2713":"Mark chapter complete")+"</button>")+(i<CHAPTERS.length-1?'<button class="btn ghost" type="button" data-nav="'+(i+1)+'">'+stepLabel(i+1)+esc(CHAPTERS[i+1].title)+" &rarr;</button>":"<span></span>")+"</div>";
  $("#view").innerHTML=h;
  exStop(); if(ch.quiz&&QUIZZES[ch.quiz].exam){exTick(ch.quiz);} else if(ch.quiz){const a=state.quiz[ch.quiz]||{};Object.keys(a).forEach(k=>{const q=$('[data-q="'+k+'"]');if(q)answer(ch.quiz,q,a[k],true);});updScore(ch.quiz);}
  if($("#rV")){["rV","rR"].forEach(x=>$("#"+x).addEventListener("input",runRvsp));runRvsp();}
@@ -408,9 +430,9 @@ function build(){
  const nav=$("#nav"), sel=$("#sel");
  CHAPTERS.forEach((ch,i)=>{
   const b=document.createElement("button"); b.type="button";
-  b.innerHTML='<span class="n">'+(ch.quiz?"?":(i===0?"\u2605":i))+"</span><span>"+esc(ch.title)+"</span>"+(ch.quiz?'<span class="tag">QUIZ</span>':"");
+  b.innerHTML='<span class="n">'+(ch.quiz?"?":(i===0?"\u2605":stepLabel(i).replace(/\D/g,"")))+"</span><span>"+esc(ch.title)+"</span>"+(ch.quiz?'<span class="tag">'+(ch.tag||"QUIZ")+'</span>':"");
   b.onclick=()=>show(i,true); nav.appendChild(b);
-  const o=document.createElement("option"); o.value=i; o.textContent=(ch.quiz?"Quiz: ":(i===0?"":"Step "+i+": "))+ch.title; sel.appendChild(o);
+  const o=document.createElement("option"); o.value=i; o.textContent=(ch.quiz?(ch.tag==="PRE"?"":"Quiz: "):stepLabel(i))+ch.title; sel.appendChild(o);
  });
  const PDF="Mastering-the-Long-Axis-Card.pdf";
  const dl=document.createElement("a"); dl.className="dl"; dl.href=PDF; dl.download=PDF; dl.target="_blank"; dl.rel="noopener";
